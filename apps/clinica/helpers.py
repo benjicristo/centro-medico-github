@@ -305,16 +305,16 @@ def generar_ticket_png(cita, config_ticket=None, sede=None, qr_url=None, request
     # 1. Logotipo corporativo
     if getattr(config_ticket, 'mostrar_logo', True):
         logo_img = None
-        if sede and getattr(sede, 'logo', None) and hasattr(sede.logo, 'path') and os.path.exists(sede.logo.path):
-            try:
-                logo_img = Image.open(sede.logo.path).convert('RGBA')
-            except Exception:
-                logo_img = None
-
-        if not logo_img and (identidad_sistema.logo_datos or identidad_sistema.icono_datos):
+        if identidad_sistema.logo_datos or identidad_sistema.icono_datos:
             try:
                 raw_logo = bytes(identidad_sistema.logo_datos or identidad_sistema.icono_datos)
                 logo_img = Image.open(io.BytesIO(raw_logo)).convert('RGBA')
+            except Exception:
+                logo_img = None
+
+        if not logo_img and sede and getattr(sede, 'logo', None) and hasattr(sede.logo, 'path') and os.path.exists(sede.logo.path):
+            try:
+                logo_img = Image.open(sede.logo.path).convert('RGBA')
             except Exception:
                 logo_img = None
 

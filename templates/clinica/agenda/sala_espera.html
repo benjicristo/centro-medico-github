@@ -46,7 +46,9 @@
     <!-- Cabecera exclusiva para Modo Pantalla TV -->
     <div class="sala-solo-tv hidden items-center justify-between gap-4 p-4 rounded-2xl bg-card border border-card shadow-md">
         <div class="flex items-center gap-3 min-w-0">
-            {% if sede_actual and sede_actual.logo %}
+            {% if identidad_sistema.tiene_logo or identidad_sistema.tiene_icono %}
+                <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="h-10 w-auto object-contain">
+            {% elif sede_actual and sede_actual.logo %}
                 <img src="{{ sede_actual.logo.url }}" alt="{{ sede_actual.nombre }}" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
             {% else %}
                 <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="h-10 w-auto object-contain">

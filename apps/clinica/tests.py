@@ -2213,6 +2213,22 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         resp = self.client.get(reverse('editar_identidad_sistema'))
         self.assertRedirects(resp, reverse('dashboard'), fetch_redirect_response=False)
 
+    def test_modal_sede_no_tiene_input_logo_y_enlaza_a_identidad(self):
+        sede = CentroMedico.objects.create(
+            nombre='Sede Sin Input Logo',
+            direccion='Av. Test 55',
+            email='sede_sin_logo@test.com',
+            es_principal=True,
+            activo=True,
+        )
+        self.client.force_login(self.admin)
+        resp = self.client.get(f"{reverse('clinica_sedes')}?edit={sede.pk}")
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode('utf-8')
+        self.assertNotIn('name="logo"', html)
+        self.assertIn(reverse('editar_identidad_sistema'), html)
+        self.assertIn('Identidad del Sistema', html)
+
 
 
 

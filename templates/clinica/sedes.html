@@ -475,20 +475,27 @@ Sedes y Clínicas
                         <input type="hidden" name="total_salas" id="id_total_salas" value="{{ form.instance.total_salas|default:4 }}">
                     </div>
 
-                    <!-- 5. Logotipo Corporativo -->
-                    <div class="space-y-1.5 pt-1 border-t border-card">
-                        <label for="id_logo" class="text-xs font-bold uppercase tracking-wider text-muted-custom block pl-1">
-                            Logotipo Corporativo <span class="font-normal normal-case">(PNG/WebP, máx. 2MB)</span>
-                        </label>
-                        <div class="flex items-center gap-3">
-                            <div class="flex-1 min-w-0">
-                                <input type="file" name="logo" id="id_logo" accept="image/png, image/webp" class="form-input w-full px-4 py-2.5 rounded-xl text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary file:text-white cursor-pointer">
+                    <!-- 5. Logotipo e Identidad Visual (Centralizado en Configuración del Sistema) -->
+                    <div class="pt-1 border-t border-card">
+                        <div class="p-3.5 rounded-2xl bg-primary-rgba border border-primary/20 flex flex-col sm:flex-row sm:items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-card border border-card p-1.5 flex items-center justify-center shrink-0">
+                                <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="max-h-full max-w-full object-contain">
                             </div>
-                            <div id="logo-preview-wrap" class="text-center shrink-0 {% if not form.instance.logo %}hidden{% endif %}">
-                                <img id="logo-preview-img" src="{% if form.instance.logo %}{{ form.instance.logo.url }}{% endif %}" alt="Logo" class="w-12 h-12 object-contain bg-slate-500/10 rounded-xl border border-card p-1">
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <span class="text-xs font-black uppercase tracking-wider text-title-custom flex items-center gap-1.5">
+                                    <i class="fa-solid fa-swatchbook text-primary"></i>
+                                    Logotipo e Identidad Visual
+                                </span>
+                                <p class="text-[11px] text-subtitle-custom m-0 leading-relaxed">
+                                    El logotipo del establecimiento, la pantalla de carga y el ícono de la app (PWA) se configuran en <strong class="text-title-custom">Configuración del Sistema → Identidad del Sistema</strong>, donde podrás ver en vivo cómo se verá en todo el sistema.
+                                </p>
+                                <div class="pt-1">
+                                    <a href="{% url 'editar_identidad_sistema' %}" class="btn btn-sm btn-outline-primary rounded-xl px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap no-underline">
+                                        <i class="fa-solid fa-swatchbook"></i> Configurar logo y vista previa
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <p class="text-[10px] text-red-500 font-semibold hidden m-0 pl-1" id="error-logo"></p>
                     </div>
 
                     <!-- 6. Detalles Adicionales (Opcional) -->
@@ -555,7 +562,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const inputFecha = document.getElementById('id_fecha_creacion');
     const inputDireccion = document.getElementById('id_direccion');
     const inputEmail = document.getElementById('id_email');
-    const inputLogo = document.getElementById('id_logo');
     const phoneContainer = document.getElementById('phone-container');
 
     function setError(elementId, inputEl, message) {
@@ -727,38 +733,6 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
         observer.observe(phoneContainer, { childList: true });
-    }
-
-    if (inputLogo) {
-        const previewWrap = document.getElementById('logo-preview-wrap');
-        const previewImg = document.getElementById('logo-preview-img');
-        inputLogo.addEventListener('change', function () {
-            const file = this.files[0];
-            if (!file) {
-                setError('error-logo', inputLogo, '');
-                return;
-            }
-            const validTypes = ['image/png', 'image/webp'];
-            if (!validTypes.includes(file.type)) {
-                setError('error-logo', inputLogo, 'Solo se permiten imágenes en formato PNG o WebP.');
-                this.value = '';
-                return;
-            }
-            if (file.size > 2 * 1024 * 1024) {
-                setError('error-logo', inputLogo, 'El archivo supera el límite máximo permitido de 2MB.');
-                this.value = '';
-                return;
-            }
-            setError('error-logo', inputLogo, '');
-            if (previewWrap && previewImg) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    previewImg.src = ev.target.result;
-                    previewWrap.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            }
-        });
     }
 
     if (form) {

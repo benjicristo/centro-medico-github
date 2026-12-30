@@ -216,7 +216,9 @@
                 <div class="preloader-glow-ring"></div>
                 <div class="preloader-glow-ring ring-2"></div>
                 <div class="preloader-avatar">
-                    {% if clinica_actual and clinica_actual.logo %}
+                    {% if identidad_sistema.tiene_icono or identidad_sistema.tiene_logo %}
+                        <img src="{{ identidad_sistema.preloader_logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="preloader-img">
+                    {% elif clinica_actual and clinica_actual.logo %}
                         <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="preloader-img" onerror="this.onerror=null; this.src='{{ identidad_sistema.preloader_logo_url }}';">
                     {% else %}
                         <img src="{{ identidad_sistema.preloader_logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="preloader-img">
@@ -258,7 +260,7 @@
              data-subtitle="{{ report_config.subtitulo|default:identidad_sistema.eslogan }}"
              data-system-name="{{ identidad_sistema.nombre_sistema }}"
              data-brand-footer="{{ identidad_sistema.texto_pie_sistema }}"
-             data-logo="{% if report_config.mostrar_logo %}{% if report_config.centro_medico and report_config.centro_medico.logo %}{{ report_config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}{% endif %}"
+             data-logo="{% if report_config.mostrar_logo %}{% if identidad_sistema.tiene_logo or identidad_sistema.tiene_icono %}{{ identidad_sistema.logo_url }}{% elif report_config.centro_medico and report_config.centro_medico.logo %}{{ report_config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}{% endif %}"
              data-mostrar-logo="{% if report_config.mostrar_logo %}true{% else %}false{% endif %}"
              data-mostrar-sede="{% if report_config.mostrar_sede %}true{% else %}false{% endif %}"
              data-mostrar-fecha="{% if report_config.mostrar_fecha %}true{% else %}false{% endif %}"

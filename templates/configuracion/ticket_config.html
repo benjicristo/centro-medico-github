@@ -133,7 +133,7 @@
                             
                             <!-- Logo -->
                             <div id="preview-logo-box" class="mb-2 {% if not config.mostrar_logo %}hidden{% endif %}">
-                                <img id="preview-logo-img" src="{% if config.centro_medico and config.centro_medico.logo %}{{ config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}" class="max-h-12 max-w-[120px] mx-auto object-contain" alt="Logo" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
+                                <img id="preview-logo-img" src="{% if identidad_sistema.tiene_logo or identidad_sistema.tiene_icono %}{{ identidad_sistema.logo_url }}{% elif config.centro_medico and config.centro_medico.logo %}{{ config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}" class="max-h-12 max-w-[120px] mx-auto object-contain" alt="Logo" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                             </div>
 
                             <!-- Encabezado Institucional Principal -->

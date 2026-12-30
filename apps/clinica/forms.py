@@ -23,7 +23,7 @@ class CentroMedicoForm(forms.ModelForm):
 
     class Meta:
         model = CentroMedico
-        fields = ['nombre', 'nit', 'direccion', 'email', 'logo', 'latitud', 'longitud', 'numero_pisos', 'total_salas', 'fecha_creacion', 'es_principal', 'activo']
+        fields = ['nombre', 'nit', 'direccion', 'email', 'latitud', 'longitud', 'numero_pisos', 'total_salas', 'fecha_creacion', 'es_principal', 'activo']
         widgets = {
             'nombre': forms.TextInput(attrs={
                 'class': 'form-input w-full px-4 py-3 rounded-xl',

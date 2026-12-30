@@ -21,7 +21,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-card pb-5">
             <div class="flex items-center gap-4">
                 <div class="w-16 h-16 rounded-2xl bg-primary-rgba border border-primary/20 p-2 flex items-center justify-center shrink-0">
-                    {% if clinica_actual and clinica_actual.logo %}
+                    {% if identidad_sistema.tiene_logo or identidad_sistema.tiene_icono %}
+                        <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="max-h-full max-w-full object-contain">
+                    {% elif clinica_actual and clinica_actual.logo %}
                         <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                     {% else %}
                         <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="max-h-full max-w-full object-contain">

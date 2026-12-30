@@ -39,7 +39,7 @@
             <!-- Logo -->
             {% if config.mostrar_logo %}
             <div class="mb-2 ticket-logo-container">
-                <img src="{% if sede and sede.logo %}{{ sede.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}" class="max-h-12 max-w-[120px] mx-auto object-contain ticket-logo-img" alt="Logo" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
+                <img src="{% if identidad_sistema.tiene_logo or identidad_sistema.tiene_icono %}{{ identidad_sistema.logo_url }}{% elif sede and sede.logo %}{{ sede.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}" class="max-h-12 max-w-[120px] mx-auto object-contain ticket-logo-img" alt="Logo" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
             </div>
             {% endif %}
 

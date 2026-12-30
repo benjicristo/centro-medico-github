@@ -92,23 +92,22 @@ def _resolver_logo_buffer(sede, max_w=2.4 * cm, max_h=2.0 * cm):
     """Obtiene el logotipo institucional en formato Image de ReportLab de manera segura."""
     from apps.clinica.models import IdentidadSistema
     raw_bytes = None
-    if sede and getattr(sede, 'logo', None) and sede.logo.name:
+    try:
+        identidad = IdentidadSistema.get_solo()
+        if identidad.logo_datos:
+            raw_bytes = bytes(identidad.logo_datos)
+        elif identidad.icono_datos:
+            raw_bytes = bytes(identidad.icono_datos)
+    except Exception:
+        logger.debug('No se pudo obtener el logotipo global desde BD.', exc_info=True)
+
+    if not raw_bytes and sede and getattr(sede, 'logo', None) and sede.logo.name:
         try:
             with sede.logo.open('rb') as fh:
                 raw_bytes = fh.read()
         except Exception:
             logger.debug('No se pudo abrir el logotipo de la sede para la receta PDF.', exc_info=True)
             raw_bytes = None
-
-    if not raw_bytes:
-        try:
-            identidad = IdentidadSistema.get_solo()
-            if identidad.logo_datos:
-                raw_bytes = bytes(identidad.logo_datos)
-            elif identidad.icono_datos:
-                raw_bytes = bytes(identidad.icono_datos)
-        except Exception:
-            logger.debug('No se pudo obtener el logotipo global desde BD.', exc_info=True)
 
     if not raw_bytes:
         try:
