@@ -182,17 +182,18 @@ class Persona(models.Model):
                 raise ValidationError({'numero_documento': 'El número de documento contiene caracteres no válidos.'})
 
     def save(self, *args, **kwargs):
-        if self.foto_perfil and hasattr(self.foto_perfil, 'file'):
+        if self.foto_perfil:
             from django.core.files.uploadedfile import UploadedFile
             # Procesar únicamente si es un archivo recién subido en la petición (UploadedFile)
-            # para evitar re-comprimir y degradar la imagen existente en cada guardado de texto
-            if isinstance(self.foto_perfil.file, UploadedFile):
+            # usando `_file` para no abrir el disco cuando el archivo anterior no existe (p. ej. disco efímero en Render)
+            raw_file = getattr(self.foto_perfil, '_file', None)
+            if isinstance(raw_file, UploadedFile):
                 try:
                     from PIL import Image
                     import io
                     from django.core.files.base import ContentFile
 
-                    img = Image.open(self.foto_perfil)
+                    img = Image.open(raw_file)
                     if img.mode in ('RGBA', 'P'):
                         img = img.convert('RGB')
                     

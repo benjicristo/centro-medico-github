@@ -2045,6 +2045,34 @@ class ConsultaGeneralYEmisionNoBloqueanteTest(TestCase):
             self.assertFalse(ok)
             self.assertIn('SMTP', motivo)
 
+    def test_editar_sede_con_logo_inexistente_en_disco_no_lanza_500(self):
+        sede = CentroMedico.objects.create(
+            nombre='Centro Medico Escobar Original',
+            direccion='Av. Principal 10',
+            email='contacto@escobar.com',
+            logo='logos_clinicas/archivo_borrado_en_render.webp',
+            es_principal=True,
+            activo=True,
+        )
+        self.client.force_login(self.admin)
+        url_edit = f"{reverse('clinica_sedes')}?edit={sede.pk}"
+        resp_get = self.client.get(url_edit)
+        self.assertEqual(resp_get.status_code, 200)
+
+        resp_post = self.client.post(url_edit, {
+            'nombre': 'Centro Medico Escobar Actualizado',
+            'direccion': 'Av. Principal 20',
+            'email': 'contacto@escobar.com',
+            'telefono': '70011223',
+            'numero_pisos': 1,
+            'total_salas': 4,
+            'es_principal': 'on',
+            'activo': 'on',
+        })
+        self.assertEqual(resp_post.status_code, 302)
+        sede.refresh_from_db()
+        self.assertEqual(sede.nombre, 'Centro Medico Escobar Actualizado')
+
 
 
 

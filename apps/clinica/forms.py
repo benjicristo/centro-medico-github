@@ -12,6 +12,7 @@ from apps.usuarios.models import CustomUser
 from PIL import Image
 import io
 from django.core.files.base import ContentFile
+from django.core.files.uploadedfile import UploadedFile
 
 class CentroMedicoForm(forms.ModelForm):
     telefono = forms.CharField(
@@ -137,36 +138,41 @@ class CentroMedicoForm(forms.ModelForm):
 
     def clean_logo(self):
         logo = self.cleaned_data.get('logo')
-        if logo:
-            if logo.size > 2 * 1024 * 1024:
-                raise ValidationError("El tamaño del logotipo no debe superar los 2MB.")
-                
-            name_lower = logo.name.lower()
-            if not (name_lower.endswith('.png') or name_lower.endswith('.webp')):
-                raise ValidationError("Solo se aceptan logotipos en formato PNG o WebP.")
+        # Validar solo cuando se sube un archivo nuevo (UploadedFile).
+        # Si es un FieldFile ya guardado en BD (al editar otros campos sin cambiar el logo),
+        # evitar abrir el disco para no lanzar FileNotFoundError en servidores con disco efímero (Render).
+        if not logo or not isinstance(logo, UploadedFile):
+            return logo
+
+        if logo.size > 2 * 1024 * 1024:
+            raise ValidationError("El tamaño del logotipo no debe superar los 2MB.")
             
-            try:
-                img = Image.open(logo)
-                has_alpha = False
-                if img.mode in ('RGBA', 'LA'):
-                    has_alpha = True
-                elif 'transparency' in img.info:
-                    has_alpha = True
-                else:
-                    if img.mode == 'P':
-                        transparency = img.info.get('transparency')
-                        if transparency is not None:
-                            has_alpha = True
-                    elif img.mode == 'RGBA':
+        name_lower = logo.name.lower()
+        if not (name_lower.endswith('.png') or name_lower.endswith('.webp')):
+            raise ValidationError("Solo se aceptan logotipos en formato PNG o WebP.")
+        
+        try:
+            img = Image.open(logo)
+            has_alpha = False
+            if img.mode in ('RGBA', 'LA'):
+                has_alpha = True
+            elif 'transparency' in img.info:
+                has_alpha = True
+            else:
+                if img.mode == 'P':
+                    transparency = img.info.get('transparency')
+                    if transparency is not None:
                         has_alpha = True
-                        
-                if not has_alpha:
-                    raise ValidationError("El logotipo corporativo debe tener fondo transparente (canal Alpha).")
+                elif img.mode == 'RGBA':
+                    has_alpha = True
                     
-            except ValidationError as ve:
-                raise ve
-            except Exception as e:
-                raise ValidationError(f"Error al procesar la imagen: {str(e)}")
+            if not has_alpha:
+                raise ValidationError("El logotipo corporativo debe tener fondo transparente (canal Alpha).")
+                
+        except ValidationError as ve:
+            raise ve
+        except Exception as e:
+            raise ValidationError(f"Error al procesar la imagen: {str(e)}")
         return logo
 
     def clean_numero_pisos(self):
@@ -199,7 +205,7 @@ class CentroMedicoForm(forms.ModelForm):
         instance = super().save(commit=False)
         logo = self.cleaned_data.get('logo')
         
-        if logo and hasattr(logo, 'file'):
+        if isinstance(logo, UploadedFile):
             try:
                 img = Image.open(logo)
                 max_width = 500
@@ -216,7 +222,7 @@ class CentroMedicoForm(forms.ModelForm):
                 new_name = f"{instance.nombre.replace(' ', '_')}_logo.webp"
                 instance.logo.save(new_name, ContentFile(output.read()), save=False)
                 
-            except Exception as e:
+            except Exception:
                 pass
                 
         if commit:
