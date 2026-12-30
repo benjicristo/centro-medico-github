@@ -81,7 +81,17 @@ class CustomUserViewsTest(TestCase):
         self.assertContains(response, 'Felices Fiestas de Fin de Año')
         self.assertContains(response, '75993320')
         self.assertContains(response, '77703729')
+        self.assertContains(response, 'FAQPage')
         self.assertContains(response, 'landing.js')
+        for removed in (
+            'hero_clinica.webp',
+            'equipo_quirurgico.webp',
+            'equipo_anestesia.webp',
+            'equipo_instrumentacion.webp',
+            'equipo_enfermeria.webp',
+            'noticia_fiestas.webp',
+        ):
+            self.assertNotContains(response, removed)
 
     def test_login_page_status(self):
         response = self.client.get('/usuarios/login/')

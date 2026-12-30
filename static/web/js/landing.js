@@ -1,41 +1,40 @@
 /* ==========================================================================
-   CENTRO MÉDICO ESCOBAR — INTERACTIVE LANDING SCRIPT (MODULAR)
-   Handles navigation, scroll spy, progressive reveal, specialties search,
-   medical team detail modal, newsroom filter/modal, FAQ, legal & cookies.
+   CENTRO MÉDICO ESCOBAR — INTERACCIÓN LIGERA DEL SITIO PÚBLICO
+   Sin dependencias externas, sin ocultamiento por scroll, enfocado en móvil.
    ========================================================================== */
 (function () {
     'use strict';
 
     var WA_RECEPCION = '59175993320';
     var WA_URGENCIAS = '59177703729';
-    var COOKIE_KEY = 'cme_cookie_consent_v1';
+    var INITIAL_VISIBLE_LIMIT = 8;
 
     var activeSpecialtyCategory = 'ALL';
     var activePubCategory = 'ALL';
+    var showAllSpecialties = false;
 
     var LEGAL_TEXTS = {
         aviso: {
-            title: 'Aviso Legal Institucional y Responsabilidad Médica',
+            title: 'Aviso legal y responsabilidad médica',
             html: [
-                '<p><strong>1. Identificación del Establecimiento:</strong> El presente portal web es propiedad y canal informativo oficial de <strong>Centro Médico Escobar</strong>, ubicado en la Zona Santiago II, Mall Oscar, Calle Chiripujio, en la ciudad de El Alto, departamento de La Paz, Bolivia.</p>',
-                '<p><strong>2. Dirección Técnica y Registro Sanitario:</strong> Todos los actos médicos, quirúrgicos, diagnósticos y de enfermería son ejecutados por profesionales matriculados ante el Ministerio de Salud y Deportes y el Servicio Departamental de Salud (SEDES La Paz), bajo la Dirección Técnica Médica del <strong>Dr. Jair Escobar T.</strong></p>',
-                '<p><strong>3. Naturaleza Divulgativa:</strong> Las descripciones de especialidades, equipamiento y recomendaciones clínicas publicadas tienen carácter informativo. De ninguna manera sustituyen el triaje presencial, la valoración facultativa ni la anamnesis individualizada.</p>'
+                '<p>Este sitio es el canal informativo oficial de <strong>Centro Médico Escobar</strong>, ubicado en Zona Santiago II, Mall Oscar, Calle Chiripujio, El Alto, La Paz, Bolivia.</p>',
+                '<p>La atención médica, quirúrgica, diagnóstica y de enfermería es realizada por profesionales matriculados ante el Ministerio de Salud y Deportes y el SEDES La Paz, bajo la Dirección Médica del <strong>Dr. Jair Escobar T.</strong></p>',
+                '<p>La información publicada es de carácter orientativo y no sustituye una consulta, diagnóstico o prescripción médica presencial.</p>'
             ].join('')
         },
         privacidad: {
-            title: 'Política de Privacidad y Secreto Médico (Ley N° 3131)',
+            title: 'Privacidad y secreto médico (Ley N° 3131)',
             html: [
-                '<p><strong>1. Confidencialidad Sanitaria:</strong> Centro Médico Escobar resguarda con estricto secreto médico los datos de identificación, historia clínica, resultados de laboratorio y diagnósticos de todo paciente, en pleno apego a la Constitución Política del Estado y la Ley N° 3131 del Ejercicio Profesional Médico.</p>',
-                '<p><strong>2. Canales de WhatsApp Oficiales:</strong> Las consultas y solicitudes de citas enviadas a través de nuestras líneas 75993320 y 77703729 son tratadas con estricta confidencialidad exclusivamente para fines de coordinación médica y asignación de fichas.</p>',
-                '<p><strong>3. No Comercialización:</strong> En ningún caso comercializamos, transferimos ni cedemos antecedentes clínicos o datos de contacto a entidades terciarias con fines publicitarios.</p>'
+                '<p>Centro Médico Escobar resguarda con estricto secreto médico los datos personales e historias clínicas de sus pacientes, en cumplimiento de la Constitución Política del Estado y la Ley N° 3131 del Ejercicio Profesional Médico.</p>',
+                '<p>Los mensajes enviados por WhatsApp a nuestras líneas oficiales 75993320 y 77703729 se utilizan únicamente para coordinar citas y orientación médica.</p>',
+                '<p>No cedemos ni comercializamos datos de pacientes con terceros.</p>'
             ].join('')
         },
         cookies: {
-            title: 'Política de Cookies y Almacenamiento Local',
+            title: 'Uso de cookies y servicios externos',
             html: [
-                '<p><strong>1. Preferencias del Navegador:</strong> Guardamos preferencias locales en su navegador para recordar su configuración y registrar la aceptación de este aviso institucional.</p>',
-                '<p><strong>2. Servicios de Geolocalización:</strong> Integramos el mapa de Google Maps para facilitar su orientación espacial hacia nuestras instalaciones en Zona Santiago II.</p>',
-                '<p><strong>3. Reconfiguración:</strong> Puede actualizar su consentimiento en cualquier instante mediante el botón "Reconfigurar Preferencias de Cookies" situado en el pie de página.</p>'
+                '<p>Este portal informativo no utiliza cookies publicitarias ni herramientas de seguimiento comercial.</p>',
+                '<p>El mapa de ubicación se muestra mediante Google Maps y solo carga contenido externo cuando usted llega a la sección de ubicación o abre el enlace directo.</p>'
             ].join('')
         }
     };
@@ -45,81 +44,72 @@
             badge: 'Dirección Médica · SEDES La Paz',
             name: 'Dr. Jair Escobar T.',
             role: 'Director Médico · Cirujano General y Laparoscopista',
-            imageAttr: 'director',
-            description: 'Con liderazgo clínico centrado en la seguridad del paciente, dirige la Unidad Quirúrgica de Centro Médico Escobar en El Alto. Su práctica se enfoca en cirugía mínimamente invasiva, patología vesicular, hernias abdominales, endoscopia intervencionista y resolución oportuna de urgencias quirúrgicas las 24 horas.',
+            description: 'Dirige la atención médica y quirúrgica de Centro Médico Escobar en El Alto. Su labor se centra en la cirugía laparoscópica y convencional, patología vesicular, hernias abdominales, endoscopia biliar y resolución oportuna de urgencias quirúrgicas.',
             protocols: [
-                'Cirugía laparoscópica de vesícula biliar, apéndice cecal y hernias.',
-                'Protocolos de cirugía segura y control preoperatorio integral.',
-                'Manejo de urgencias abdominales agudas y trauma abdominal.',
-                'Coordinación directa con anestesiología, imagenología y laboratorio 24/7.'
+                'Cirugía laparoscópica de vesícula biliar, apéndice y hernias.',
+                'Evaluación y resolución de urgencias abdominales las 24 horas.',
+                'Coordinación directa con anestesiología, laboratorio e imagenología.',
+                'Seguimiento claro al paciente y su familia antes y después de cada procedimiento.'
             ],
-            schedule: 'Dirección Técnica y Guardia Quirúrgica · 24 Horas / 7 Días',
+            schedule: 'Consulta programada y guardia quirúrgica 24 horas',
             waNumber: WA_RECEPCION,
-            waMessage: 'Hola, deseo solicitar una consulta con la Dirección Médica (Dr. Jair Escobar T.).'
+            waMessage: 'Hola, deseo solicitar una consulta con el Dr. Jair Escobar T.'
         },
         cirugia: {
-            badge: 'Unidad Quirúrgica',
-            name: 'Equipo de Cirugía General y Subespecialidades',
-            role: 'Cirugía Laparoscópica, Convencional y Alta Resolución',
-            imageAttr: 'cirugia',
-            description: 'Equipo multidisciplinario integrado por cirujanos generales y especialistas en ginecoobstetricia, urología, traumatología, neurocirugía, cirugía maxilofacial y várices con láser endovascular. Trabajamos con protocolos estandarizados orientados a una recuperación rápida y segura.',
+            badge: 'Unidad quirúrgica',
+            name: 'Cirugía General y Subespecialidades',
+            role: 'Cirugía programada y de emergencia',
+            description: 'Equipo integrado por cirujanos generales y especialistas en ginecoobstetricia, urología, traumatología, neurocirugía, cirugía maxilofacial y tratamiento de várices con láser.',
             protocols: [
-                'Intervenciones mínimamente invasivas con recuperación acelerada.',
-                'Cobertura quirúrgica programada y atención de emergencias 24/7.',
-                'Respaldo simultáneo de ecografía Doppler, rayos X y laboratorio.',
-                'Seguimiento clínico postoperatorio personalizado.'
+                'Cirugías mínimamente invasivas y convencionales.',
+                'Atención quirúrgica programada y de urgencia las 24 horas.',
+                'Apoyo directo de ecografía Doppler, rayos X y laboratorio en la misma sede.'
             ],
-            schedule: 'Programación Diaria y Guardia de Emergencia 24h',
+            schedule: 'Consultas de lunes a sábado · Urgencias 24 horas',
             waNumber: WA_RECEPCION,
-            waMessage: 'Hola, deseo información sobre valoración con el Equipo de Cirugía.'
+            waMessage: 'Hola, deseo consultar sobre una valoración quirúrgica.'
         },
         anestesia: {
-            badge: 'Seguridad Transoperatoria',
-            name: 'Unidad de Anestesiología y Monitoreo Seguro',
-            role: 'Sedación, Anestesia Regional y General',
-            imageAttr: 'anestesia',
-            description: 'Médicos anestesiólogos encargados de la evaluación preanestésica, selección de la técnica más segura para cada paciente y vigilancia hemodinámica continua durante toda la intervención y el despertar postoperatorio.',
+            badge: 'Anestesiología',
+            name: 'Anestesiología y Monitoreo',
+            role: 'Evaluación preanestésica y control del dolor',
+            description: 'Especialistas encargados de valorar el riesgo previo, elegir la técnica anestésica adecuada y vigilar signos vitales de forma continua durante toda la intervención y recuperación.',
             protocols: [
-                'Valoración preanestésica individualizada y manejo del riesgo en la altura.',
-                'Monitoreo multiparamétrico continuo: ECG, oximetría y capnografía.',
-                'Técnicas de analgesia multimodal para controlar el dolor desde el inicio.',
-                'Atención de sedación suave para endoscopia, colonoscopia y cistoscopia.'
+                'Evaluación preanestésica adaptada a cada paciente.',
+                'Sedación para endoscopias, anestesia regional y anestesia general.',
+                'Monitoreo continuo de oximetría, frecuencia cardíaca y capnografía.'
             ],
-            schedule: 'Cobertura Quirúrgica Activa 24 Horas',
+            schedule: 'Cobertura quirúrgica permanente 24 horas',
             waNumber: WA_URGENCIAS,
-            waMessage: 'Hola, requiero orientación sobre evaluación preanestésica o cirugía.'
+            waMessage: 'Hola, necesito información sobre evaluación preanestésica.'
         },
         instrumentacion: {
-            badge: 'Bioseguridad y Quirófano',
+            badge: 'Bioseguridad',
             name: 'Instrumentación Quirúrgica y Bioseguridad',
-            role: 'Asepsia Estricta y Esterilización Controlada',
-            imageAttr: 'instrumentacion',
-            description: 'Licenciadas e instrumentadoras quirúrgicas dedicadas a la preparación minuciosa del quirófano, trazabilidad de esterilización en autoclave y asistencia técnica precisa durante cirugías laparoscópicas, endoscópicas y abiertas.',
+            role: 'Asepsia y esterilización de quirófano',
+            description: 'Personal capacitado en la preparación del quirófano, esterilización controlada del instrumental y asistencia técnica en cirugías laparoscópicas, endoscópicas y abiertas.',
             protocols: [
-                'Esterilización de instrumental mediante autoclave con controles biológicos.',
-                'Armado y verificación de torres laparoscópicas e iluminación quirúrgica.',
-                'Cumplimiento riguroso de listas de verificación de cirugía segura.',
-                'Manejo estandarizado de áreas estériles y bioseguridad hospitalaria.'
+                'Esterilización de instrumental en autoclave con controles periódicos.',
+                'Preparación y verificación de equipos antes de cada cirugía.',
+                'Aplicación estricta de protocolos de asepsia y bioseguridad.'
             ],
-            schedule: 'Turnos Quirúrgicos Continuos 24/7',
+            schedule: 'Turnos quirúrgicos continuos 24 horas',
             waNumber: WA_RECEPCION,
-            waMessage: 'Hola, deseo consultar sobre preparación e instalaciones del quirófano.'
+            waMessage: 'Hola, deseo consultar sobre preparación para un procedimiento.'
         },
         enfermeria: {
-            badge: 'Atención Continua 24/7',
-            name: 'Enfermería Clínica, Triaje y Recuperación',
-            role: 'Monitoreo Vital y Cuidados Humanizados',
-            imageAttr: 'enfermeria',
-            description: 'Profesionales de enfermería altamente capacitadas para la recepción prioritaria en urgencias, clasificación de triaje, toma segura de muestras, administración reglada de medicación y acompañamiento cercano durante la recuperación postoperatoria.',
+            badge: 'Enfermería 24/7',
+            name: 'Enfermería, Triaje y Recuperación',
+            role: 'Atención inicial y cuidados continuos',
+            description: 'Profesionales dedicadas a la recepción en triaje, toma de signos vitales, administración de medicación indicada, curaciones y acompañamiento cercano durante la recuperación.',
             protocols: [
-                'Triaje inicial inmediato con registro de signos vitales y prioridad clínica.',
-                'Control y vigilancia de pacientes en recuperación postquirúrgica.',
-                'Canalización venosa, curaciones avanzadas y administración segura de fármacos.',
-                'Trato empático, claro y respetuoso hacia el paciente y su familia.'
+                'Triaje inicial inmediato para pacientes de urgencia.',
+                'Control de signos vitales y vigilancia postoperatoria.',
+                'Trato respetuoso, claro y humano hacia el paciente y sus acompañantes.'
             ],
-            schedule: 'Guardia Rotativa Permanente · 24 Horas / 365 Días',
+            schedule: 'Guardia rotativa las 24 horas, todos los días',
             waNumber: WA_URGENCIAS,
-            waMessage: 'Hola, deseo consultar con el área de Enfermería / Triaje.'
+            waMessage: 'Hola, deseo comunicarme con recepción / urgencias.'
         }
     };
 
@@ -143,65 +133,47 @@
     function formatParagraphs(text) {
         var raw = String(text || '').trim();
         if (!raw) return '';
-        return raw
-            .split(/\n{2,}/)
-            .map(function (block) {
-                var lines = block.split('\n').map(function (line) {
-                    return escapeHtml(line.trim());
-                }).filter(Boolean);
-                var isList = lines.length > 0 && lines.every(function (l) { return l.indexOf('•') === 0 || l.indexOf('- ') === 0; });
-                if (isList) {
-                    return '<ul class="space-y-1.5 pl-4 list-disc text-slate-700">' +
-                        lines.map(function (l) {
-                            return '<li>' + l.replace(/^[•\-]\s*/, '') + '</li>';
-                        }).join('') +
-                        '</ul>';
-                }
-                return '<p class="text-slate-700 leading-relaxed">' + lines.join('<br>') + '</p>';
-            })
-            .join('');
+        return raw.split(/\n{2,}/).map(function (block) {
+            var lines = block.split('\n').map(function (l) { return escapeHtml(l.trim()); }).filter(Boolean);
+            var isList = lines.length > 0 && lines.every(function (l) { return l.indexOf('•') === 0 || l.indexOf('- ') === 0; });
+            if (isList) {
+                return '<ul class="space-y-1.5 pl-5 list-disc text-[#475569]">' +
+                    lines.map(function (l) { return '<li>' + l.replace(/^[•\-]\s*/, '') + '</li>'; }).join('') +
+                    '</ul>';
+            }
+            return '<p class="text-[#475569] leading-relaxed">' + lines.join('<br>') + '</p>';
+        }).join('');
     }
 
-    function showModal(modalEl, contentEl) {
+    function showModal(modalEl) {
         if (!modalEl) return;
         document.body.style.overflow = 'hidden';
         modalEl.classList.remove('hidden');
         modalEl.classList.add('flex');
-        void modalEl.offsetWidth;
-        modalEl.classList.remove('opacity-0');
-        modalEl.classList.add('opacity-100');
-        if (contentEl) {
-            contentEl.classList.remove('scale-95');
-            contentEl.classList.add('scale-100');
-        }
     }
 
-    function hideModal(modalEl, contentEl) {
+    function hideModal(modalEl) {
         if (!modalEl || modalEl.classList.contains('hidden')) return;
-        modalEl.classList.remove('opacity-100');
-        modalEl.classList.add('opacity-0');
-        if (contentEl) {
-            contentEl.classList.remove('scale-100');
-            contentEl.classList.add('scale-95');
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        if (!document.querySelector('.cme-modal-backdrop.flex')) {
+            document.body.style.overflow = '';
         }
-        window.setTimeout(function () {
-            modalEl.classList.add('hidden');
-            modalEl.classList.remove('flex');
-            var anyOpen = document.querySelector('.cme-modal-backdrop.flex');
-            if (!anyOpen) {
-                document.body.style.overflow = '';
-            }
-        }, 180);
     }
 
-    /* 1. SPECIALTIES FILTER & MODAL */
+    /* 1. ESPECIALIDADES: BÚSQUEDA, CATEGORÍAS Y "VER TODAS" */
     function setSpecialtyCategory(category) {
         activeSpecialtyCategory = category || 'ALL';
-        document.querySelectorAll('.specialty-tab-btn').forEach(function (btn) {
+        document.querySelectorAll('.spec-tab').forEach(function (btn) {
             var isMatch = btn.getAttribute('data-cat-btn') === activeSpecialtyCategory;
             btn.classList.toggle('active', isMatch);
             btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
         });
+        filterSpecialties();
+    }
+
+    function toggleAllSpecialties() {
+        showAllSpecialties = !showAllSpecialties;
         filterSpecialties();
     }
 
@@ -210,31 +182,42 @@
         var query = normalizeText(input ? input.value : '');
         var cards = document.querySelectorAll('.especialidad-item');
         var visibleCount = 0;
+        var shouldCollapse = (activeSpecialtyCategory === 'ALL') && !query && !showAllSpecialties;
 
-        cards.forEach(function (card) {
+        cards.forEach(function (card, idx) {
             var cardCat = card.getAttribute('data-category');
             var searchable = [
                 card.textContent || '',
                 card.getAttribute('data-spec-title') || '',
                 card.getAttribute('data-spec-text') || '',
-                card.getAttribute('data-spec-badge') || '',
                 card.getAttribute('data-spec-keywords') || '',
                 card.getAttribute('data-spec-image') || ''
             ].join(' ');
+
             var matchesCategory = (activeSpecialtyCategory === 'ALL') || (cardCat === activeSpecialtyCategory);
             var matchesQuery = !query || normalizeText(searchable).indexOf(query) !== -1;
 
             if (matchesCategory && matchesQuery) {
                 card.style.display = '';
-                card.classList.add('is-visible');
+                card.classList.toggle('is-collapsed-extra', shouldCollapse && idx >= INITIAL_VISIBLE_LIMIT);
                 visibleCount++;
             } else {
                 card.style.display = 'none';
+                card.classList.remove('is-collapsed-extra');
             }
         });
 
-        var emptyState = document.getElementById('no-specialties-found');
-        if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+        var toggleWrap = document.getElementById('specialties-toggle-wrap');
+        var toggleBtn = document.getElementById('specialties-toggle-btn');
+        if (toggleWrap && toggleBtn) {
+            var showToggle = (activeSpecialtyCategory === 'ALL') && !query && cards.length > INITIAL_VISIBLE_LIMIT;
+            toggleWrap.classList.toggle('hidden', !showToggle);
+            toggleBtn.textContent = showAllSpecialties ? 'Mostrar menos' : 'Ver las ' + cards.length + ' especialidades';
+            toggleBtn.setAttribute('aria-expanded', showAllSpecialties ? 'true' : 'false');
+        }
+
+        var emptyEl = document.getElementById('no-specialties-found');
+        if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
 
         var clearBtn = document.getElementById('clear-search-btn');
         if (clearBtn) clearBtn.classList.toggle('hidden', !query);
@@ -243,12 +226,11 @@
     function clearSpecialtyFilter() {
         var input = document.getElementById('specialty-search-input');
         if (input) input.value = '';
+        showAllSpecialties = true;
         setSpecialtyCategory('ALL');
     }
 
     function openModal(title, text, image, badgeText) {
-        var modal = document.getElementById('modal');
-        var modalContent = document.getElementById('modalContent');
         var titleEl = document.getElementById('modalTitle');
         var textEl = document.getElementById('modalText');
         var imgEl = document.getElementById('modalImage');
@@ -261,32 +243,29 @@
             imgEl.src = image;
             imgEl.alt = title || 'Especialidad médica';
         }
-        if (badgeEl) badgeEl.textContent = badgeText || 'Especialidad Clínica';
+        if (badgeEl) badgeEl.textContent = badgeText || 'Especialidad';
         if (waBtn) {
-            var msg = 'Hola, deseo agendar una cita o solicitar información sobre: *' + (title || '') + '*';
+            var msg = 'Hola, deseo información o una cita para: ' + (title || '');
             waBtn.href = 'https://wa.me/' + WA_RECEPCION + '?text=' + encodeURIComponent(msg);
         }
-        showModal(modal, modalContent);
+        showModal(document.getElementById('modal'));
     }
 
     function closeModal() {
-        hideModal(document.getElementById('modal'), document.getElementById('modalContent'));
+        hideModal(document.getElementById('modal'));
     }
 
-    /* 2. TEAM / MEDICAL UNIT MODAL */
-    function openTeamModal(key, imageUrl) {
+    /* 2. DETALLE DE EQUIPO MÉDICO */
+    function openTeamModal(key) {
         var data = TEAM_DATA[key];
         if (!data) return;
 
-        var modal = document.getElementById('teamModal');
-        var content = document.getElementById('teamModalContent');
         var badgeEl = document.getElementById('teamModalBadge');
         var titleEl = document.getElementById('teamModalTitle');
         var roleEl = document.getElementById('teamModalRole');
         var descEl = document.getElementById('teamModalDesc');
         var listEl = document.getElementById('teamModalProtocols');
         var schedEl = document.getElementById('teamModalSchedule');
-        var imgEl = document.getElementById('teamModalImage');
         var waBtn = document.getElementById('teamModalWhatsappBtn');
 
         if (badgeEl) badgeEl.textContent = data.badge;
@@ -294,32 +273,27 @@
         if (roleEl) roleEl.textContent = data.role;
         if (descEl) descEl.textContent = data.description;
         if (schedEl) schedEl.textContent = data.schedule;
-        if (imgEl && imageUrl) {
-            imgEl.src = imageUrl;
-            imgEl.alt = data.name;
-        }
         if (listEl) {
             listEl.innerHTML = data.protocols.map(function (item) {
-                return '<li class="flex items-start gap-2.5 text-[13.5px] text-slate-700 leading-snug">' +
-                    '<i class="fa-solid fa-circle-check text-[#0f766e] mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
+                return '<li class="flex items-start gap-2.5 text-[14px] text-[#475569] leading-snug">' +
+                    '<i class="fa-solid fa-check text-[#0D6B63] mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
                     '<span>' + escapeHtml(item) + '</span></li>';
             }).join('');
         }
         if (waBtn) {
             waBtn.href = 'https://wa.me/' + data.waNumber + '?text=' + encodeURIComponent(data.waMessage);
         }
-
-        showModal(modal, content);
+        showModal(document.getElementById('teamModal'));
     }
 
     function closeTeamModal() {
-        hideModal(document.getElementById('teamModal'), document.getElementById('teamModalContent'));
+        hideModal(document.getElementById('teamModal'));
     }
 
-    /* 3. NEWSROOM FILTER & PUBLICATION MODAL */
+    /* 3. NOTICIAS Y CAMPAÑAS */
     function setPubCategory(category) {
         activePubCategory = category || 'ALL';
-        document.querySelectorAll('.pub-tab-btn').forEach(function (btn) {
+        document.querySelectorAll('.pub-tab').forEach(function (btn) {
             var isMatch = btn.getAttribute('data-pub-btn') === activePubCategory;
             btn.classList.toggle('active', isMatch);
             btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
@@ -328,15 +302,9 @@
         var cards = document.querySelectorAll('.pub-card');
         var visibleCount = 0;
         cards.forEach(function (card) {
-            var cat = card.getAttribute('data-pub-category');
-            var show = (activePubCategory === 'ALL') || (cat === activePubCategory);
-            if (show) {
-                card.style.display = '';
-                card.classList.add('is-visible');
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
+            var show = (activePubCategory === 'ALL') || (card.getAttribute('data-pub-category') === activePubCategory);
+            card.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
         });
 
         var emptyEl = document.getElementById('no-pubs-found');
@@ -344,263 +312,105 @@
     }
 
     function openPubModal(title, contentText, type, date, image, badgeLabel) {
-        var modal = document.getElementById('pubModal');
-        var modalContent = document.getElementById('pubModalContent');
         var titleEl = document.getElementById('pubModalTitle');
         var textEl = document.getElementById('pubModalText');
         var dateEl = document.getElementById('pubModalDate');
         var badgeEl = document.getElementById('pubModalBadge');
+        var imgWrap = document.getElementById('pubModalImageWrap');
         var imgEl = document.getElementById('pubModalImage');
-        var fallbackEl = document.getElementById('pubModalFallbackGradient');
         var waBtn = document.getElementById('pubModalWhatsappBtn');
 
         if (titleEl) titleEl.textContent = title || '';
         if (textEl) textEl.innerHTML = formatParagraphs(contentText);
-        if (dateEl) dateEl.innerHTML = '<i class="fa-regular fa-calendar mr-1.5" aria-hidden="true"></i>' + escapeHtml(date || '');
-
+        if (dateEl) dateEl.textContent = date || '';
         if (badgeEl) {
-            var defaultLabel = type === 'PROMOCION'
-                ? 'Campaña Vigente'
-                : (type === 'FESTIVIDAD' ? 'Saludo Institucional · Fin de Año' : 'Comunicado Oficial');
+            var defaultLabel = type === 'PROMOCION' ? 'Campaña' : (type === 'FESTIVIDAD' ? 'Saludo de fin de año' : 'Comunicado');
             badgeEl.textContent = badgeLabel || defaultLabel;
-            badgeEl.className = 'cme-badge ' + (
-                type === 'FESTIVIDAD'
-                    ? 'cme-badge-gold'
-                    : (type === 'PROMOCION' ? 'cme-badge-crimson' : 'cme-badge-teal')
-            );
+            badgeEl.className = type === 'FESTIVIDAD' || type === 'PROMOCION' ? 'tag-amber' : 'tag-teal';
         }
-
-        if (imgEl && fallbackEl) {
+        if (imgWrap && imgEl) {
             if (image) {
                 imgEl.src = image;
-                imgEl.alt = title || 'Publicación institucional';
-                imgEl.classList.remove('hidden');
-                fallbackEl.classList.add('hidden');
+                imgEl.alt = title || 'Comunicado';
+                imgWrap.classList.remove('hidden');
             } else {
-                imgEl.classList.add('hidden');
-                fallbackEl.classList.remove('hidden');
-                fallbackEl.className = 'w-full h-full flex items-center justify-center bg-teal-50 text-[#0f766e] text-3xl';
+                imgWrap.classList.add('hidden');
             }
         }
-
         if (waBtn) {
             var msg = type === 'FESTIVIDAD'
-                ? 'Hola, gracias por el saludo de fin de año. Deseo consultar horarios o servicios de guardia.'
-                : 'Hola, deseo consultar sobre: *' + (title || '') + '*';
+                ? 'Hola, deseo consultar los horarios de guardia durante las fiestas.'
+                : 'Hola, deseo consultar sobre: ' + (title || '');
             waBtn.href = 'https://wa.me/' + WA_RECEPCION + '?text=' + encodeURIComponent(msg);
         }
-
-        showModal(modal, modalContent);
+        showModal(document.getElementById('pubModal'));
     }
 
     function closePubModal() {
-        hideModal(document.getElementById('pubModal'), document.getElementById('pubModalContent'));
+        hideModal(document.getElementById('pubModal'));
     }
 
-    /* 4. FAQ ACCORDION */
+    /* 4. PREGUNTAS FRECUENTES */
     function toggleFaq(button) {
         if (!button) return;
-        var item = button.closest('.cme-faq-item');
-        var answer = button.nextElementSibling;
+        var item = button.closest('.faq-item');
+        var body = button.nextElementSibling;
         var isExpanded = button.getAttribute('aria-expanded') === 'true';
 
         button.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
         if (item) item.classList.toggle('is-open', !isExpanded);
-        if (answer) answer.classList.toggle('hidden', isExpanded);
+        if (body) body.classList.toggle('hidden', isExpanded);
     }
 
-    /* 5. LEGAL MODALS & COOKIE CONSENT */
+    /* 5. AVISOS LEGALES */
     function openLegalModal(type) {
         var doc = LEGAL_TEXTS[type] || LEGAL_TEXTS.aviso;
         var titleEl = document.getElementById('legalModalTitle');
         var bodyEl = document.getElementById('legalModalBody');
-        var modal = document.getElementById('legalModal');
-        var content = document.getElementById('legalModalContent');
         if (titleEl) titleEl.textContent = doc.title;
         if (bodyEl) bodyEl.innerHTML = doc.html;
-        showModal(modal, content);
+        showModal(document.getElementById('legalModal'));
     }
 
     function closeLegalModal() {
-        hideModal(document.getElementById('legalModal'), document.getElementById('legalModalContent'));
+        hideModal(document.getElementById('legalModal'));
     }
 
-    function initCookieBanner() {
-        try {
-            var saved = window.localStorage.getItem(COOKIE_KEY);
-            var banner = document.getElementById('cookie-consent-banner');
-            if (!saved && banner) {
-                banner.classList.remove('hidden');
-            }
-        } catch (err) {
-            // Ignore storage errors in restricted contexts
-        }
-    }
-
-    function toggleCookieCustomize() {
-        var panel = document.getElementById('cookie-custom-panel');
-        if (panel) panel.classList.toggle('hidden');
-    }
-
-    function saveCookieConsent(level) {
-        var analyticsCheck = document.getElementById('cookie-analytics-check');
-        var data = {
-            level: level,
-            analytics: level === 'all' ? true : Boolean(analyticsCheck && analyticsCheck.checked),
-            date: new Date().toISOString()
-        };
-        try {
-            window.localStorage.setItem(COOKIE_KEY, JSON.stringify(data));
-        } catch (err) {
-            // Ignore storage errors
-        }
-        var banner = document.getElementById('cookie-consent-banner');
-        if (banner) banner.classList.add('hidden');
-    }
-
-    function resetCookiePreferences() {
-        try {
-            window.localStorage.removeItem(COOKIE_KEY);
-        } catch (err) {
-            // Ignore storage errors
-        }
-        var banner = document.getElementById('cookie-consent-banner');
-        if (banner) banner.classList.remove('hidden');
-    }
-
-    /* 6. PROGRESSIVE SCROLL REVEAL */
-    function initScrollReveal() {
-        var nodes = document.querySelectorAll('.reveal-on-scroll');
-        if (!nodes.length) return;
-
-        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-            nodes.forEach(function (el) { el.classList.add('is-visible'); });
-            return;
-        }
-
-        document.documentElement.classList.add('js-enhanced');
-
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-        nodes.forEach(function (el) {
-            var rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.95) {
-                el.classList.add('is-visible');
-            } else {
-                observer.observe(el);
-            }
-        });
-    }
-
-    /* 7. NAVBAR SCROLL STATE & SCROLL SPY */
-    function initNavbarAndSpy() {
-        var navbar = document.getElementById('main-navbar');
-        var scrollBtn = document.getElementById('scrollToTopBtn');
-
-        function handleScroll() {
-            var y = window.scrollY || window.pageYOffset;
-            if (navbar) navbar.classList.toggle('is-scrolled', y > 24);
-            if (scrollBtn) {
-                var showTop = y > 480;
-                scrollBtn.style.opacity = showTop ? '1' : '0';
-                scrollBtn.style.pointerEvents = showTop ? 'auto' : 'none';
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
-
-        if ('IntersectionObserver' in window) {
-            var navLinks = Array.prototype.slice.call(document.querySelectorAll('.cme-nav-link[href^="#"]'));
-            var sections = navLinks.map(function (link) {
-                var id = link.getAttribute('href').slice(1);
-                return document.getElementById(id);
-            }).filter(Boolean);
-
-            var spy = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        var id = entry.target.getAttribute('id');
-                        navLinks.forEach(function (link) {
-                            link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
-                        });
-                    }
-                });
-            }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.02 });
-
-            sections.forEach(function (sec) { spy.observe(sec); });
-
-            var footer = document.querySelector('footer.cme-footer');
-            var waTooltip = document.getElementById('wa-fab-tooltip');
-            if (footer && waTooltip) {
-                waTooltip.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-                var footerObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            waTooltip.style.opacity = '0';
-                            waTooltip.style.transform = 'translateY(6px)';
-                            waTooltip.style.pointerEvents = 'none';
-                        } else {
-                            waTooltip.style.opacity = '1';
-                            waTooltip.style.transform = 'translateY(0)';
-                            waTooltip.style.pointerEvents = 'auto';
-                        }
-                    });
-                }, { threshold: 0.05 });
-                footerObserver.observe(footer);
-            }
-        }
-    }
-
-    /* 8. MOBILE MENU */
+    /* 6. MENÚ MÓVIL */
     function initMobileMenu() {
-        var menuBtn = document.getElementById('menu-toggle');
-        var mobileMenu = document.getElementById('mobile-menu');
-        var menuIcon = document.getElementById('menu-toggle-icon');
+        var btn = document.getElementById('menu-toggle');
+        var menu = document.getElementById('mobile-menu');
+        var icon = document.getElementById('menu-toggle-icon');
+        if (!btn || !menu) return;
 
-        if (!menuBtn || !mobileMenu) return;
-
-        function setMenuOpen(open) {
-            mobileMenu.classList.toggle('hidden', !open);
-            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            if (menuIcon) {
-                menuIcon.className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
-            }
+        function setOpen(open) {
+            menu.classList.toggle('hidden', !open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (icon) icon.className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
         }
 
-        menuBtn.addEventListener('click', function (e) {
+        btn.addEventListener('click', function (e) {
             e.stopPropagation();
-            var isOpen = mobileMenu.classList.contains('hidden');
-            setMenuOpen(isOpen);
+            setOpen(menu.classList.contains('hidden'));
         });
 
         document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
-            link.addEventListener('click', function () { setMenuOpen(false); });
+            link.addEventListener('click', function () { setOpen(false); });
         });
 
         document.addEventListener('click', function (e) {
-            if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
-                setMenuOpen(false);
+            if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+                setOpen(false);
             }
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-                setMenuOpen(false);
-            }
+            if (e.key === 'Escape' && !menu.classList.contains('hidden')) setOpen(false);
         });
     }
 
-    /* 9. DELEGATED CLICK & KEYBOARD BINDINGS */
-    function bindCardsAndModals() {
+    /* 7. EVENTOS */
+    function bindEvents() {
         document.querySelectorAll('.especialidad-item').forEach(function (card) {
             function trigger() {
                 openModal(
@@ -621,10 +431,7 @@
 
         document.querySelectorAll('.js-open-team-modal').forEach(function (el) {
             function trigger() {
-                openTeamModal(
-                    el.getAttribute('data-team-key'),
-                    el.getAttribute('data-team-image')
-                );
+                openTeamModal(el.getAttribute('data-team-key'));
             }
             el.addEventListener('click', trigger);
             if (el.tagName !== 'BUTTON' && el.tagName !== 'A') {
@@ -659,17 +466,16 @@
             }
         });
 
-        // Close modals on backdrop click
         [
             { id: 'modal', close: closeModal },
             { id: 'teamModal', close: closeTeamModal },
             { id: 'pubModal', close: closePubModal },
             { id: 'legalModal', close: closeLegalModal }
         ].forEach(function (cfg) {
-            var backdrop = document.getElementById(cfg.id);
-            if (backdrop) {
-                backdrop.addEventListener('click', function (e) {
-                    if (e.target === backdrop) cfg.close();
+            var el = document.getElementById(cfg.id);
+            if (el) {
+                el.addEventListener('click', function (e) {
+                    if (e.target === el) cfg.close();
                 });
             }
         });
@@ -686,13 +492,10 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         initMobileMenu();
-        initNavbarAndSpy();
-        initScrollReveal();
-        bindCardsAndModals();
-        initCookieBanner();
+        bindEvents();
+        filterSpecialties();
     });
 
-    // Expose public functions for compatibility and inline handlers
     window.openModal = openModal;
     window.closeModal = closeModal;
     window.openTeamModal = openTeamModal;
@@ -705,8 +508,6 @@
     window.setSpecialtyCategory = setSpecialtyCategory;
     window.filterSpecialties = filterSpecialties;
     window.clearSpecialtyFilter = clearSpecialtyFilter;
+    window.toggleAllSpecialties = toggleAllSpecialties;
     window.setPubCategory = setPubCategory;
-    window.saveCookieConsent = saveCookieConsent;
-    window.toggleCookieCustomize = toggleCookieCustomize;
-    window.resetCookiePreferences = resetCookiePreferences;
 })();
