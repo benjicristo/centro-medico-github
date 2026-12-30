@@ -52,6 +52,8 @@ def home(request):
     Renderiza la página pública principal (landing page / portal web) del centro médico.
 
     Plantilla aislada en: `templates/web/index.html` (Separada del sistema interno).
+    Incluye contenido editorial institucional (saludo de fin de año, comunicados y campañas)
+    listo para visualizarse sin depender de tablas o migraciones adicionales.
 
     Parámetros:
         request (HttpRequest): Objeto con los datos de la petición HTTP.
@@ -59,7 +61,189 @@ def home(request):
     Retorna:
         HttpResponse: Render del template 'web/index.html'.
     """
-    return render(request, 'web/index.html')
+    noticia_destacada = {
+        'id': 'fiestas-fin-de-ano-2026',
+        'titulo': '¡Felices Fiestas de Fin de Año y Próspero Año Nuevo!',
+        'subtitulo': 'Mensaje del Dr. Jair Escobar T. y todo el cuerpo médico de Centro Médico Escobar',
+        'tipo': 'FESTIVIDAD',
+        'etiqueta': 'Saludo Institucional · Fin de Año',
+        'fecha': 'Diciembre 2026',
+        'imagen_static': 'web/img/noticia_fiestas.webp',
+        'resumen': (
+            'Al cerrar este año, agradecemos profundamente a las familias de El Alto y La Paz por confiar '
+            'su salud y la de sus seres queridos en nuestras manos. Les deseamos unas fiestas llenas de paz, '
+            'unión y bienestar, recordándoles que nuestra guardia médica y quirúrgica 24/7 permanece a su servicio.'
+        ),
+        'contenido': (
+            'Estimadas familias y pacientes de El Alto y La Paz:\n\n'
+            'En estas fiestas de fin de año, en Centro Médico Escobar queremos expresar nuestro más sincero '
+            'agradecimiento por la confianza depositada en nuestro equipo durante todo el 2026. Cada consulta, '
+            'estudio diagnóstico e intervención quirúrgica reafirma nuestro compromiso con una medicina ética, '
+            'precisa y profundamente humana.\n\n'
+            'Les deseamos una Navidad serena y un Próspero Año Nuevo 2027 colmado de salud, esperanza y unión '
+            'junto a sus seres queridos. Renovamos nuestra vocación de seguir cuidando cada etapa de su vida '
+            'con tecnología de vanguardia y estándares rigurosos de bioseguridad.\n\n'
+            'Durante todos los feriados y celebraciones de fin de año, nuestros servicios de Urgencias, '
+            'Quirófano, Laboratorio Clínico, Rayos X y Ecografía atenderán con total continuidad las 24 horas.\n\n'
+            '• Recepción y Citas: 75993320\n'
+            '• Urgencias Quirúrgicas 24h: 77703729\n\n'
+            'Con afecto y compromiso,\n'
+            'Dr. Jair Escobar T. — Director Médico\n'
+            'Cuerpo Médico, Equipo Quirúrgico y Personal de Enfermería\n'
+            'Centro Médico Escobar · Zona Santiago II, Mall Oscar — El Alto'
+        ),
+        'destacados': [
+            'Guardia Quirúrgica y Urgencias 24/7 sin interrupción',
+            'Laboratorio Clínico, RX y Ecografía activos en feriados',
+            'Recepción 75993320 · Línea Urgencias 77703729',
+        ],
+    }
+
+    noticias = [
+        {
+            'id': 'operativo-guardia-fiestas',
+            'titulo': 'Operativo Especial de Guardia 24/7 en Fiestas de Fin de Año',
+            'tipo': 'NOTICIA',
+            'categoria_filtro': 'NOTICIA',
+            'etiqueta': 'Comunicado Oficial',
+            'fecha': 'Diciembre 2026',
+            'imagen_static': 'web/img/especialidades/Laparoscopia.webp',
+            'resumen': (
+                'Confirmamos la continuidad ininterrumpida de triaje, quirófano, laboratorio clínico, '
+                'rayos X digitales y ecografía durante los feriados de Navidad y Año Nuevo.'
+            ),
+            'contenido': (
+                'Centro Médico Escobar informa a la población de El Alto y zonas aledañas que nuestro '
+                'plan operativo de fiestas de fin de año garantiza atención continua las 24 horas, los 7 días '
+                'de la semana.\n\n'
+                'Permanecerán habilitadas las áreas de:\n'
+                '• Triaje de Enfermería y Urgencias Médicas.\n'
+                '• Quirófano equipado para cirugía laparoscópica y convencional.\n'
+                '• Laboratorio Clínico de urgencia, Rayos X Digitales y Ecografía Doppler.\n\n'
+                'Ante cualquier cuadro agudo, acuda directamente a Zona Santiago II, Mall Oscar, Calle Chiripujio, '
+                'o comuníquese de inmediato a nuestra línea prioritaria de urgencias 77703729.'
+            ),
+        },
+        {
+            'id': 'prevencion-digestiva-cenas',
+            'titulo': 'Prevención Digestiva y Cuidado Vesicular en Cenas Festivas',
+            'tipo': 'NOTICIA',
+            'categoria_filtro': 'NOTICIA',
+            'etiqueta': 'Educación en Salud',
+            'fecha': 'Diciembre 2026',
+            'imagen_static': 'web/img/especialidades/Endoscopia.webp',
+            'resumen': (
+                'Recomendaciones prácticas de nuestro equipo quirúrgico y digestivo para prevenir cólicos '
+                'biliares, gastritis aguda y emergencias abdominales durante las celebraciones.'
+            ),
+            'contenido': (
+                'Durante las celebraciones de fin de año son frecuentes las consultas por dolor abdominal '
+                'agudo, acidez severa y cólicos vesiculares desencadenados por comidas abundantes y grasas.\n\n'
+                'Nuestro equipo recomienda:\n'
+                '• Moderar el consumo de frituras, embutidos, picantes y bebidas alcohólicas.\n'
+                '• Mantener una hidratación adecuada y respetar horarios de comida.\n'
+                '• No automedicarse ante dolor intenso en la parte superior derecha del abdomen o vómitos persistentes.\n\n'
+                'Si presenta síntomas de alerta, nuestro servicio de Ecografía Abdominal y Cirugía General '
+                'está disponible para una evaluación oportuna las 24 horas.'
+            ),
+        },
+        {
+            'id': 'citas-en-linea-qr',
+            'titulo': 'Reserva de Citas en Línea y Pases QR en el Portal de Pacientes',
+            'tipo': 'NOTICIA',
+            'categoria_filtro': 'NOTICIA',
+            'etiqueta': 'Innovación Clínica',
+            'fecha': 'Diciembre 2026',
+            'imagen_static': 'img/Centro_medico_portada.webp',
+            'resumen': (
+                'Agende sus consultas externas desde cualquier dispositivo y reciba su comprobante digital '
+                'con código QR para agilizar su admisión en Mall Oscar, Zona Santiago II.'
+            ),
+            'contenido': (
+                'Con el objetivo de brindar una experiencia más ordenada y reducir tiempos de espera, '
+                'Centro Médico Escobar dispone de su Portal Digital para Pacientes y Personal.\n\n'
+                'A través de la plataforma usted puede:\n'
+                '• Consultar especialidades y horarios disponibles en tiempo real.\n'
+                '• Solicitar su turno médico en línea de forma segura.\n'
+                '• Presentar su pase con código QR directamente en recepción para agilizar el triaje y atención.\n\n'
+                'Para soporte o agendamiento directo, también atendemos por WhatsApp en el 75993320.'
+            ),
+        },
+    ]
+
+    promociones = [
+        {
+            'id': 'campana-preventiva-laboratorio',
+            'titulo': 'Campaña Preventiva de Fin de Año: Laboratorio + Evaluación',
+            'tipo': 'PROMOCION',
+            'categoria_filtro': 'PROMOCION',
+            'etiqueta': 'Campaña Vigente',
+            'fecha': 'Dic 2026 – Ene 2027',
+            'imagen_static': 'web/img/especialidades/Laboratorio.webp',
+            'resumen': (
+                'Comience el nuevo año cuidando su salud con perfiles preventivos de laboratorio clínico '
+                'y orientación médica oportuna para toda la familia.'
+            ),
+            'contenido': (
+                'Aproveche nuestra campaña preventiva de cierre e inicio de año orientada a detectar de forma '
+                'temprana alteraciones metabólicas, hematológicas y hepáticas.\n\n'
+                'Incluye asesoramiento sobre ayuno previo (8 horas), procesamiento con control de calidad '
+                'automatizado y entrega ágil de resultados para su consulta médica.\n\n'
+                'Escriba a Recepción (75993320) para consultar cobertura, requisitos y aranceles vigentes.'
+            ),
+        },
+        {
+            'id': 'jornada-ecografia-doppler',
+            'titulo': 'Jornada de Ecografía Integral y Doppler Color',
+            'tipo': 'PROMOCION',
+            'categoria_filtro': 'PROMOCION',
+            'etiqueta': 'Diagnóstico',
+            'fecha': 'Dic 2026 – Ene 2027',
+            'imagen_static': 'web/img/especialidades/Ecografía.webp',
+            'resumen': (
+                'Estudios ecográficos abdominales, renales, ginecológicos, obstétricos y Doppler vascular '
+                'con transductores multifrecuencia e informe médico inmediato.'
+            ),
+            'contenido': (
+                'Realice su control ecográfico en un ambiente moderno, sin radiación y con equipos de alta '
+                'resolución operados por especialistas en diagnóstico por imagen.\n\n'
+                'Recordatorio de preparación:\n'
+                '• Ecografía abdominal o hepatobiliar: ayuno mínimo de 8 horas.\n'
+                '• Ecografía renal, vesical o pélvica: tomar 1 litro de agua 1 hora antes del estudio.\n\n'
+                'Reserve su horario con anticipación al WhatsApp 75993320.'
+            ),
+        },
+        {
+            'id': 'orientacion-laparoscopia-laser',
+            'titulo': 'Orientación en Cirugía Laparoscópica y Láser Endovascular',
+            'tipo': 'PROMOCION',
+            'categoria_filtro': 'PROMOCION',
+            'etiqueta': 'Unidad Quirúrgica',
+            'fecha': 'Atención Continua',
+            'imagen_static': 'web/img/especialidades/Varices (Láser).webp',
+            'resumen': (
+                'Evaluación especializada para cirugía mínimamente invasiva de vesícula, hernias y '
+                'tratamiento de várices con láser de diodo de rápida recuperación.'
+            ),
+            'contenido': (
+                'Nuestra Unidad Quirúrgica ofrece valoraciones integrales para procedimientos de mínima invasión '
+                'que reducen el dolor postoperatorio y aceleran el retorno a sus actividades cotidianas.\n\n'
+                'Consulte disponibilidad con Dirección Médica para:\n'
+                '• Colecistectomía y apendicectomía laparoscópica.\n'
+                '• Resolución de hernias abdominales.\n'
+                '• Ablación de várices guiada por ecografía Doppler con láser de diodo.\n\n'
+                'Solicite su evaluación en recepción vía WhatsApp al 75993320.'
+            ),
+        },
+    ]
+
+    context = {
+        'noticia_destacada': noticia_destacada,
+        'noticias': noticias,
+        'promociones': promociones,
+        'publicaciones_todas': noticias + promociones,
+    }
+    return render(request, 'web/index.html', context)
 
 
 @never_cache

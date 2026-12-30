@@ -69,6 +69,20 @@ class CustomUserViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'web/index.html')
 
+    def test_home_page_renders_team_and_holiday_news(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'web/index.html')
+        self.assertTemplateUsed(response, 'web/_pub_card.html')
+        for key in ('noticia_destacada', 'noticias', 'promociones', 'publicaciones_todas'):
+            self.assertIn(key, response.context)
+        self.assertContains(response, 'Cuerpo Médico y Equipo Quirúrgico')
+        self.assertContains(response, 'Dr. Jair Escobar T.')
+        self.assertContains(response, 'Felices Fiestas de Fin de Año')
+        self.assertContains(response, '75993320')
+        self.assertContains(response, '77703729')
+        self.assertContains(response, 'landing.js')
+
     def test_login_page_status(self):
         response = self.client.get('/usuarios/login/')
         self.assertEqual(response.status_code, 200)

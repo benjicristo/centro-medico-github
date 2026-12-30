@@ -1,0 +1,55 @@
+{% load static %}
+<article
+    class="pub-card cme-surface-card group flex flex-col overflow-hidden h-full reveal-on-scroll js-open-pub-modal"
+    data-pub-category="{{ p.categoria_filtro|default:p.tipo }}"
+    data-pub-title="{{ p.titulo }}"
+    data-pub-content="{{ p.contenido|default:p.resumen }}"
+    data-pub-type="{{ p.tipo }}"
+    data-pub-badge="{{ p.etiqueta|default:'Comunicado Oficial' }}"
+    data-pub-date="{{ p.fecha }}"
+    data-pub-image="{% if p.imagen_static %}{% static p.imagen_static %}{% elif p.imagen %}{{ p.imagen.url }}{% endif %}"
+    role="button"
+    tabindex="0"
+    aria-label="Leer {{ p.titulo }}"
+>
+    <div class="pub-card-media relative overflow-hidden bg-slate-100">
+        {% if p.imagen_static %}
+            <img loading="lazy" src="{% static p.imagen_static %}" alt="{{ p.titulo }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+        {% elif p.imagen %}
+            <img loading="lazy" src="{{ p.imagen.url }}" alt="{{ p.titulo }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+        {% else %}
+            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-50 to-slate-100 text-[#0f766e] text-3xl">
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+        {% endif %}
+        <div class="pub-card-media-overlay"></div>
+        <span class="pub-card-badge {% if p.tipo == 'PROMOCION' %}pub-card-badge-campaign{% else %}pub-card-badge-news{% endif %}">
+            {% if p.tipo == 'PROMOCION' %}
+                <i class="fa-solid fa-star text-[10px]" aria-hidden="true"></i>
+            {% else %}
+                <i class="fa-regular fa-newspaper text-[10px]" aria-hidden="true"></i>
+            {% endif %}
+            <span>{{ p.etiqueta|default:'Comunicado Oficial' }}</span>
+        </span>
+    </div>
+
+    <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+        <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500 tracking-wide">
+                <i class="fa-regular fa-calendar text-[#0f766e]" aria-hidden="true"></i>
+                <span>{{ p.fecha }}</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-[#0b1b34] leading-snug line-clamp-2 group-hover:text-[#0f766e] transition-colors">
+                {{ p.titulo }}
+            </h3>
+            <p class="text-[13.5px] text-slate-600 leading-relaxed line-clamp-3">
+                {{ p.resumen }}
+            </p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[13px] font-bold {% if p.tipo == 'PROMOCION' %}text-amber-700{% else %}text-[#0f766e]{% endif %}">
+            <span>Leer comunicado completo</span>
+            <i class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+        </div>
+    </div>
+</article>
