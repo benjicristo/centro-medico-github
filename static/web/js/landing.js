@@ -156,7 +156,7 @@
         if (!modalEl || modalEl.classList.contains('hidden')) return;
         modalEl.classList.add('hidden');
         modalEl.classList.remove('flex');
-        if (!document.querySelector('.cme-modal-backdrop.flex')) {
+        if (!document.querySelector('.ai-modal-backdrop.flex')) {
             document.body.style.overflow = '';
         }
     }
@@ -164,7 +164,7 @@
     /* 1. ESPECIALIDADES: BÚSQUEDA, CATEGORÍAS Y "VER TODAS" */
     function setSpecialtyCategory(category) {
         activeSpecialtyCategory = category || 'ALL';
-        document.querySelectorAll('.spec-tab').forEach(function (btn) {
+        document.querySelectorAll('.specialty-tab-btn').forEach(function (btn) {
             var isMatch = btn.getAttribute('data-cat-btn') === activeSpecialtyCategory;
             btn.classList.toggle('active', isMatch);
             btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
@@ -275,8 +275,8 @@
         if (schedEl) schedEl.textContent = data.schedule;
         if (listEl) {
             listEl.innerHTML = data.protocols.map(function (item) {
-                return '<li class="flex items-start gap-2.5 text-[14px] text-[#475569] leading-snug">' +
-                    '<i class="fa-solid fa-check text-[#0D6B63] mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
+                return '<li class="flex items-start gap-2.5 text-[14px] text-slate-700 leading-snug">' +
+                    '<i class="fa-solid fa-check text-[#0f766e] mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
                     '<span>' + escapeHtml(item) + '</span></li>';
             }).join('');
         }
@@ -293,7 +293,7 @@
     /* 3. NOTICIAS Y CAMPAÑAS */
     function setPubCategory(category) {
         activePubCategory = category || 'ALL';
-        document.querySelectorAll('.pub-tab').forEach(function (btn) {
+        document.querySelectorAll('.pub-tab-btn').forEach(function (btn) {
             var isMatch = btn.getAttribute('data-pub-btn') === activePubCategory;
             btn.classList.toggle('active', isMatch);
             btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
@@ -326,7 +326,9 @@
         if (badgeEl) {
             var defaultLabel = type === 'PROMOCION' ? 'Campaña' : (type === 'FESTIVIDAD' ? 'Saludo de fin de año' : 'Comunicado');
             badgeEl.textContent = badgeLabel || defaultLabel;
-            badgeEl.className = type === 'FESTIVIDAD' || type === 'PROMOCION' ? 'tag-amber' : 'tag-teal';
+            badgeEl.className = 'ai-badge ' + (
+                type === 'FESTIVIDAD' ? 'ai-badge-gold' : (type === 'PROMOCION' ? 'ai-badge-pink' : 'ai-badge-teal')
+            );
         }
         if (imgWrap && imgEl) {
             if (image) {
@@ -353,7 +355,7 @@
     /* 4. PREGUNTAS FRECUENTES */
     function toggleFaq(button) {
         if (!button) return;
-        var item = button.closest('.faq-item');
+        var item = button.closest('.ai-faq-item');
         var body = button.nextElementSibling;
         var isExpanded = button.getAttribute('aria-expanded') === 'true';
 

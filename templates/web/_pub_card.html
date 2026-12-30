@@ -1,6 +1,6 @@
 {% load static %}
 <article
-    class="pub-card notice-card group flex flex-col justify-between h-full js-open-pub-modal"
+    class="pub-card ai-card {% if p.tipo == 'PROMOCION' %}ai-card-pink{% endif %} flex flex-col justify-between h-full p-5 sm:p-6 cursor-pointer js-open-pub-modal"
     data-pub-category="{{ p.categoria_filtro|default:p.tipo }}"
     data-pub-title="{{ p.titulo }}"
     data-pub-content="{{ p.contenido|default:p.resumen }}"
@@ -12,35 +12,27 @@
     tabindex="0"
     aria-label="Leer {{ p.titulo }}"
 >
-    {% if p.imagen_static %}
-    <div class="pub-thumb">
-        <img loading="lazy" src="{% static p.imagen_static %}" alt="{{ p.titulo }}">
-    </div>
-    {% elif p.imagen %}
-    <div class="pub-thumb">
-        <img loading="lazy" src="{{ p.imagen.url }}" alt="{{ p.titulo }}">
-    </div>
-    {% endif %}
+    <div class="{% if p.tipo == 'PROMOCION' %}card-accent-bar-pink{% else %}card-accent-bar-teal{% endif %}"></div>
 
-    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-        <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-3 text-xs">
-                <span class="{% if p.tipo == 'PROMOCION' %}tag-amber{% else %}tag-teal{% endif %}">
-                    {{ p.etiqueta|default:'Comunicado' }}
-                </span>
-                <time class="text-[#64748B] font-medium whitespace-nowrap">{{ p.fecha }}</time>
-            </div>
-            <h3 class="font-serif-display text-[19px] font-semibold text-[#14212B] leading-snug group-hover:text-[#0D6B63] transition-colors">
-                {{ p.titulo }}
-            </h3>
-            <p class="text-[14px] text-[#475569] leading-relaxed line-clamp-3">
-                {{ p.resumen }}
-            </p>
+    <div class="space-y-3 mt-1">
+        <div class="flex items-center justify-between gap-2">
+            <span class="ai-badge {% if p.tipo == 'PROMOCION' %}ai-badge-pink{% else %}ai-badge-teal{% endif %}">
+                {{ p.etiqueta|default:'Comunicado' }}
+            </span>
+            <time class="text-[11px] font-mono font-bold text-slate-500 whitespace-nowrap">{{ p.fecha }}</time>
         </div>
 
-        <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0D6B63] pt-2">
-            <span>Leer comunicado</span>
-            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true"></i>
-        </span>
+        <h3 class="text-[17px] font-black text-[#0a192f] leading-snug">
+            {{ p.titulo }}
+        </h3>
+
+        <p class="text-[13.5px] text-slate-600 leading-relaxed line-clamp-3">
+            {{ p.resumen }}
+        </p>
+    </div>
+
+    <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black {% if p.tipo == 'PROMOCION' %}text-[#be185d]{% else %}text-[#0f766e]{% endif %}">
+        <span>Leer comunicado</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
     </div>
 </article>

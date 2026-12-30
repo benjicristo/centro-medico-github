@@ -1,288 +1,409 @@
 /* ==========================================================================
-   CENTRO MÉDICO ESCOBAR — HOJA DE ESTILOS INSTITUCIONAL (MOBILE-FIRST)
-   Inspiración: Mayo Clinic, Clínica Alemana, Clínica del Sur, One Medical.
-   Superficies limpias, tipografía editorial legible, cero adornos artificiales.
+   CENTRO MÉDICO ESCOBAR — SISTEMA VECTORIAL ILLUSTRATOR (MÓVIL-PRIMERO)
+   Paleta: Blanco Puro (#FFF), Azul Marino (#0a192f), Verde Teal (#0f766e),
+   Rosa Quirúrgico (#ff1493), Cyan (#06b6d4), Dorado Festivo (#d97706)
    ========================================================================== */
 
 :root {
-    --bg: #ffffff;
-    --bg-soft: #f7f8f7;
-    --ink: #14212b;
-    --ink-body: #475569;
-    --ink-muted: #64748b;
-    --border: #e5e9e8;
-    --border-strong: #cbd5d3;
-
-    --teal: #0d6b63;
-    --teal-hover: #09524c;
-    --teal-tint: #eef5f4;
-
-    --red: #b91c1c;
-    --red-hover: #991b1b;
-    --red-tint: #fef2f2;
-
-    --holiday-bg: #faf7f0;
-    --holiday-border: #e4d5b7;
-    --holiday-accent: #9c722c;
-    --holiday-ink: #5c4014;
+    --primary: #0f766e;
+    --primary-light: #0d9488;
+    --primary-hover: #115e59;
+    --primary-subtle: #f0fdfa;
+    --navy-dark: #0a192f;
+    --navy-blue: #1e3a8a;
+    --slate-text: #334155;
+    --slate-muted: #64748b;
+    --slate-border: #cbd5e1;
+    --slate-light: #f8fafc;
+    --hot-pink: #ff1493;
+    --pink-deep: #be185d;
+    --hot-pink-subtle: #fdf2f8;
+    --cyan-accent: #06b6d4;
+    --gold-accent: #d97706;
+    --gold-light: #f59e0b;
+    --gold-subtle: #fffbeb;
+    --surface-white: #ffffff;
 }
 
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
-html {
+html, body {
+    background-color: #ffffff;
+    color: var(--navy-dark);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
-    -webkit-text-size-adjust: 100%;
-}
-
-body {
     margin: 0;
     padding: 0;
-    background-color: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
-
-.font-serif-display {
-    font-family: 'Source Serif 4', Georgia, Cambria, "Times New Roman", serif;
-    letter-spacing: -0.02em;
 }
 
 ::selection {
-    background-color: var(--teal);
+    background-color: var(--hot-pink);
     color: #ffffff;
 }
 
 :focus-visible {
-    outline: 2px solid var(--teal);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
-/* ==========================================================================
-   NAVEGACIÓN SUPERIOR
-   ========================================================================== */
-.top-strip {
-    background-color: var(--ink);
-    color: #e2e8f0;
-    font-size: 12px;
+/* Lienzo vectorial de fondo */
+#medical-3d-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: #ffffff;
 }
 
-.site-nav {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-link {
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-body);
-    text-decoration: none;
-    white-space: nowrap;
-    border-radius: 8px;
-    transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.nav-link:hover {
-    color: var(--ink);
-    background-color: var(--bg-soft);
-}
-
-.nav-access {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--teal);
-    text-decoration: none;
-    padding: 7px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    white-space: nowrap;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.nav-access:hover {
-    border-color: var(--teal);
-    background-color: var(--teal-tint);
+.content-layer {
+    position: relative;
+    z-index: 1;
 }
 
 /* ==========================================================================
-   BOTONES SOBRIOS Y ACCESIBLES (TAMAÑO TÁCTIL MÓVIL >= 44px)
+   TARJETAS VECTORIALES (EQUILIBRADAS EN MÓVIL Y ESCRITORIO)
    ========================================================================== */
-.btn-teal,
-.btn-outline,
-.btn-urgent {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 11px 20px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+.ai-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0px var(--navy-dark);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    position: relative;
 }
 
-.btn-teal {
-    background-color: var(--teal);
-    color: #ffffff;
-    border: 1px solid var(--teal);
+.ai-card:hover {
+    transform: translate(-1.5px, -1.5px);
+    border-color: var(--primary);
+    box-shadow: 5px 5px 0px var(--primary);
 }
 
-.btn-teal:hover {
-    background-color: var(--teal-hover);
-    border-color: var(--teal-hover);
-    color: #ffffff;
+.ai-card-static {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0px var(--navy-dark);
+    position: relative;
 }
 
-.btn-outline {
-    background-color: #ffffff;
-    color: var(--ink);
-    border: 1px solid var(--border-strong);
+.ai-card-pink:hover {
+    border-color: var(--hot-pink);
+    box-shadow: 5px 5px 0px var(--hot-pink);
 }
 
-.btn-outline:hover {
-    border-color: var(--teal);
-    color: var(--teal);
+.ai-card-blue:hover {
+    border-color: var(--navy-blue);
+    box-shadow: 5px 5px 0px var(--navy-blue);
 }
 
-.btn-urgent {
-    background-color: #ffffff;
-    color: var(--red);
-    border: 1px solid #fecaca;
+.ai-holiday-card {
+    background: linear-gradient(135deg, #fffdf7 0%, #ffffff 55%, #f0fdfa 100%);
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 18px;
+    box-shadow: 3.5px 3.5px 0px var(--navy-dark);
+    position: relative;
 }
 
-.btn-urgent:hover {
-    background-color: var(--red-tint);
-    border-color: #fca5a5;
+/* Tiras superiores de color */
+.card-accent-bar-teal,
+.card-accent-bar-pink,
+.card-accent-bar-blue,
+.card-accent-bar-gold {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    z-index: 2;
 }
 
-.btn-urgent-solid {
+.card-accent-bar-teal { background: linear-gradient(90deg, #0f766e, #06b6d4); }
+.card-accent-bar-pink { background: linear-gradient(90deg, #ff1493, #e11d48); }
+.card-accent-bar-blue { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
+.card-accent-bar-gold { background: linear-gradient(90deg, #d97706, #f59e0b, #0f766e); }
+
+/* Nodos de anclaje Bézier (solo en tarjetas protagonistas) */
+.ai-node {
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border: 2px solid var(--hot-pink);
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.ai-node-teal { border-color: var(--primary); }
+.ai-node-gold { border-color: var(--gold-accent); }
+.ai-node-tl { top: -4px; left: -4px; }
+.ai-node-tr { top: -4px; right: -4px; }
+.ai-node-bl { bottom: -4px; left: -4px; }
+.ai-node-br { bottom: -4px; right: -4px; }
+
+/* ==========================================================================
+   BOTONES VECTORIALES (ÁREA TÁCTIL MÓVIL >= 44px)
+   ========================================================================== */
+.ai-btn-primary,
+.ai-btn-outline,
+.ai-btn-pink,
+.ai-btn-gold {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    padding: 10px 18px;
-    border-radius: 9px;
-    background-color: var(--red);
-    color: #ffffff;
-    border: 1px solid var(--red);
-    font-size: 14px;
-    font-weight: 600;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 0.875rem;
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 11px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.15s ease;
+    white-space: nowrap;
 }
 
-.btn-urgent-solid:hover {
-    background-color: var(--red-hover);
+.ai-btn-primary {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #ffffff;
+    box-shadow: 3px 3px 0px var(--navy-dark);
+}
+
+.ai-btn-primary:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px var(--navy-dark);
     color: #ffffff;
 }
 
-/* ==========================================================================
-   HERO & AVISO DE TEMPORADA
-   ========================================================================== */
-.hero-photo-frame {
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background-color: var(--bg-soft);
+.ai-btn-outline {
+    background-color: #ffffff;
+    color: var(--navy-dark);
+    box-shadow: 3px 3px 0px var(--slate-border);
 }
 
-.holiday-strip {
-    background-color: var(--holiday-bg);
-    border-top: 1px solid var(--holiday-border);
-    border-bottom: 1px solid var(--holiday-border);
-    color: var(--holiday-ink);
+.ai-btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 3px 3px 0px var(--primary);
+}
+
+.ai-btn-pink {
+    background: linear-gradient(135deg, #e11d48 0%, #be185d 100%);
+    color: #ffffff;
+    box-shadow: 3px 3px 0px var(--navy-dark);
+}
+
+.ai-btn-pink:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px var(--navy-dark);
+    color: #ffffff;
+}
+
+.ai-btn-gold {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: var(--navy-dark);
+    box-shadow: 3px 3px 0px var(--navy-dark);
+}
+
+.ai-btn-gold:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px var(--navy-dark);
+    color: var(--navy-dark);
 }
 
 /* ==========================================================================
-   BUSCADOR, PESTAÑAS Y TARJETAS DE ESPECIALIDADES
+   NAVEGACIÓN
    ========================================================================== */
-.search-field {
+.ai-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.ai-nav-link:hover {
+    color: var(--primary);
+    background-color: rgba(15, 118, 110, 0.08);
+}
+
+.ai-nav-btn-portal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 13px;
+    background: #ffffff;
+    color: var(--navy-dark);
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 9px;
+    box-shadow: 2px 2px 0px var(--navy-dark);
+    transition: all 0.14s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ai-nav-btn-portal:hover {
+    background: var(--navy-dark);
+    color: #ffffff;
+}
+
+.ai-nav-btn-portal:hover i {
+    color: #2dd4bf;
+}
+
+/* ==========================================================================
+   BADGES VECTORIALES
+   ========================================================================== */
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid currentColor;
+}
+
+.ai-badge-teal {
+    background-color: #ccfbf1;
+    color: #0f766e;
+    border-color: #14b8a6;
+}
+
+.ai-badge-pink {
+    background-color: #ffe4e6;
+    color: #be185d;
+    border-color: #f43f5e;
+}
+
+.ai-badge-navy {
+    background-color: #e0e7ff;
+    color: #1e3a8a;
+    border-color: #6366f1;
+}
+
+.ai-badge-gold {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #d97706;
+}
+
+/* ==========================================================================
+   BUSCADOR, PESTAÑAS Y TARJETAS DE ESPECIALIDADES (MÓVIL COMPACTO)
+   ========================================================================== */
+.ai-search-input {
     width: 100%;
     min-height: 46px;
-    background-color: #ffffff;
-    border: 1px solid var(--border-strong);
-    border-radius: 9px;
+    background: #ffffff;
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 11px;
     padding: 10px 42px 10px 42px;
-    font-size: 15px;
-    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy-dark);
+    box-shadow: 2.5px 2.5px 0px var(--slate-border);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.search-field::placeholder {
-    color: #94a3b8;
+.ai-search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 3px 3px 0px var(--primary);
 }
 
-.search-field:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(13, 107, 99, 0.12);
-}
-
-.filter-tab {
+.specialty-tab-btn,
+.pub-tab-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-body);
-    background-color: #ffffff;
-    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border: 1.5px solid var(--navy-dark);
+    background: #ffffff;
+    color: var(--navy-dark);
+    box-shadow: 2.5px 2.5px 0px var(--slate-border);
+    transition: all 0.14s ease;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.15s ease;
 }
 
-.filter-tab:hover {
-    border-color: var(--border-strong);
-    color: var(--ink);
+.specialty-tab-btn:hover,
+.pub-tab-btn:hover {
+    border-color: var(--primary);
+    box-shadow: 2.5px 2.5px 0px var(--primary);
 }
 
-.filter-tab.active {
-    background-color: var(--ink);
+.specialty-tab-btn.active,
+.pub-tab-btn.active {
+    background: linear-gradient(135deg, #0a192f 0%, #0f766e 100%);
     color: #ffffff;
-    border-color: var(--ink);
-}
-
-.filter-tab .count {
-    font-size: 11px;
-    opacity: 0.72;
+    border-color: var(--navy-dark);
+    box-shadow: 3px 3px 0px var(--hot-pink);
 }
 
 .especialidad-item {
-    background-color: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0px var(--navy-dark);
     overflow: hidden;
     display: flex;
     flex-direction: row;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    position: relative;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .especialidad-item:hover {
-    border-color: var(--teal);
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 4.5px 4.5px 0px var(--primary);
+    border-color: var(--primary);
+}
+
+.especialidad-item[data-category="QUIRURGICA"]:hover {
+    border-color: var(--hot-pink);
+    box-shadow: 4.5px 4.5px 0px var(--hot-pink);
+}
+
+.especialidad-item[data-category="CONSULTA"]:hover {
+    border-color: var(--navy-blue);
+    box-shadow: 4.5px 4.5px 0px var(--navy-blue);
 }
 
 .especialidad-item .spec-thumb {
-    width: 104px;
-    min-height: 108px;
+    position: relative;
+    width: 108px;
+    min-height: 112px;
     flex-shrink: 0;
-    background-color: var(--bg-soft);
+    border-right: 1.5px solid var(--navy-dark);
+    background: #f1f5f9;
     overflow: hidden;
 }
 
@@ -290,6 +411,15 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.especialidad-item:hover .spec-thumb img {
+    transform: scale(1.05);
+}
+
+.especialidad-item .num-badge {
+    display: none;
 }
 
 @media (min-width: 640px) {
@@ -300,258 +430,211 @@ body {
         width: 100%;
         min-height: 0;
         aspect-ratio: 16 / 10;
+        border-right: none;
+        border-bottom: 1.5px solid var(--navy-dark);
+    }
+    .especialidad-item .num-badge {
+        display: inline-block;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 800;
+        font-size: 0.64rem;
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: #ffffff;
+        border: 1px solid #ffffff;
+        box-shadow: 2px 2px 0px rgba(10, 25, 47, 0.3);
+        z-index: 3;
     }
 }
+
+.num-badge-pink { background: #be185d; }
+.num-badge-teal { background: #0f766e; }
+.num-badge-blue { background: #1e3a8a; }
 
 .is-collapsed-extra {
     display: none !important;
 }
 
 /* ==========================================================================
-   CUERPO MÉDICO, UNIDADES Y EQUIPAMIENTO
+   CUERPO MÉDICO — MINI ARTBOARDS VECTORIALES
    ========================================================================== */
-.director-card {
-    background-color: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-}
-
-.unit-card {
-    background-color: #ffffff;
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--teal);
+.unit-artboard {
+    border: 1px dashed var(--slate-border);
     border-radius: 12px;
-    padding: 24px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    background: linear-gradient(180deg, #f8fafc 0%, #f0fdfa 100%);
+    padding: 12px 14px;
 }
 
-.unit-card:hover {
-    background-color: #fcfdfd;
-    border-right-color: var(--border-strong);
-    border-bottom-color: var(--border-strong);
-    border-left-color: var(--border-strong);
+.unit-artboard-pink {
+    background: linear-gradient(180deg, #f8fafc 0%, #fdf2f8 100%);
+    border-color: #f9a8d4;
 }
 
-.unit-card-urgent {
-    border-top-color: var(--red);
+.unit-artboard-blue {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    border-color: #a5b4fc;
 }
 
-.facility-card {
-    background-color: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.facility-thumb {
-    aspect-ratio: 16 / 10;
-    background-color: var(--bg-soft);
-    overflow: hidden;
-}
-
-.facility-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* ==========================================================================
-   NOTICIAS, SALUDO DE FIN DE AÑO Y ETIQUETAS
-   ========================================================================== */
-.holiday-card {
-    background-color: var(--holiday-bg);
-    border: 1px solid var(--holiday-border);
-    border-left: 4px solid var(--holiday-accent);
-    border-radius: 12px;
-}
-
-.notice-card {
-    background-color: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.notice-card:hover {
-    border-color: var(--teal);
-    background-color: #fcfdfd;
-}
-
-.pub-thumb {
-    aspect-ratio: 16 / 9;
-    background-color: var(--bg-soft);
-    overflow: hidden;
-}
-
-.pub-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.tag-teal,
-.tag-amber,
-.tag-red,
-.tag-slate {
+.focus-chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 3px 9px;
-    border-radius: 999px;
-}
-
-.tag-teal {
-    background-color: var(--teal-tint);
-    color: var(--teal);
-}
-
-.tag-amber {
-    background-color: #fef3c7;
-    color: #92400e;
-}
-
-.tag-red {
-    background-color: var(--red-tint);
-    color: var(--red);
-}
-
-.tag-slate {
-    background-color: #f1f5f9;
-    color: var(--ink-body);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #f8fafc;
+    color: var(--navy-dark);
+    border: 1px solid var(--slate-border);
 }
 
 /* ==========================================================================
-   PREGUNTAS FRECUENTES (LÍNEAS LIMPIAS SIN CAJAS PESADAS)
+   ACORDEÓN FAQ VECTORIAL
    ========================================================================== */
-.faq-list {
-    border-top: 1px solid var(--border);
+.ai-faq-item {
+    background: rgba(255, 255, 255, 0.98);
+    border: 1.5px solid var(--navy-dark);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0px var(--navy-dark);
+    overflow: hidden;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.faq-item {
-    border-bottom: 1px solid var(--border);
+.ai-faq-item:hover,
+.ai-faq-item.is-open {
+    border-color: var(--primary);
+    box-shadow: 3.5px 3.5px 0px var(--primary);
 }
 
-.faq-btn {
+.ai-faq-btn {
     width: 100%;
-    padding: 18px 4px;
+    padding: 16px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
     text-align: left;
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 15.5px;
-    font-weight: 600;
-    color: var(--ink);
+    font-weight: 800;
+    color: var(--navy-dark);
+    font-size: 0.95rem;
+    gap: 14px;
 }
 
-.faq-btn:hover {
-    color: var(--teal);
-}
-
-.faq-icon {
-    color: var(--ink-muted);
+.ai-faq-icon {
     transition: transform 0.2s ease;
+    color: var(--primary);
     flex-shrink: 0;
 }
 
-.faq-item.is-open .faq-icon {
+.ai-faq-item.is-open .ai-faq-icon {
     transform: rotate(180deg);
-    color: var(--teal);
 }
 
-.faq-body {
-    padding: 0 4px 20px 4px;
-    font-size: 14.5px;
-    color: var(--ink-body);
+.ai-faq-body {
+    padding: 14px 18px 18px 18px;
+    font-size: 0.9rem;
+    color: var(--slate-text);
     line-height: 1.65;
+    border-top: 1px dashed var(--slate-border);
+    background: #fcfefe;
 }
 
 /* ==========================================================================
-   PIE DE PÁGINA & BARRA DE ACCIÓN MÓVIL
+   FOOTER SOCIALES, BARRA MÓVIL & WHATSAPP FAB ESCRITORIO
    ========================================================================== */
-.site-footer {
-    background-color: var(--ink);
-    color: #cbd5e1;
+.footer-social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1.5px solid var(--navy-dark);
+    background: #ffffff;
+    color: var(--navy-dark);
+    box-shadow: 2px 2px 0px var(--navy-dark);
+    text-decoration: none;
+    transition: all 0.14s ease;
 }
 
-.mobile-action-bar {
+.footer-social-btn:hover {
+    transform: translate(-1px, -1px);
+    background: var(--navy-dark);
+    color: #ffffff;
+}
+
+.ai-mobile-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 40;
-    background-color: rgba(255, 255, 255, 0.98);
-    border-top: 1px solid var(--border);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px;
-    box-shadow: 0 -4px 16px rgba(20, 33, 43, 0.06);
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 2px solid var(--navy-dark);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
 }
 
-.desktop-wa-btn {
+.ai-whatsapp-fab {
     position: fixed;
     right: 22px;
     bottom: 22px;
     z-index: 40;
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
     border-radius: 9999px;
-    background-color: #15803d;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
     color: #ffffff;
+    border: 2px solid var(--navy-dark);
+    box-shadow: 3.5px 3.5px 0px var(--navy-dark);
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 1.65rem;
     text-decoration: none;
-    box-shadow: 0 6px 20px rgba(20, 33, 43, 0.18);
-    transition: background-color 0.15s ease, transform 0.15s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.desktop-wa-btn:hover {
-    background-color: #166534;
-    transform: translateY(-2px);
+.ai-whatsapp-fab:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 5px 5px 0px var(--navy-dark);
     color: #ffffff;
 }
 
 /* ==========================================================================
-   MODALES (HOJA INFERIOR EN MÓVIL, CENTRADO EN ESCRITORIO)
+   MODALES VECTORIALES (HOJA INFERIOR EN MÓVIL)
    ========================================================================== */
-.cme-modal-backdrop {
-    background-color: rgba(20, 33, 43, 0.58);
+.ai-modal-backdrop {
+    background-color: rgba(10, 25, 47, 0.65);
+    backdrop-filter: blur(4px);
 }
 
-.cme-modal-dialog {
-    background-color: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 24px 56px -16px rgba(20, 33, 43, 0.35);
+.ai-modal-dialog {
+    background: #ffffff;
+    border: 2px solid var(--navy-dark);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0px var(--navy-dark);
     position: relative;
     max-height: 90dvh;
     overflow-y: auto;
 }
 
 @media (max-width: 639px) {
-    .cme-modal-backdrop {
+    .ai-modal-backdrop {
         align-items: flex-end !important;
         padding: 0 !important;
     }
-    .cme-modal-dialog {
-        border-radius: 18px 18px 0 0;
+    .ai-modal-dialog {
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+        box-shadow: 0 -4px 0px var(--navy-dark);
         max-height: 88dvh;
         width: 100%;
     }
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-.hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
