@@ -5,11 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página No Encontrada (404) | Centro Médico Escobar</title>
+    <title>Página No Encontrada (404) | {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</title>
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Icono y color del navegador -->
-    <link rel="icon" type="image/png" href="{% static 'img/icono.png' %}">
+    <link rel="icon" type="image/png" href="{{ identidad_sistema.favicon_url }}">
     <meta name="theme-color" content="#0f766e">
 
     <!-- Configuración de estilos -->
@@ -52,18 +52,24 @@
         <header class="py-4 border-b border-[#0a192f] bg-white/95 backdrop-blur-sm shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
                 <a href="/" class="flex items-center gap-3">
-                    <img src="{% static 'img/logo.png' %}" alt="Centro Médico Escobar" class="h-10 w-auto">
+                    {% if clinica_actual and clinica_actual.logo %}
+                        <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
+                    {% else %}
+                        <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="h-10 w-auto object-contain">
+                    {% endif %}
                     <div class="hidden sm:flex flex-col">
                         <span class="text-xs font-black tracking-tight text-[#0a192f] uppercase">
-                            Centro Médico Escobar &bull; El Alto
+                            {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}
                         </span>
-                        <span class="text-[10px] font-mono text-[#0f766e] font-bold">Unidad Quirúrgica 24/7</span>
+                        <span class="text-[10px] font-mono text-[#0f766e] font-bold">{{ identidad_sistema.eslogan }}</span>
                     </div>
                 </a>
-                <a href="tel:+59177703729" class="text-xs font-black text-[#be185d] flex items-center gap-1.5 bg-pink-50 px-3 py-1.5 rounded-full border border-pink-300">
-                    <i class="fa-solid fa-truck-medical text-[#ff1493]"></i>
-                    <span>Urgencias 24h: <strong>77703729</strong></span>
+                {% if clinica_actual and clinica_actual.telefono %}
+                <a href="tel:{{ clinica_actual.telefono|cut:' ' }}" class="text-xs font-black text-[#0f766e] flex items-center gap-1.5 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200">
+                    <i class="fa-solid fa-phone text-[#0f766e]"></i>
+                    <span>Contacto: <strong>{{ clinica_actual.telefono }}</strong></span>
                 </a>
+                {% endif %}
             </div>
         </header>
 
@@ -83,7 +89,7 @@
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#ff1493] animate-pulse"></span>
                         <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#0a192f]">
-                            CENTRO MÉDICO ESCOBAR · ERROR 404
+                            {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema|upper }} · ERROR 404
                         </span>
                     </div>
                     <span class="px-2.5 py-0.5 rounded-md bg-pink-100 border border-[#ff1493] text-[10px] font-extrabold text-[#be185d] font-mono">
@@ -130,33 +136,34 @@
                 </h1>
                 
                 <p class="text-sm text-slate-600 mt-2 mb-6 leading-relaxed max-w-md mx-auto">
-                    Es posible que el enlace haya sido trasladado o la dirección escrita no sea correcta. Nuestros servicios médicos y la guardia quirúrgica 24 horas continúan operativos con total normalidad.
+                    Es posible que el enlace haya sido trasladado o la dirección escrita no sea correcta. Puedes volver al inicio o ingresar al panel del sistema.
                 </p>
 
-                <!-- Botones de Acción Obligatorios -->
+                <!-- Botones de Acción -->
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a href="/" class="ai-btn-primary">
                         <i class="fa-solid fa-house text-white"></i>
                         <span>Regresar al Inicio</span>
                     </a>
-                    <a href="https://wa.me/59177703729?text=Urgencia%20m%C3%A9dica%2024%20horas" target="_blank" rel="noopener" class="ai-btn-pink">
-                        <i class="fa-solid fa-phone-volume text-white"></i>
-                        <span>Urgencias: 77703729</span>
+                    <a href="{% url 'dashboard' %}" class="ai-btn-pink">
+                        <i class="fa-solid fa-gauge-high text-white"></i>
+                        <span>Ir al Panel</span>
                     </a>
                 </div>
 
-                <!-- Subtexto con teléfono de recepción -->
+                {% if clinica_actual and clinica_actual.telefono %}
                 <p class="text-xs text-slate-500 mt-6 pt-4 border-t border-slate-200">
-                    ¿Deseas programar una consulta presencial? Llama a Recepción Central: 
-                    <a href="tel:+59175993320" class="font-black text-[#0f766e] hover:underline">75993320</a>
+                    ¿Necesitas asistencia? Comunícate al: 
+                    <a href="tel:{{ clinica_actual.telefono|cut:' ' }}" class="font-black text-[#0f766e] hover:underline">{{ clinica_actual.telefono }}</a>
                 </p>
+                {% endif %}
 
             </div>
         </main>
 
         <!-- FOOTER SIMPLE -->
         <footer class="py-4 border-t border-slate-200 bg-white/95 text-center text-xs text-slate-500">
-            &copy; 2026 Centro Médico Escobar. Zona Santiago II, Mall Oscar, Calle Chiripujio — El Alto, Bolivia.
+            &copy; {% now "Y" %} {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}{% if clinica_actual and clinica_actual.direccion %} — {{ clinica_actual.direccion }}{% else %} · {{ identidad_sistema.texto_pie_sistema }}{% endif %}
         </footer>
 
     </div>

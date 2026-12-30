@@ -3,22 +3,22 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Acceso al Sistema - {{ clinica_actual.nombre|default:"Centro Médico Escóbar" }}</title>
+    <title>Acceso al Sistema - {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</title>
 
     <!-- Iconos y manifiesto -->
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/manifest.json?v={{ identidad_sistema.version_token }}">
     <meta name="theme-color" content="#0f766e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     {% load static %}
-    <link rel="icon" type="image/png" href="{% static 'img/icono.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'img/icono.png' %}">
+    <link rel="icon" type="image/png" href="{{ identidad_sistema.favicon_url }}">
+    <link rel="apple-touch-icon" href="{{ identidad_sistema.apple_touch_icon_url }}">
 
     <!-- Open Graph / WhatsApp / Redes Sociales -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_BO">
-    <meta property="og:site_name" content="{{ clinica_actual.nombre|default:'Centro Médico Escobar' }}">
-    <meta property="og:title" content="Acceso al Sistema | {{ clinica_actual.nombre|default:'Centro Médico Escobar' }}">
+    <meta property="og:site_name" content="{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}">
+    <meta property="og:title" content="Acceso al Sistema | {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}">
     <meta property="og:description" content="Portal clínico seguro para personal médico, enfermería, recepción y administración. Agenda, triaje y consulta externa en tiempo real.">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-preview.jpg' %}?v=1">
@@ -26,9 +26,9 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ clinica_actual.nombre|default:'Centro Médico Escobar' }} - Portal de Acceso">
+    <meta property="og:image:alt" content="{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }} - Portal de Acceso">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Acceso al Sistema | {{ clinica_actual.nombre|default:'Centro Médico Escobar' }}">
+    <meta name="twitter:title" content="Acceso al Sistema | {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}">
     <meta name="twitter:description" content="Portal clínico seguro para gestión médica integral.">
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-preview.jpg' %}?v=1">
 
@@ -103,16 +103,16 @@
             <header class="flex items-center justify-between gap-2.5 pointer-events-auto">
                 <a href="/" class="brand-pill inline-flex items-center gap-2.5 text-white no-underline min-w-0">
                     {% if clinica_actual and clinica_actual.logo %}
-                        <img src="{{ clinica_actual.logo.url }}" alt="Logo" class="h-7 sm:h-8 w-auto object-contain bg-white/95 px-1.5 py-0.5 rounded-lg shrink-0">
+                        <img src="{{ clinica_actual.logo.url }}" alt="Logo" class="h-7 sm:h-8 w-auto object-contain bg-white/95 px-1.5 py-0.5 rounded-lg shrink-0" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                     {% else %}
-                        <img src="{% static 'img/logo.png' %}" alt="Logo" class="h-7 sm:h-8 w-auto object-contain bg-white/95 px-1.5 py-0.5 rounded-lg shrink-0" onerror="this.style.display='none';">
+                        <img src="{{ identidad_sistema.logo_url }}" alt="Logo" class="h-7 sm:h-8 w-auto object-contain bg-white/95 px-1.5 py-0.5 rounded-lg shrink-0" onerror="this.style.display='none';">
                     {% endif %}
                     <div class="min-w-0 leading-tight">
                         <span class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-white truncate">
-                            {{ clinica_actual.nombre|default:"Centro Médico Escóbar" }}
+                            {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}
                         </span>
                         <span class="hidden sm:block text-[10px] font-medium text-teal-200/90 tracking-wide mt-0.5">
-                            Mirador Killi Killi · La Paz
+                            {{ identidad_sistema.eslogan }}
                         </span>
                     </div>
                 </a>
@@ -242,7 +242,7 @@
                                 <input type="email"
                                        id="id_username"
                                        name="username"
-                                       placeholder="ejemplo@centroescobar.com"
+                                       placeholder="usuario@institucion.com"
                                        class="adaptive-input"
                                        required
                                        autocomplete="email"
@@ -302,7 +302,7 @@
                         <span>Volver al sitio web</span>
                     </a>
                     <span class="panel-subtitle text-[11px] font-medium opacity-75">
-                        &copy; {% now "Y" %} Escóbar
+                        &copy; {% now "Y" %} {{ identidad_sistema.nombre_sistema }}
                     </span>
                 </footer>
 

@@ -2074,6 +2074,147 @@ class ConsultaGeneralYEmisionNoBloqueanteTest(TestCase):
         self.assertEqual(sede.nombre, 'Centro Medico Escobar Actualizado')
 
 
+class IdentidadSistemaWhiteLabelTest(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_user(
+            email='admin_wl@test.com',
+            password='password123',
+            role='ADMIN',
+            is_active=True,
+            is_superuser=True,
+            is_staff=True,
+        )
+        self.medico = User.objects.create_user(
+            email='med_wl@test.com',
+            password='password123',
+            role='MEDICO',
+            is_active=True,
+        )
+
+    def _crear_png_memoria(self, width=320, height=320, color=(15, 118, 110, 255), nombre='test.png'):
+        import io
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        buf = io.BytesIO()
+        img = Image.new('RGBA', (width, height), color)
+        img.save(buf, format='PNG')
+        return SimpleUploadedFile(nombre, buf.getvalue(), content_type='image/png')
+
+    def test_identidad_defecto_es_neutra_y_pwa_no_usa_icono_estatico(self):
+        import json
+        from apps.clinica.models import IdentidadSistema
+
+        identidad = IdentidadSistema.get_solo()
+        self.assertNotIn('escobar', identidad.nombre_sistema.lower())
+        self.assertNotIn('escóbar', identidad.nombre_sistema.lower())
+
+        resp_manifest = self.client.get(reverse('pwa_manifest'))
+        self.assertEqual(resp_manifest.status_code, 200)
+        data = json.loads(resp_manifest.content.decode('utf-8'))
+        icon_srcs = [item['src'] for item in data['icons']]
+        self.assertTrue(any('/sistema/branding/icono/192/' in s for s in icon_srcs))
+        self.assertTrue(any('/sistema/branding/icono/512/' in s for s in icon_srcs))
+        self.assertFalse(any('/static/img/icono.png' in s for s in icon_srcs))
+
+        for url in (
+            '/favicon.ico',
+            reverse('branding_logo'),
+            reverse('branding_icono', kwargs={'size': 192}),
+            reverse('branding_icono', kwargs={'size': 512}),
+        ):
+            res = self.client.get(url)
+            self.assertEqual(res.status_code, 200)
+            self.assertTrue(len(res.content) > 0)
+
+        resp_sw = self.client.get(reverse('pwa_sw'))
+        self.assertEqual(resp_sw.status_code, 200)
+        sw_text = resp_sw.content.decode('utf-8')
+        self.assertNotIn('/static/img/icono.png', sw_text)
+        self.assertNotIn('/static/img/logo.png', sw_text)
+        self.assertIn('/sistema/branding/icono/192/', sw_text)
+
+    def test_admin_actualiza_identidad_y_sube_logo_e_icono_en_bd(self):
+        import io
+        import json
+        from PIL import Image
+        from apps.clinica.models import IdentidadSistema
+
+        self.client.force_login(self.admin)
+        logo_file = self._crear_png_memoria(400, 120, (29, 78, 216, 255), 'logo_horizonte.png')
+        icono_file = self._crear_png_memoria(512, 512, (220, 38, 38, 255), 'icono_horizonte.png')
+
+        resp = self.client.post(reverse('editar_identidad_sistema'), {
+            'nombre_sistema': 'Clínica Horizonte',
+            'nombre_corto_pwa': 'Horizonte',
+            'eslogan': 'Salud Cercana',
+            'texto_pie_sistema': 'Clínica Horizonte · Bolivia',
+            'logo_archivo': logo_file,
+            'icono_archivo': icono_file,
+        })
+        self.assertEqual(resp.status_code, 302)
+
+        identidad = IdentidadSistema.get_solo()
+        self.assertEqual(identidad.nombre_sistema, 'Clínica Horizonte')
+        self.assertEqual(identidad.nombre_corto_pwa, 'Horizonte')
+        self.assertTrue(identidad.tiene_logo)
+        self.assertTrue(identidad.tiene_icono)
+
+        res_logo = self.client.get(reverse('branding_logo'))
+        self.assertEqual(res_logo.status_code, 200)
+        self.assertEqual(res_logo['Content-Type'], 'image/webp')
+
+        res_icon = self.client.get(reverse('branding_icono', kwargs={'size': 192}))
+        self.assertEqual(res_icon.status_code, 200)
+        self.assertEqual(res_icon['Content-Type'], 'image/png')
+        icon_img = Image.open(io.BytesIO(res_icon.content))
+        self.assertEqual(icon_img.size, (192, 192))
+
+        res_manifest = self.client.get(reverse('pwa_manifest'))
+        manifest = json.loads(res_manifest.content.decode('utf-8'))
+        self.assertEqual(manifest['name'], 'Clínica Horizonte')
+        self.assertEqual(manifest['short_name'], 'Horizonte')
+
+        res_acerca = self.client.get(reverse('ajustes_acerca'))
+        self.assertEqual(res_acerca.status_code, 200)
+        acerca_html = res_acerca.content.decode('utf-8')
+        self.assertIn('Clínica Horizonte', acerca_html)
+        self.assertNotIn('Escóbar', acerca_html)
+
+        self.client.logout()
+        res_login = self.client.get(reverse('login_usuario'))
+        self.assertEqual(res_login.status_code, 200)
+        login_html = res_login.content.decode('utf-8')
+        self.assertIn('Clínica Horizonte', login_html)
+        self.assertIn('Salud Cercana', login_html)
+        self.assertNotIn('Escóbar', login_html)
+        self.assertNotIn('/static/img/icono.png', login_html)
+
+    def test_admin_restablece_identidad_a_neutro(self):
+        from apps.clinica.models import IdentidadSistema
+
+        identidad = IdentidadSistema.get_solo()
+        identidad.nombre_sistema = 'Otra Clínica'
+        identidad.logo_datos = b'fake'
+        identidad.icono_datos = b'fake'
+        identidad.save()
+
+        self.client.force_login(self.admin)
+        resp = self.client.post(reverse('editar_identidad_sistema'), {'restablecer_defecto': '1'})
+        self.assertEqual(resp.status_code, 302)
+
+        identidad.refresh_from_db()
+        self.assertEqual(identidad.nombre_sistema, IdentidadSistema.DEFAULT_NOMBRE)
+        self.assertFalse(identidad.tiene_logo)
+        self.assertFalse(identidad.tiene_icono)
+
+    def test_no_admin_no_accede_a_identidad_sistema(self):
+        self.client.force_login(self.medico)
+        resp = self.client.get(reverse('editar_identidad_sistema'))
+        self.assertRedirects(resp, reverse('dashboard'), fetch_redirect_response=False)
+
+
+
 
 
 

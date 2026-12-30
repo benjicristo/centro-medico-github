@@ -328,7 +328,7 @@
                     <label class="block text-xs font-bold uppercase tracking-wider text-muted-custom mb-1">Establecimiento / Sede Asignada</label>
                     <div class="flex items-center gap-2 p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/20 text-xs font-bold text-teal-800 dark:text-teal-300">
                         <i class="fa-solid fa-hospital text-teal-600"></i>
-                        <span>{{ clinica_activa.nombre|default:"Centro Médico Escóbar" }}</span>
+                        <span>{{ clinica_activa.nombre|default:identidad_sistema.nombre_sistema }}</span>
                     </div>
                     <span class="text-[10px] text-muted-custom font-medium mt-1 block">Asignado automáticamente al centro médico donde se atiende.</span>
                     {{ form.centro_medico }}

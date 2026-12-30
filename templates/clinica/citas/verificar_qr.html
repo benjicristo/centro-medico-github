@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ficha #{{ cita.numero_ficha|stringformat:"02d" }} · {{ config.titulo|default:"Centro Médico Escóbar" }}</title>
-    <link rel="icon" type="image/png" href="{% static 'img/icono.png' %}">
+    <title>Ficha #{{ cita.numero_ficha|stringformat:"02d" }} · {{ config.titulo|default:identidad_sistema.nombre_sistema }}</title>
+    <link rel="icon" type="image/png" href="{{ identidad_sistema.favicon_url }}">
     
     <!-- Script: Garantiza Modo Claro Luminoso (Ticket Blanco Oficial) -->
     <script>
@@ -40,7 +40,7 @@
                 Pase de Atención Médica Digital
             </span>
             <h1 class="text-base sm:text-lg font-black uppercase tracking-wide m-0 text-white leading-tight mt-0.5">
-                {{ config.titulo|default:"CENTRO MÉDICO ESCÓBAR" }}
+                {{ config.titulo|default:identidad_sistema.nombre_sistema }}
             </h1>
             <p class="text-[11px] text-white/90 font-mono font-bold m-0 mt-1">
                 Código: <span class="bg-black/15 px-2 py-0.5 rounded-md tracking-wider">{{ cita.codigo_cita }}</span>
@@ -257,7 +257,7 @@
 
         <!-- 6. Footer con Hora de Emisión -->
         <div class="py-2.5 px-4 bg-card border-t border-card text-center text-[10px] text-muted-custom space-y-0.5">
-            <p class="m-0 font-medium">Centro Médico Escóbar · Ficha de Atención Médica</p>
+            <p class="m-0 font-medium">{{ identidad_sistema.texto_pie_sistema }} · Ficha de Atención Médica</p>
             {% if request.user.is_authenticated %}
                 <a href="{% url 'dashboard' %}" class="text-primary font-bold hover:underline">Ir al Panel Principal</a>
             {% endif %}

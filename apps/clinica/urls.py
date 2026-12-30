@@ -39,6 +39,10 @@ urlpatterns = [
     path('clinica/tipos-consultorio/eliminar/<int:pk>/', views.clinica_tipo_consultorio_eliminar, name='clinica_tipo_consultorio_eliminar'),
     path('clinica/tipos-consultorio/restaurar/<int:pk>/', views.clinica_tipo_consultorio_restaurar, name='clinica_tipo_consultorio_restaurar'),
     
+    # Rutas para la identidad visual global del sistema (marca blanca) y branding PWA
+    path('clinica/identidad/configuracion/', views.editar_identidad_sistema, name='editar_identidad_sistema'),
+    path('sistema/branding/logo/', views.branding_logo, name='branding_logo'),
+    path('sistema/branding/icono/<int:size>/', views.branding_icono, name='branding_icono'),
     # Ruta para la configuración de reportes impresos
     path('clinica/reportes/configuracion/', views.editar_reporte_config, name='editar_reporte_config'),
     # Ruta para la configuración de tickets térmicos

@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Correo Verificado - Centro Médico Escóbar</title>
+    <title>Correo Verificado - {{ identidad_sistema.nombre_sistema }}</title>
     {% load static %}
-    <link rel="icon" type="image/png" href="{% static 'img/icono.png' %}">
+    <link rel="icon" type="image/png" href="{{ identidad_sistema.favicon_url }}">
     <script>
         (function() {
             const theme = localStorage.getItem('cm_theme');

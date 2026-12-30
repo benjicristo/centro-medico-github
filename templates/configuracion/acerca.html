@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Acerca del Sistema - Centro Médico Escóbar{% endblock %}
+{% block title %}Acerca del Sistema - {{ identidad_sistema.nombre_sistema }}{% endblock %}
 {% block breadcrumb %}Ajustes / Acerca del Sistema{% endblock %}
 
 {% block hero_icon %}<i class="fa-solid fa-circle-info"></i>{% endblock %}
@@ -22,17 +22,17 @@
             <div class="flex items-center gap-4">
                 <div class="w-16 h-16 rounded-2xl bg-primary-rgba border border-primary/20 p-2 flex items-center justify-center shrink-0">
                     {% if clinica_actual and clinica_actual.logo %}
-                        <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="max-h-full max-w-full object-contain">
+                        <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                     {% else %}
-                        <img src="{% static 'img/logo.png' %}" alt="Centro Médico Escóbar" class="max-h-full max-w-full object-contain">
+                        <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="max-h-full max-w-full object-contain">
                     {% endif %}
                 </div>
                 <div class="space-y-1">
                     <h2 class="text-xl font-black text-title-custom m-0">
-                        {{ clinica_actual.nombre|default:"Centro Médico Escóbar" }}
+                        {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}
                     </h2>
                     <p class="text-xs text-subtitle-custom font-semibold m-0">
-                        Sistema Médico Integral · Gestión Clínica, Turnos y Comprobantes QR
+                        {{ identidad_sistema.eslogan }} · Gestión Clínica, Turnos y Comprobantes QR
                     </p>
                 </div>
             </div>
@@ -82,12 +82,7 @@
                         </span>
                         {% endfor %}
                     {% else %}
-                        <span class="px-3 py-1.5 rounded-xl bg-card border border-card text-xs font-bold text-title-custom inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-phone text-primary"></i> Recepción: 75993320
-                        </span>
-                        <span class="px-3 py-1.5 rounded-xl bg-card border border-card text-xs font-bold text-title-custom inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-truck-medical text-rose-500"></i> Urgencias 24h: 77703729
-                        </span>
+                        <span class="text-xs text-muted-custom font-medium">Sin teléfonos registrados en la sede activa.</span>
                     {% endif %}
                 </div>
             </div>

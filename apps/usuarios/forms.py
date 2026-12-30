@@ -9,7 +9,7 @@ class PersonalClinicaForm(forms.ModelForm):
         label='Correo Electrónico Corporativo',
         widget=forms.EmailInput(attrs={
             'class': 'form-control m3-input w-full',
-            'placeholder': 'ejemplo@centroescobar.com',
+            'placeholder': 'usuario@institucion.com',
             'required': 'true'
         })
     )

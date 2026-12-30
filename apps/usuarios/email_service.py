@@ -99,6 +99,21 @@ def generar_enlace_verificacion(request, user):
     return f"http://localhost:8000{path}"
 
 
+def _obtener_identidad_correo(sede=None):
+    """Obtiene (identidad_sistema, nombre_institucion) para encabezados y pies de correo."""
+    from apps.clinica.models import IdentidadSistema
+    try:
+        identidad = IdentidadSistema.get_solo()
+    except Exception:
+        identidad = IdentidadSistema()
+    nombre_inst = (
+        sede.nombre
+        if sede and getattr(sede, 'nombre', None)
+        else (identidad.nombre_sistema or IdentidadSistema.DEFAULT_NOMBRE)
+    )
+    return identidad, nombre_inst
+
+
 def enviar_correo_verificacion(request, user, en_segundo_plano=False):
     """
     Envía el correo de verificación de cuenta al paciente.
@@ -111,23 +126,28 @@ def enviar_correo_verificacion(request, user, en_segundo_plano=False):
         return False, "Servicio de correo SMTP no configurado."
 
     try:
+        sede_user = user.persona.centro_medico if (hasattr(user, 'persona') and user.persona and user.persona.centro_medico_id) else None
+        identidad_sistema, nombre_institucion = _obtener_identidad_correo(sede=sede_user)
+
         enlace = generar_enlace_verificacion(request, user)
         nombre_destinatario = user.email
         if hasattr(user, 'persona') and user.persona:
             nombre_destinatario = user.persona.get_nombre_completo() or user.persona.nombres
 
-        asunto = "Confirma tu correo electrónico - Centro Médico Escóbar"
+        asunto = f"Confirma tu correo electrónico - {nombre_institucion}"
         contexto = {
             'usuario': user,
             'nombre': nombre_destinatario,
             'enlace_verificacion': enlace,
+            'nombre_institucion': nombre_institucion,
+            'identidad_sistema': identidad_sistema,
         }
 
         # Renderizar versión HTML y texto plano en el hilo de la petición
         cuerpo_html = render_to_string('usuarios/emails/verificar_correo.html', contexto)
         cuerpo_texto = (
             f"Hola {nombre_destinatario},\n\n"
-            f"Por favor verifica tu correo electrónico para activar tus notificaciones y recibir tus tickets de atención médica en el Centro Médico Escóbar.\n\n"
+            f"Por favor verifica tu correo electrónico para activar tus notificaciones y recibir tus tickets de atención médica en {nombre_institucion}.\n\n"
             f"Haz clic o copia el siguiente enlace en tu navegador:\n{enlace}\n\n"
             f"Si tú no solicitaste este registro, por favor ignora este mensaje."
         )
@@ -160,12 +180,13 @@ def enviar_ticket_cita_email(request, cita, en_segundo_plano=False):
         from apps.clinica.models import TicketConfig
         sede_cita = (cita.consultorio.centro_medico if cita.consultorio else None) or cita.centro_medico
         config_ticket = TicketConfig.get_solo(sede=sede_cita)
+        identidad_sistema, nombre_institucion = _obtener_identidad_correo(sede=sede_cita)
 
         nombre_paciente = paciente_user.email
         if hasattr(paciente_user, 'persona') and paciente_user.persona:
             nombre_paciente = paciente_user.persona.get_nombre_completo()
 
-        asunto = f"Ficha Médica #{cita.numero_ficha:02d} - {cita.fecha.strftime('%d/%m/%Y')} {cita.hora_inicio.strftime('%H:%M')} | Centro Médico"
+        asunto = f"Ficha Médica #{cita.numero_ficha:02d} - {cita.fecha.strftime('%d/%m/%Y')} {cita.hora_inicio.strftime('%H:%M')} | {nombre_institucion}"
 
         from apps.clinica.helpers import obtener_url_qr
         path_qr = reverse('cita_verificar_qr_view', kwargs={'codigo_cita': cita.codigo_cita})
@@ -176,6 +197,8 @@ def enviar_ticket_cita_email(request, cita, en_segundo_plano=False):
             'nombre_paciente': nombre_paciente,
             'config_ticket': config_ticket,
             'url_qr': url_verificacion_qr,
+            'nombre_institucion': nombre_institucion,
+            'identidad_sistema': identidad_sistema,
         }
 
         from apps.clinica.helpers import formatear_nombre_doctor

@@ -5,11 +5,11 @@
         <!-- Logo principal (Banner completo) -->
         <a href="/" class="logo-container flex justify-center items-center w-full">
             {% if clinica_actual and clinica_actual.logo %}
-                <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="logo-img object-contain" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
+                <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="logo-img object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                 <span id="logo-text" class="hidden text-[11px] font-black tracking-wider text-title-custom logo-title uppercase opacity-90">{{ clinica_actual.nombre }}</span>
             {% else %}
-                <img src="{% static 'img/logo.png' %}" alt="Centro Médico" class="logo-img object-contain" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
-                <span id="logo-text" class="hidden text-[11px] font-black tracking-wider text-title-custom logo-title uppercase opacity-90">CENTRO ESCÓBAR</span>
+                <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="logo-img object-contain" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
+                <span id="logo-text" class="hidden text-[11px] font-black tracking-wider text-title-custom logo-title uppercase opacity-90">{{ identidad_sistema.nombre_sistema }}</span>
             {% endif %}
         </a>
     </div>
@@ -196,6 +196,9 @@
                 <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 arrow-icon shrink-0"></i>
             </button>
             <div id="menu-configuracion" class="collapse px-1 mt-1 space-y-1 border-l-2 border-primary/20 ml-3.5">
+                <a href="{% url 'editar_identidad_sistema' %}" class="sidebar-sublink block py-1.5 pl-2.5 pr-1.5 rounded-xl text-xs font-bold text-subtitle-custom hover:text-primary hover:bg-primary/10 transition-all duration-150 whitespace-nowrap" title="Identidad del Sistema">
+                    <i class="fa-solid fa-swatchbook mr-1.5"></i> Identidad del Sistema
+                </a>
                 <a href="{% url 'editar_reporte_config' %}" class="sidebar-sublink block py-1.5 pl-2.5 pr-1.5 rounded-xl text-xs font-bold text-subtitle-custom hover:text-primary hover:bg-primary/10 transition-all duration-150 whitespace-nowrap" title="Diseño de Reportes">
                     <i class="fa-solid fa-file-invoice mr-1.5"></i> Diseño de Reportes
                 </a>

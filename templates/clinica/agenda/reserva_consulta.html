@@ -486,7 +486,7 @@
             </div>
             <div class="grid grid-cols-3 gap-2 py-1.5 border-b border-card">
                 <span class="text-right font-bold text-muted-custom">Centro Médico:</span>
-                <span id="modal_conf_centro" class="col-span-2 font-bold text-title-custom uppercase">{{ sede_actual.nombre|default:"Centro Médico Escobar" }}</span>
+                <span id="modal_conf_centro" class="col-span-2 font-bold text-title-custom uppercase">{{ sede_actual.nombre|default:identidad_sistema.nombre_sistema }}</span>
             </div>
             <div class="grid grid-cols-3 gap-2 py-1.5 border-b border-card">
                 <span class="text-right font-bold text-muted-custom">Médico:</span>

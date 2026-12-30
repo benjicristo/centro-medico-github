@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from apps.auditoria.models import LogAuditoria
 from apps.auditoria.services import registrar_log_auditoria
 from apps.clinica.helpers import formatear_nombre_doctor, obtener_sede_activa
-from apps.clinica.models import CitaMedica
+from apps.clinica.models import CitaMedica, IdentidadSistema
 from apps.clinica.realtime import notificar_cita_en_sala_espera
 from apps.triaje.fuzzy_engine import calcular_edad, motor_mamdani
 from apps.triaje.models import RegistroTriaje
@@ -31,6 +31,13 @@ from apps.usuarios.notifications import (
 
 from .models import ConsultaMedica, DetalleReceta, RecetaDigital
 from .pdf_service import _resolver_firma_bytes, generar_receta_pdf
+
+
+def _nombre_sistema_fallback():
+    try:
+        return IdentidadSistema.get_solo().nombre_sistema
+    except Exception:
+        return IdentidadSistema.DEFAULT_NOMBRE
 
 _DIAS_SEMANA_CORTOS = ('Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom')
 _MESES_CORTOS = ('ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic')
@@ -292,7 +299,7 @@ def _construir_payload_consulta(request):
 
     return {
         'sede_id': sede_actual.id if sede_actual else None,
-        'sede_nombre': sede_actual.nombre if sede_actual else 'Centro Médico Escóbar',
+        'sede_nombre': sede_actual.nombre if sede_actual else _nombre_sistema_fallback(),
         'fecha': hoy.strftime('%d/%m/%Y'),
         'hora_servidor': timezone.localtime(timezone.now()).strftime('%H:%M:%S'),
         'medico_filter_id': medico_filter_id,

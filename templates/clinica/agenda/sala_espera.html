@@ -23,7 +23,7 @@
 </button>
 <span class="bg-white/20 backdrop-blur-md border border-white/30 text-white font-black text-xs px-3.5 py-2 rounded-2xl flex items-center gap-1.5 shadow-xs uppercase tracking-wider">
     <i class="fa-solid fa-hospital text-xs"></i>
-    <span>{{ sede_actual.nombre|default:"Centro Médico Escóbar" }}</span>
+    <span>{{ sede_actual.nombre|default:identidad_sistema.nombre_sistema }}</span>
 </span>
 {% endblock %}
 
@@ -47,12 +47,12 @@
     <div class="sala-solo-tv hidden items-center justify-between gap-4 p-4 rounded-2xl bg-card border border-card shadow-md">
         <div class="flex items-center gap-3 min-w-0">
             {% if sede_actual and sede_actual.logo %}
-                <img src="{{ sede_actual.logo.url }}" alt="{{ sede_actual.nombre }}" class="h-10 w-auto object-contain">
+                <img src="{{ sede_actual.logo.url }}" alt="{{ sede_actual.nombre }}" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
             {% else %}
-                <img src="{% static 'img/logo.png' %}" alt="Centro Médico Escóbar" class="h-10 w-auto object-contain">
+                <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="h-10 w-auto object-contain">
             {% endif %}
             <div class="min-w-0">
-                <h2 class="text-lg sm:text-xl font-black text-title-custom uppercase m-0 truncate">{{ sede_actual.nombre|default:"Centro Médico Escóbar" }}</h2>
+                <h2 class="text-lg sm:text-xl font-black text-title-custom uppercase m-0 truncate">{{ sede_actual.nombre|default:identidad_sistema.nombre_sistema }}</h2>
                 <p class="text-xs font-bold text-muted-custom uppercase tracking-wider m-0">Sala de Espera · {{ hoy|date:"d/m/Y" }}</p>
             </div>
         </div>

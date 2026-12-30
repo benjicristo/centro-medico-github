@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Membrete de Reportes Clínicos - Centro Médico{% endblock %}
+{% block title %}Membrete de Reportes Clínicos - {{ identidad_sistema.nombre_sistema }}{% endblock %}
 {% block breadcrumb %}Ajustes / Membrete de Reportes{% endblock %}
 
 {% block hero_icon %}<i class="fa-solid fa-file-invoice"></i>{% endblock %}
@@ -23,7 +23,7 @@
                     <!-- Left Column: Logo & Main titles -->
                     <div class="flex items-center gap-4">
                         <div id="preview-logo-container" class="{% if not config.mostrar_logo %}hidden{% endif %}">
-                            <img id="preview-logo-img" src="{% if config.centro_medico and config.centro_medico.logo %}{{ config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% endif %}" class="max-h-12 max-w-[100px] object-contain" alt="Logo">
+                            <img id="preview-logo-img" src="{% if config.centro_medico and config.centro_medico.logo %}{{ config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}" class="max-h-12 max-w-[100px] object-contain" alt="Logo" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                         </div>
                         <div>
                             <h1 id="preview-title" class="font-black text-base uppercase m-0 tracking-wide" style="color: #0f172a !important;">{{ config.titulo|default:"CENTRO MÉDICO" }}</h1>

@@ -15,7 +15,7 @@ from django.views.decorators.http import require_POST
 from apps.auditoria.models import LogAuditoria
 from apps.auditoria.services import registrar_log_auditoria
 from apps.clinica.helpers import formatear_nombre_doctor, obtener_sede_activa
-from apps.clinica.models import CitaMedica
+from apps.clinica.models import CitaMedica, IdentidadSistema
 from apps.clinica.realtime import notificar_cita_en_sala_espera
 from apps.usuarios.decorators import requiere_roles
 from apps.usuarios.models import CustomUser
@@ -26,6 +26,13 @@ from apps.usuarios.notifications import (
 
 from .fuzzy_engine import calcular_edad, motor_mamdani
 from .models import RegistroTriaje
+
+
+def _nombre_sistema_fallback():
+    try:
+        return IdentidadSistema.get_solo().nombre_sistema
+    except Exception:
+        return IdentidadSistema.DEFAULT_NOMBRE
 
 _PRIORIDADES_VALIDAS = {
     RegistroTriaje.NivelesPrioridad.NORMAL,
@@ -256,7 +263,7 @@ def _construir_payload_triaje(request):
     normales = sum(1 for item in realizados_hoy if item.get('nivel_prioridad') == RegistroTriaje.NivelesPrioridad.NORMAL)
 
     return {
-        'sede_nombre': sede_actual.nombre if sede_actual else 'Centro Médico Escóbar',
+        'sede_nombre': sede_actual.nombre if sede_actual else _nombre_sistema_fallback(),
         'fecha': hoy.strftime('%d/%m/%Y'),
         'hora_servidor': timezone.localtime(timezone.now()).strftime('%H:%M:%S'),
         'en_triaje': en_triaje,

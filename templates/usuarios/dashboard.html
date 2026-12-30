@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Panel Principal - Centro Médico Escóbar{% endblock %}
+{% block title %}Panel Principal - {{ identidad_sistema.nombre_sistema }}{% endblock %}
 {% block breadcrumb %}Panel Principal{% endblock %}
 
 {% block welcome_banner %}
@@ -11,7 +11,7 @@
                 Bienvenido, {{ user.persona.get_nombre_completo|default:user.email|title }}
             </h2>
             <p class="text-xs sm:text-sm font-medium text-white/80 m-0">
-                {{ user.email }} • <span class="font-bold uppercase tracking-wider text-white/90">{{ clinica_actual.nombre|default:"Centro Médico Escóbar" }}</span>
+                {{ user.email }} • <span class="font-bold uppercase tracking-wider text-white/90">{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</span>
             </p>
         </div>
         <div class="flex items-center gap-3">
@@ -230,9 +230,9 @@
                      style="background: linear-gradient(155deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 62%, #000 38%) 100%);">
                     <div class="flex items-center gap-3 relative z-10">
                         <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center p-2 shrink-0">
-                            <img src="{% static 'img/icono.png' %}" alt="Logo" class="w-full h-full object-contain">
+                            <img src="{{ identidad_sistema.preloader_logo_url }}" alt="Logo" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-black uppercase tracking-widest text-white/90">Centro Médico</span>
+                        <span class="text-xs font-black uppercase tracking-widest text-white/90">{{ identidad_sistema.nombre_sistema }}</span>
                     </div>
 
                     <div class="space-y-2.5 relative z-10 my-2 md:my-6">

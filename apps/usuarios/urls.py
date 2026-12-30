@@ -1,10 +1,10 @@
 from django.urls import path
-from django.views.generic.base import RedirectView
+from apps.clinica import views as clinica_views
 from . import views
 
 urlpatterns = [
-    # Favicon y recursos estáticos raíz
-    path('favicon.ico', RedirectView.as_view(url='/static/img/icono.png', permanent=True)),
+    # Favicon dinámico y recursos estáticos raíz
+    path('favicon.ico', clinica_views.branding_favicon, name='branding_favicon'),
 
     # Rutas públicas y autenticación
     path('', views.home, name='home'),

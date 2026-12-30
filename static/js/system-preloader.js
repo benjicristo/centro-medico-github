@@ -1,6 +1,6 @@
 /**
  * Controlador global de Pantalla de Carga y Protección contra Doble Envío
- * Centro Médico Escobar
+ * Sistema Clínico
  *
  * Funcionalidades:
  * - Oculta el preloader inicial al terminar de cargar la página.

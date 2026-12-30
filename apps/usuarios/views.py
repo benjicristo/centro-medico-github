@@ -1664,20 +1664,18 @@ def offline_view(request):
     return render(request, 'offline.html')
 
 
+@never_cache
 def pwa_manifest(request):
     """
     Genera dinámicamente el manifiesto web (manifest.json) para la aplicación PWA.
 
-    Ajusta automáticamente el nombre de la aplicación según la sede activa
+    Ajusta automáticamente el nombre, nombre corto, descripción e íconos desde
+    `IdentidadSistema` (o sede activa si la identidad aún usa el valor neutro)
     y el color primario del tema seleccionado en la cookie `cm-theme`.
-
-    Parámetros:
-        request (HttpRequest): Petición HTTP del Service Worker o navegador.
-
-    Retorna:
-        HttpResponse: JSON estructurado con encabezado `application/json`.
     """
     from urllib.parse import unquote
+    from apps.clinica.models import IdentidadSistema
+
     theme = request.COOKIES.get('cm-theme', 'teal')
     custom_color = request.COOKIES.get('cm-custom-color', '#2e7d32')
 
@@ -1688,23 +1686,36 @@ def pwa_manifest(request):
         'red': '#dc2626', 'cyan': '#0891b2', 'emerald': '#059669',
         'violet': '#6d28d9', 'brown': '#78350f', 'pink': '#db2777'
     }
-    
+
     if theme == 'custom' and custom_color:
         theme_color = unquote(custom_color)
     else:
         theme_color = theme_colors.get(theme, '#0f766e')
-    
+
     mode = request.COOKIES.get('cm-mode', 'light')
     bg_color = '#09090b' if mode == 'dark' else '#f8fafc'
-    
+
+    try:
+        identidad = IdentidadSistema.get_solo()
+    except Exception:
+        identidad = IdentidadSistema()
+
     clinica = obtener_sede_activa(request)
-    nombre = clinica.nombre if clinica else "Centro Médico"
-    short_name = nombre[:18] if len(nombre) > 18 else nombre
-    
+    if (identidad.nombre_sistema or '').strip() and identidad.nombre_sistema.strip() != IdentidadSistema.DEFAULT_NOMBRE:
+        nombre = identidad.nombre_sistema.strip()
+    else:
+        nombre = clinica.nombre if clinica else identidad.nombre_sistema
+
+    if (identidad.nombre_corto_pwa or '').strip() and identidad.nombre_corto_pwa.strip() != IdentidadSistema.DEFAULT_NOMBRE_CORTO:
+        short_name = identidad.nombre_corto_pwa.strip()[:18]
+    else:
+        short_name = nombre[:18]
+
+    v = identidad.version_token
     manifest_data = {
         "name": nombre,
         "short_name": short_name,
-        "description": f"Sistema de Gestión Médica - {nombre}",
+        "description": f"{identidad.eslogan} - {nombre}",
         "start_url": "/dashboard/",
         "scope": "/",
         "display": "standalone",
@@ -1712,8 +1723,10 @@ def pwa_manifest(request):
         "theme_color": theme_color,
         "orientation": "any",
         "icons": [
-            {"src": "/static/img/icono.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-            {"src": "/static/img/icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+            {"src": f"/sistema/branding/icono/192/?v={v}", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": f"/sistema/branding/icono/192/?v={v}", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+            {"src": f"/sistema/branding/icono/512/?v={v}", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": f"/sistema/branding/icono/512/?v={v}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]
     }
     return HttpResponse(json.dumps(manifest_data, ensure_ascii=False), content_type='application/json')
@@ -1723,14 +1736,15 @@ def pwa_manifest(request):
 def pwa_sw(request):
     """
     Servicio de worker (sw.js) para habilitar soporte offline y caché progresivo en PWA.
-
-    Parámetros:
-        request (HttpRequest): Petición del navegador al Service Worker.
-
-    Retorna:
-        HttpResponse: Código JavaScript con el encabezado `application/javascript`.
+    Versiona el caché con el token de `IdentidadSistema` para actualizar íconos sin fricción.
     """
-    sw_content = """const CACHE_NAME = 'cm-cache-v10';
+    from apps.clinica.models import IdentidadSistema
+    try:
+        v = IdentidadSistema.get_solo().version_token
+    except Exception:
+        v = '1'
+
+    sw_content = """const CACHE_NAME = 'cm-cache-v11-__CACHE_VER__';
 const OFFLINE_URL = '/offline/';
 const urlsToCache = [
   OFFLINE_URL,
@@ -1744,9 +1758,9 @@ const urlsToCache = [
   '/static/vendor/sweetalert2/sweetalert2.min.css',
   '/static/vendor/sweetalert2/sweetalert2.all.min.js',
   '/static/vendor/fontawesome/css/all.min.css',
-  '/static/img/logo.png',
-  '/static/img/icono.png'
-];
+  '/static/img/sistema-logo-neutral.svg',
+  '/sistema/branding/icono/192/?v=__CACHE_VER__'
+];""".replace('__CACHE_VER__', v) + """
 
 self.addEventListener('install', event => {
   self.skipWaiting();

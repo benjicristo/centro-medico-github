@@ -6,7 +6,7 @@ from django.utils import timezone
 from .models import (
     CentroMedico, CentroMedicoTelefono, PisoEstablecimiento, Consultorio, ReportHeaderConfig, TipoConsultorio,
     HorarioMedico, HorarioNoDisponible, TicketConfig, CitaMedica,
-    Especialidad, MedicoEspecialidad
+    Especialidad, MedicoEspecialidad, IdentidadSistema
 )
 from apps.usuarios.models import CustomUser
 from PIL import Image
@@ -43,7 +43,7 @@ class CentroMedicoForm(forms.ModelForm):
             }),
             'email': forms.EmailInput(attrs={
                 'class': 'form-input w-full px-4 py-3 rounded-xl',
-                'placeholder': 'Ej. contacto@centroescobar.com',
+                'placeholder': 'Ej. contacto@institucion.com',
                 'required': 'true'
             }),
             'latitud': forms.HiddenInput(),
@@ -287,7 +287,7 @@ class TicketConfigForm(forms.ModelForm):
         ]
         widgets = {
             'centro_medico': forms.Select(attrs={'class': 'form-select m3-input w-full'}),
-            'titulo': forms.TextInput(attrs={'class': 'form-control m3-input w-full', 'placeholder': 'Ej. CENTRO MÉDICO ESCÓBAR'}),
+            'titulo': forms.TextInput(attrs={'class': 'form-control m3-input w-full', 'placeholder': 'Ej. SISTEMA CLÍNICO'}),
             'subtitulo': forms.TextInput(attrs={'class': 'form-control m3-input w-full', 'placeholder': 'Ej. Ficha de Atención Médica'}),
             'ancho_papel': forms.Select(attrs={'class': 'form-select m3-input w-full'}),
             'mostrar_logo': forms.CheckboxInput(attrs={'class': 'form-checkbox h-5 w-5 text-primary rounded border-slate-300 focus:ring-primary'}),
@@ -317,7 +317,7 @@ class TicketConfigForm(forms.ModelForm):
     def clean_titulo(self):
         titulo = self.cleaned_data.get('titulo')
         if not titulo or not titulo.strip():
-            return 'CENTRO MÉDICO ESCÓBAR'
+            return IdentidadSistema.get_solo().nombre_sistema.upper()
         return titulo.strip()
 
 
@@ -829,6 +829,142 @@ class EspecialidadForm(forms.ModelForm):
                 return self.instance.color
             return '#059669'
         return color
+
+
+class IdentidadSistemaForm(forms.ModelForm):
+    """
+    Formulario para personalizar la identidad visual global del sistema interno
+    (marca blanca / multi-clínica): textos, logotipo e ícono PWA en BD.
+    """
+    logo_archivo = forms.ImageField(
+        label='Logotipo Principal (Horizontal o Emblema)',
+        required=False,
+        widget=forms.ClearableFileInput(attrs={
+            'accept': 'image/png,image/webp,image/jpeg',
+            'class': 'hidden',
+        }),
+    )
+    icono_archivo = forms.ImageField(
+        label='Ícono de Aplicación PWA / Pantalla de Carga',
+        required=False,
+        widget=forms.ClearableFileInput(attrs={
+            'accept': 'image/png,image/webp,image/jpeg',
+            'class': 'hidden',
+        }),
+    )
+    eliminar_logo = forms.BooleanField(required=False)
+    eliminar_icono = forms.BooleanField(required=False)
+
+    class Meta:
+        model = IdentidadSistema
+        fields = ['nombre_sistema', 'nombre_corto_pwa', 'eslogan', 'texto_pie_sistema']
+        widgets = {
+            'nombre_sistema': forms.TextInput(attrs={
+                'class': 'form-control m3-input w-full',
+                'placeholder': 'Ej. Clínica San Rafael',
+                'maxlength': '120',
+            }),
+            'nombre_corto_pwa': forms.TextInput(attrs={
+                'class': 'form-control m3-input w-full',
+                'placeholder': 'Ej. San Rafael',
+                'maxlength': '24',
+            }),
+            'eslogan': forms.TextInput(attrs={
+                'class': 'form-control m3-input w-full',
+                'placeholder': 'Ej. Gestión Médica Integral',
+                'maxlength': '180',
+            }),
+            'texto_pie_sistema': forms.TextInput(attrs={
+                'class': 'form-control m3-input w-full',
+                'placeholder': 'Ej. Clínica San Rafael · Atención Integral',
+                'maxlength': '160',
+            }),
+        }
+
+    def clean_nombre_sistema(self):
+        valor = (self.cleaned_data.get('nombre_sistema') or '').strip()
+        return valor or IdentidadSistema.DEFAULT_NOMBRE
+
+    def clean_nombre_corto_pwa(self):
+        valor = (self.cleaned_data.get('nombre_corto_pwa') or '').strip()
+        if not valor:
+            base = (self.cleaned_data.get('nombre_sistema') or IdentidadSistema.DEFAULT_NOMBRE).strip()
+            return base[:24]
+        return valor[:24]
+
+    def clean_eslogan(self):
+        valor = (self.cleaned_data.get('eslogan') or '').strip()
+        return valor or IdentidadSistema.DEFAULT_ESLOGAN
+
+    def clean_texto_pie_sistema(self):
+        valor = (self.cleaned_data.get('texto_pie_sistema') or '').strip()
+        return valor or IdentidadSistema.DEFAULT_TEXTO_PIE
+
+    def _validar_imagen(self, archivo, etiqueta):
+        if not archivo:
+            return None
+        if archivo.size > 2 * 1024 * 1024:
+            raise ValidationError(f"{etiqueta} no debe superar los 2 MB.")
+        nombre = (archivo.name or '').lower()
+        if not nombre.endswith(('.png', '.webp', '.jpg', '.jpeg')):
+            raise ValidationError(f"{etiqueta} debe estar en formato PNG, WebP o JPG.")
+        try:
+            with Image.open(archivo) as img:
+                img.verify()
+            archivo.seek(0)
+        except Exception:
+            raise ValidationError(f"{etiqueta} no es una imagen válida.")
+        return archivo
+
+    def clean_logo_archivo(self):
+        return self._validar_imagen(self.cleaned_data.get('logo_archivo'), 'El logotipo')
+
+    def clean_icono_archivo(self):
+        return self._validar_imagen(self.cleaned_data.get('icono_archivo'), 'El ícono de aplicación')
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+
+        if self.cleaned_data.get('eliminar_logo'):
+            instance.logo_datos = None
+            instance.logo_mime = ''
+
+        logo_file = self.cleaned_data.get('logo_archivo')
+        if isinstance(logo_file, UploadedFile):
+            with Image.open(logo_file) as src_logo:
+                if src_logo.mode in ('RGBA', 'LA', 'P'):
+                    img = src_logo.convert('RGBA')
+                else:
+                    img = src_logo.convert('RGB')
+                img.thumbnail((600, 260), Image.Resampling.LANCZOS)
+                out = io.BytesIO()
+                img.save(out, format='WEBP', quality=88)
+                instance.logo_datos = out.getvalue()
+                instance.logo_mime = 'image/webp'
+
+        if self.cleaned_data.get('eliminar_icono'):
+            instance.icono_datos = None
+            instance.icono_mime = ''
+
+        icono_file = self.cleaned_data.get('icono_archivo')
+        if isinstance(icono_file, UploadedFile):
+            with Image.open(icono_file) as src_icono:
+                img = src_icono.convert('RGBA')
+                canvas = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
+                target = 512 if img.width == img.height else 480
+                img.thumbnail((target, target), Image.Resampling.LANCZOS)
+                offset_x = (512 - img.width) // 2
+                offset_y = (512 - img.height) // 2
+                canvas.paste(img, (offset_x, offset_y), img)
+                out = io.BytesIO()
+                canvas.save(out, format='PNG', optimize=True)
+                instance.icono_datos = out.getvalue()
+                instance.icono_mime = 'image/png'
+
+        if commit:
+            instance.save()
+        return instance
+
 
 
 

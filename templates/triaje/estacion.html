@@ -91,7 +91,7 @@
                     <input type="text" id="triaje-buscar" class="clean-search-input" placeholder="Buscar por paciente, CI o número de ficha...">
                 </div>
                 <p class="text-[11px] text-muted-custom font-medium m-0">
-                    {{ sede_actual.nombre|default:"Centro Médico Escóbar" }} · {{ hoy|date:"d/m/Y" }}
+                    {{ sede_actual.nombre|default:identidad_sistema.nombre_sistema }} · {{ hoy|date:"d/m/Y" }}
                 </p>
             </div>
 

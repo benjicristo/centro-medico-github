@@ -90,19 +90,34 @@ def _resolver_firma_bytes(firma_valor):
 
 def _resolver_logo_buffer(sede, max_w=2.4 * cm, max_h=2.0 * cm):
     """Obtiene el logotipo institucional en formato Image de ReportLab de manera segura."""
+    from apps.clinica.models import IdentidadSistema
     raw_bytes = None
-    try:
-        if sede and getattr(sede, 'logo', None) and sede.logo.name:
+    if sede and getattr(sede, 'logo', None) and sede.logo.name:
+        try:
             with sede.logo.open('rb') as fh:
                 raw_bytes = fh.read()
-        else:
-            fallback = os.path.join(settings.BASE_DIR, 'static', 'img', 'logo.png')
+        except Exception:
+            logger.debug('No se pudo abrir el logotipo de la sede para la receta PDF.', exc_info=True)
+            raw_bytes = None
+
+    if not raw_bytes:
+        try:
+            identidad = IdentidadSistema.get_solo()
+            if identidad.logo_datos:
+                raw_bytes = bytes(identidad.logo_datos)
+            elif identidad.icono_datos:
+                raw_bytes = bytes(identidad.icono_datos)
+        except Exception:
+            logger.debug('No se pudo obtener el logotipo global desde BD.', exc_info=True)
+
+    if not raw_bytes:
+        try:
+            fallback = os.path.join(settings.BASE_DIR, 'static', 'img', 'sistema-icono-neutral.png')
             if os.path.isfile(fallback):
                 with open(fallback, 'rb') as fh:
                     raw_bytes = fh.read()
-    except Exception:
-        logger.debug('No se pudo abrir el logotipo institucional para la receta PDF.', exc_info=True)
-        return None
+        except Exception:
+            return None
 
     if not raw_bytes:
         return None
@@ -199,7 +214,12 @@ def generar_receta_pdf(receta, theme_color=None, incluir_firma=True):
     sede = cita.centro_medico or (cita.consultorio.centro_medico if cita.consultorio else None)
     header_cfg = ReportHeaderConfig.get_solo(sede=sede)
     sede_efectiva = sede or header_cfg.centro_medico
-    sede_nombre = sede_efectiva.nombre if sede_efectiva else (header_cfg.titulo or 'Centro Médico Escóbar')
+    from apps.clinica.models import IdentidadSistema
+    try:
+        identidad_sistema = IdentidadSistema.get_solo()
+    except Exception:
+        identidad_sistema = IdentidadSistema()
+    sede_nombre = sede_efectiva.nombre if sede_efectiva else (header_cfg.titulo or identidad_sistema.nombre_sistema)
     detalles = list(receta.detalles.all().order_by('orden', 'id'))
 
     paciente_persona = getattr(cita.paciente, 'persona', None)
@@ -233,7 +253,7 @@ def generar_receta_pdf(receta, theme_color=None, incluir_firma=True):
         topMargin=1.4 * cm,
         bottomMargin=2.4 * cm,
         title=f"Receta Digital {receta.codigo_receta}",
-        author=header_cfg.titulo or 'Centro Médico Escóbar',
+        author=header_cfg.titulo or identidad_sistema.nombre_sistema,
     )
 
     styles = getSampleStyleSheet()

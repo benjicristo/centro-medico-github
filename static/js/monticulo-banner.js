@@ -1,7 +1,7 @@
 /**
  * ==============================================================================
  * BANNER CINEMÁTICO: ARCO DEL MONTÍCULO & NEVADO ILLIMANI
- * Centro Médico Escobar — Apariencia Visual
+ * Sistema Clínico — Apariencia Visual
  * 
  * Motor interactivo de alta fidelidad:
  * - Transición astronómica fluida entre Día Andino ☀️ y Noche Paceña 🌙

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Apariencia Visual - Centro Médico Escóbar{% endblock %}
+{% block title %}Apariencia Visual - {{ identidad_sistema.nombre_sistema }}{% endblock %}
 {% block breadcrumb %}Ajustes / Apariencia Visual{% endblock %}
 
 {% block welcome_banner %}{% endblock %}
@@ -704,7 +704,7 @@
                                 <i class="fa-solid fa-hospital"></i>
                             </div>
                             <div class="min-w-0">
-                                <span class="text-xs font-extrabold text-title-custom block truncate">{{ clinica_actual.nombre|default:"Centro Médico Escóbar" }}</span>
+                                <span class="text-xs font-extrabold text-title-custom block truncate">{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</span>
                                 <span class="text-[10px] text-muted-custom block">Sede Activa</span>
                             </div>
                         </div>

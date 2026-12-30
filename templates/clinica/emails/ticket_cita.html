@@ -16,7 +16,7 @@
                     <tr>
                         <td style="padding: 24px 24px 16px; text-align: center; border-bottom: 2px dashed #cbd5e1;">
                             <h1 style="margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px;">
-                                {{ config_ticket.titulo|default:"CENTRO MÉDICO ESCÓBAR" }}
+                                {{ config_ticket.titulo|default:nombre_institucion|default:"SISTEMA CLÍNICO" }}
                             </h1>
                             <p style="margin: 4px 0 0; font-size: 11px; font-weight: 600; color: #0284c7; text-transform: uppercase;">
                                 {{ config_ticket.subtitulo|default:"Ficha de Atención Médica" }}

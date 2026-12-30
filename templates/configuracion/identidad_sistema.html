@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Identidad del Sistema - {{ identidad_sistema.nombre_sistema }}{% endblock %}
+{% block breadcrumb %}Configuración del Sistema / Identidad del Sistema{% endblock %}
+
+{% block hero_icon %}<i class="fa-solid fa-swatchbook"></i>{% endblock %}
+{% block hero_title %}Identidad del Sistema{% endblock %}
+{% block hero_subtitle %}Personaliza el nombre de marca, logotipo, pantalla de carga e ícono de la aplicación instalable (PWA).{% endblock %}
+{% block hero_actions %}
+<span class="bg-white/20 backdrop-blur-md border border-white/30 text-white font-black text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-xs uppercase tracking-wider">
+    <i class="fa-solid fa-layer-group text-xs"></i> Marca Blanca · Multi-Clínica
+</span>
+{% endblock %}
+
+{% block extra_css %}{% endblock %}
+
+{% block content %}
+<div id="identidad-config-meta" class="hidden"
+     data-neutral-logo="{% static 'img/sistema-logo-neutral.svg' %}"
+     data-neutral-icon="{% static 'img/sistema-icono-neutral.png' %}"
+     data-current-logo="{{ identidad.logo_url }}"
+     data-current-icon="{{ identidad.preloader_logo_url }}"
+     data-default-nombre="{{ identidad.DEFAULT_NOMBRE }}"
+     data-default-eslogan="{{ identidad.DEFAULT_ESLOGAN }}"
+     data-default-pie="{{ identidad.DEFAULT_TEXTO_PIE }}">
+</div>
+
+<div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Columna Izquierda: Formulario -->
+    <div class="lg:col-span-7 p-6 md:p-8 rounded-[28px] bg-card border border-card shadow-lg transition-all duration-300 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-card pb-4">
+            <div class="space-y-1">
+                <h2 class="text-lg md:text-xl font-black text-title-custom m-0 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-primary"></i>
+                    <span>Marca Global de la Plataforma</span>
+                </h2>
+                <p class="text-xs text-muted-custom font-medium m-0">
+                    Estos valores identifican el sistema en el acceso, la pantalla de carga, los tickets y la app PWA instalada.
+                </p>
+            </div>
+        </div>
+
+        {% if form.errors %}
+        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-300 text-xs space-y-1">
+            <p class="font-bold flex items-center gap-1.5 m-0 text-sm">
+                <i class="fa-solid fa-triangle-exclamation"></i> Revisa los siguientes campos:
+            </p>
+            <ul class="list-disc list-inside m-0 pl-2">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                    <li><strong>{{ field|title }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="space-y-6" novalidate data-preloader-msg="Guardando identidad visual...">
+            {% csrf_token %}
+
+            <!-- Sección 1: Textos institucionales -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-black uppercase tracking-wider text-subtitle-custom m-0 flex items-center gap-2">
+                    <i class="fa-solid fa-font text-primary"></i> Textos de Marca
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="{{ form.nombre_sistema.id_for_label }}" class="block text-xs font-bold uppercase tracking-wider text-subtitle-custom">
+                            Nombre del Sistema / Institución
+                        </label>
+                        {{ form.nombre_sistema }}
+                        <span class="text-[11px] text-muted-custom block">Se muestra en títulos, acceso, pantalla de carga y correos.</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="{{ form.nombre_corto_pwa.id_for_label }}" class="block text-xs font-bold uppercase tracking-wider text-subtitle-custom">
+                            Nombre Corto App (PWA)
+                        </label>
+                        {{ form.nombre_corto_pwa }}
+                        <span class="text-[11px] text-muted-custom block">Etiqueta bajo el ícono al instalar en el celular (máx. 18 caracteres recomendados).</span>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="{{ form.eslogan.id_for_label }}" class="block text-xs font-bold uppercase tracking-wider text-subtitle-custom">
+                        Subtítulo / Eslogan Institucional
+                    </label>
+                    {{ form.eslogan }}
+                    <span class="text-[11px] text-muted-custom block">Aparece debajo del nombre en el acceso, correos y encabezados por defecto.</span>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="{{ form.texto_pie_sistema.id_for_label }}" class="block text-xs font-bold uppercase tracking-wider text-subtitle-custom">
+                        Texto de Pie / Comprobantes
+                    </label>
+                    {{ form.texto_pie_sistema }}
+                    <span class="text-[11px] text-muted-custom block">Firma impresa al final de tickets POS, reportes, QR y correos.</span>
+                </div>
+            </div>
+
+            <!-- Sección 2: Logotipo principal -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-500/5 border border-card space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-20 h-14 rounded-xl bg-card border border-card p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                            <img id="prev-logo-thumb" src="{{ identidad.logo_url }}" alt="Logotipo actual" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <div class="min-w-0 space-y-0.5">
+                            <span class="text-xs font-black uppercase tracking-wider text-title-custom block">Logotipo Principal</span>
+                            <span class="text-[11px] text-muted-custom block">Usado en menú lateral, login, sala de espera, tickets y PDFs (PNG/WebP/JPG, máx. 2 MB).</span>
+                            <span id="label-logo-filename" class="text-[11px] font-semibold text-primary block truncate">Ningún archivo nuevo seleccionado</span>
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        {{ form.logo_archivo }}
+                        <button type="button" id="btn-select-logo" class="btn btn-sm btn-outline-primary rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-upload mr-1.5"></i> Subir Logo
+                        </button>
+                    </div>
+                </div>
+                {% if identidad.tiene_logo %}
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-500 cursor-pointer pt-1">
+                    {{ form.eliminar_logo }}
+                    <span>Quitar logotipo personalizado y volver al emblema neutro</span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Sección 3: Ícono PWA / Favicon / Pantalla de carga -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-500/5 border border-card space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-14 h-14 rounded-2xl bg-card border border-card p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                            <img id="prev-icono-thumb" src="{{ identidad.preloader_logo_url }}" alt="Ícono PWA actual" class="w-full h-full object-contain rounded-xl">
+                        </div>
+                        <div class="min-w-0 space-y-0.5">
+                            <span class="text-xs font-black uppercase tracking-wider text-title-custom block">Ícono de App (PWA) y Pantalla de Carga</span>
+                            <span class="text-[11px] text-muted-custom block">Recomendado formato cuadrado (512×512 px). Genera automáticamente favicon y tamaños 192/512 px.</span>
+                            <span id="label-icono-filename" class="text-[11px] font-semibold text-primary block truncate">Ningún archivo nuevo seleccionado</span>
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        {{ form.icono_archivo }}
+                        <button type="button" id="btn-select-icono" class="btn btn-sm btn-outline-primary rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Subir Ícono
+                        </button>
+                    </div>
+                </div>
+                {% if identidad.tiene_icono %}
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-500 cursor-pointer pt-1">
+                    {{ form.eliminar_icono }}
+                    <span>Quitar ícono personalizado y volver al ícono neutro</span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Nota de persistencia -->
+            <div class="p-4 rounded-2xl bg-primary-rgba border border-primary/20 flex items-start gap-3">
+                <i class="fa-solid fa-shield-check text-primary text-base mt-0.5 shrink-0"></i>
+                <div class="text-xs text-subtitle-custom leading-relaxed">
+                    <strong class="text-title-custom">Persistente en base de datos:</strong>
+                    las imágenes se optimizan en memoria (WebP / PNG) y se almacenan directamente en la base de datos para no perderse al reiniciar o redesplegar el servidor. Si actualizas el ícono PWA, los dispositivos que ya tenían la app instalada pueden quitar y volver a agregar el acceso directo para refrescar el ícono del inicio.
+                </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="pt-4 border-t border-card flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5">
+                <button type="button" id="btn-restablecer-identidad" class="btn btn-outline-secondary w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider min-h-[42px] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Restablecer neutro</span>
+                </button>
+                <button type="submit" class="btn btn-primary w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-sm min-h-[42px] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Guardar Identidad</span>
+                </button>
+            </div>
+        </form>
+
+        <form id="form-restablecer-identidad" method="post" class="hidden" data-preloader-msg="Restableciendo valores neutros...">
+            {% csrf_token %}
+            <input type="hidden" name="restablecer_defecto" value="1">
+        </form>
+    </div>
+
+    <!-- Columna Derecha: Vistas Previas en Vivo -->
+    <div class="lg:col-span-5 space-y-5">
+
+        <!-- Vista previa 1: Pantalla de Carga -->
+        <div class="rounded-[24px] bg-card border border-card shadow-md p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black uppercase tracking-wider text-muted-custom flex items-center gap-1.5">
+                    <i class="fa-solid fa-spinner text-primary"></i> Vista Previa: Pantalla de Carga
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-rgba text-primary">En vivo</span>
+            </div>
+            <div class="rounded-2xl border border-card bg-slate-500/5 p-6 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-card border border-primary/20 shadow-sm p-2 flex items-center justify-center">
+                    <img id="prev-preloader-icon" src="{{ identidad.preloader_logo_url }}" alt="Preloader" class="max-h-full max-w-full object-contain rounded-lg">
+                </div>
+                <div class="space-y-1">
+                    <h4 id="prev-preloader-name" class="text-sm font-black text-title-custom uppercase tracking-wider m-0 truncate">
+                        {{ identidad.nombre_sistema|upper }}
+                    </h4>
+                    <span class="text-[11px] text-muted-custom block">Iniciando sistema de salud...</span>
+                </div>
+                <div class="h-1.5 w-36 mx-auto rounded-full bg-primary/15 overflow-hidden">
+                    <div class="h-full w-2/3 rounded-full bg-primary"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista previa 2: App Instalada PWA -->
+        <div class="rounded-[24px] bg-card border border-card shadow-md p-5 space-y-3">
+            <span class="text-[11px] font-black uppercase tracking-wider text-muted-custom flex items-center gap-1.5">
+                <i class="fa-solid fa-mobile-screen text-primary"></i> Vista Previa: App Instalada (PWA)
+            </span>
+            <div class="rounded-2xl border border-card bg-slate-500/5 p-5 flex items-center justify-center">
+                <div class="w-48 rounded-[28px] border-2 border-card bg-card shadow-inner p-4 space-y-3 text-center">
+                    <div class="w-12 h-1 rounded-full bg-slate-500/25 mx-auto"></div>
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 items-start">
+                        <div class="flex flex-col items-center gap-1 opacity-40">
+                            <div class="w-11 h-11 rounded-2xl bg-slate-500/20 flex items-center justify-center text-muted-custom text-xs">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span class="text-[9px] text-muted-custom">Teléfono</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="w-14 h-14 -mt-1.5 rounded-2xl bg-card border border-primary/30 shadow-md p-1 flex items-center justify-center overflow-hidden">
+                                <img id="prev-pwa-icon" src="{{ identidad.preloader_logo_url }}" alt="Ícono App" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                            <span id="prev-pwa-name" class="text-[10px] font-extrabold text-title-custom leading-tight line-clamp-2">
+                                {{ identidad.nombre_corto_pwa }}
+                            </span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 opacity-40">
+                            <div class="w-11 h-11 rounded-2xl bg-slate-500/20 flex items-center justify-center text-muted-custom text-xs">
+                                <i class="fa-solid fa-calendar"></i>
+                            </div>
+                            <span class="text-[9px] text-muted-custom">Agenda</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista previa 3: Menú Lateral, Login y Pie -->
+        <div class="rounded-[24px] bg-card border border-card shadow-md p-5 space-y-3">
+            <span class="text-[11px] font-black uppercase tracking-wider text-muted-custom flex items-center gap-1.5">
+                <i class="fa-solid fa-desktop text-primary"></i> Vista Previa: Sidebar, Acceso y Pie
+            </span>
+            <div class="rounded-2xl border border-card bg-slate-500/5 p-4 space-y-3">
+                <div class="p-3 rounded-xl bg-card border border-card flex items-center gap-3">
+                    <img id="prev-sidebar-logo" src="{{ identidad.logo_url }}" alt="Sidebar Logo" class="h-8 max-w-[90px] object-contain shrink-0">
+                    <span id="prev-sidebar-name" class="text-xs font-black uppercase tracking-wider text-title-custom truncate">
+                        {{ identidad.nombre_sistema }}
+                    </span>
+                </div>
+                <div class="p-3 rounded-xl bg-primary text-white flex items-center gap-3">
+                    <div class="h-8 w-8 rounded-lg bg-white/95 p-1 flex items-center justify-center shrink-0">
+                        <img id="prev-login-logo" src="{{ identidad.logo_url }}" alt="Login Logo" class="max-h-full max-w-full object-contain">
+                    </div>
+                    <div class="min-w-0 leading-tight">
+                        <span id="prev-login-name" class="block text-xs font-black uppercase tracking-wider truncate">
+                            {{ identidad.nombre_sistema }}
+                        </span>
+                        <span id="prev-login-eslogan" class="block text-[10px] text-white/85 truncate">
+                            {{ identidad.eslogan }}
+                        </span>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-card text-center">
+                    <span id="prev-footer-text" class="text-[10px] font-bold uppercase tracking-wider text-muted-custom">
+                        {{ identidad.texto_pie_sistema }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/identidad-sistema.js' %}?v=1.0.0"></script>
+{% endblock %}

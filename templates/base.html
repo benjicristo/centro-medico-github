@@ -3,10 +3,11 @@
 <html lang="es" data-theme="{{ request.COOKIES.cm_theme|default:'teal' }}" data-mode="{{ request.COOKIES.cm_mode|default:'light' }}">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Centro Médico{% endblock %}</title>
+    <title>{% block title %}{{ identidad_sistema.nombre_sistema|default:"Sistema Clínico" }}{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="{% static 'img/icono.png' %}">
-    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="{{ identidad_sistema.favicon_url }}">
+    <link rel="apple-touch-icon" href="{{ identidad_sistema.apple_touch_icon_url }}">
+    <link rel="manifest" href="/manifest.json?v={{ identidad_sistema.version_token }}">
     <meta name="theme-color" content="#0f766e">
     <meta name="color-scheme" content="light">
     <meta name="referrer" content="origin-when-cross-origin">
@@ -216,9 +217,9 @@
                 <div class="preloader-glow-ring ring-2"></div>
                 <div class="preloader-avatar">
                     {% if clinica_actual and clinica_actual.logo %}
-                        <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="preloader-img" onerror="this.onerror=null; this.src='{% static 'img/icono.png' %}';">
+                        <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="preloader-img" onerror="this.onerror=null; this.src='{{ identidad_sistema.preloader_logo_url }}';">
                     {% else %}
-                        <img src="{% static 'img/icono.png' %}" alt="Centro Médico" class="preloader-img">
+                        <img src="{{ identidad_sistema.preloader_logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="preloader-img">
                     {% endif %}
                 </div>
                 <div class="preloader-status-dot"></div>
@@ -226,7 +227,7 @@
 
             <!-- Identidad de la Clínica y Estado -->
             <div class="preloader-text-group">
-                <h3 class="preloader-clinic-name">{{ clinica_actual.nombre|default:"CENTRO MÉDICO ESCÓBAR" }}</h3>
+                <h3 class="preloader-clinic-name">{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</h3>
                 <div class="preloader-status-container">
                     <span class="preloader-status-msg">Iniciando sistema de salud...</span>
                 </div>
@@ -253,9 +254,11 @@
     {% if user.is_authenticated %}
         <!-- Datos de configuración de reportes -->
         <div id="report-config-data" class="hidden"
-             data-title="{{ report_config.titulo|default:'CENTRO MÉDICO' }}"
-             data-subtitle="{{ report_config.subtitulo|default:'Gestión de Salud Integral de Excelencia' }}"
-             data-logo="{% if report_config.mostrar_logo %}{% if report_config.centro_medico and report_config.centro_medico.logo %}{{ report_config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% endif %}{% endif %}"
+             data-title="{{ report_config.titulo|default:identidad_sistema.nombre_sistema }}"
+             data-subtitle="{{ report_config.subtitulo|default:identidad_sistema.eslogan }}"
+             data-system-name="{{ identidad_sistema.nombre_sistema }}"
+             data-brand-footer="{{ identidad_sistema.texto_pie_sistema }}"
+             data-logo="{% if report_config.mostrar_logo %}{% if report_config.centro_medico and report_config.centro_medico.logo %}{{ report_config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}{% endif %}"
              data-mostrar-logo="{% if report_config.mostrar_logo %}true{% else %}false{% endif %}"
              data-mostrar-sede="{% if report_config.mostrar_sede %}true{% else %}false{% endif %}"
              data-mostrar-fecha="{% if report_config.mostrar_fecha %}true{% else %}false{% endif %}"
@@ -293,10 +296,10 @@
                                 {% endblock hero_icon_wrapper %}
                                 <div class="min-w-0 flex-1">
                                     <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white mb-0.5 sm:mb-1 break-words leading-snug">
-                                        {% block hero_title %}{{ page_title|default:"Centro Médico Escóbar" }}{% endblock hero_title %}
+                                        {% block hero_title %}{{ page_title|default:identidad_sistema.nombre_sistema }}{% endblock hero_title %}
                                     </h1>
                                     <p class="text-xs sm:text-sm font-medium text-white/85 m-0 break-words leading-relaxed">
-                                        {% block hero_subtitle %}{{ page_subtitle|default:"Gestión de Salud Integral de Excelencia" }}{% endblock hero_subtitle %}
+                                        {% block hero_subtitle %}{{ page_subtitle|default:identidad_sistema.eslogan }}{% endblock hero_subtitle %}
                                     </p>
                                 </div>
                             </div>

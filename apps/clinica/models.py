@@ -548,7 +548,7 @@ class TicketConfig(models.Model):
         verbose_name='Centro Médico Asociado',
         db_column='idCentroMedico'
     )
-    titulo = models.CharField('Título Principal en Ticket', max_length=150, default='CENTRO MÉDICO ESCÓBAR', db_column='titulo')
+    titulo = models.CharField('Título Principal en Ticket', max_length=150, default='SISTEMA CLÍNICO', db_column='titulo')
     subtitulo = models.CharField('Subtítulo / Lema', max_length=200, default='Ficha de Atención Médica', db_column='subtitulo')
     ancho_papel = models.CharField('Ancho de Papel Térmico', max_length=10, choices=ANCHO_CHOICES, default='80mm', db_column='anchoPapel')
     mostrar_logo = models.BooleanField('¿Mostrar logotipo corporativo?', default=True, db_column='mostrarLogo')
@@ -573,13 +573,24 @@ class TicketConfig(models.Model):
 
     @classmethod
     def get_solo(cls, sede=None):
+        titulo_default = (
+            sede.nombre.upper()
+            if sede and getattr(sede, 'nombre', None)
+            else IdentidadSistema.get_solo().nombre_sistema.upper()
+        )
         if sede is not None:
-            obj, _ = cls.objects.select_related('centro_medico').get_or_create(centro_medico=sede)
+            obj, _ = cls.objects.select_related('centro_medico').get_or_create(
+                centro_medico=sede,
+                defaults={'titulo': titulo_default},
+            )
             return obj
         obj = cls.objects.select_related('centro_medico').filter(centro_medico__isnull=True).first()
         if obj:
             return obj
-        obj, _ = cls.objects.select_related('centro_medico').get_or_create(id=1)
+        obj, _ = cls.objects.select_related('centro_medico').get_or_create(
+            id=1,
+            defaults={'titulo': titulo_default},
+        )
         return obj
 
 
@@ -701,6 +712,134 @@ class CitaMedica(models.Model):
 
     def __str__(self):
         return f"Ficha #{self.numero_ficha:02d} - {self.paciente} ({self.fecha} {self.hora_inicio.strftime('%H:%M')})"
+
+
+# Modelo singleton para la identidad visual global del sistema interno (marca blanca / multi-clínica)
+class IdentidadSistema(models.Model):
+    DEFAULT_NOMBRE = 'Sistema Clínico'
+    DEFAULT_NOMBRE_CORTO = 'Sistema Clínico'
+    DEFAULT_ESLOGAN = 'Gestión Médica Integral'
+    DEFAULT_TEXTO_PIE = 'Sistema Clínico · Gestión de Salud'
+
+    id = models.BigAutoField(primary_key=True, db_column='idIdentidadSistema')
+    nombre_sistema = models.CharField(
+        'Nombre del Sistema / Institución',
+        max_length=120,
+        default=DEFAULT_NOMBRE,
+        db_column='nombreSistema',
+    )
+    nombre_corto_pwa = models.CharField(
+        'Nombre Corto para App (PWA)',
+        max_length=24,
+        default=DEFAULT_NOMBRE_CORTO,
+        db_column='nombreCortoPwa',
+    )
+    eslogan = models.CharField(
+        'Subtítulo / Eslogan Institucional',
+        max_length=180,
+        default=DEFAULT_ESLOGAN,
+        db_column='eslogan',
+    )
+    texto_pie_sistema = models.CharField(
+        'Texto de Pie / Comprobantes',
+        max_length=160,
+        default=DEFAULT_TEXTO_PIE,
+        db_column='textoPieSistema',
+    )
+    logo_datos = models.BinaryField(
+        'Bytes del Logotipo Principal',
+        blank=True,
+        null=True,
+        editable=False,
+        db_column='logoDatos',
+    )
+    logo_mime = models.CharField(
+        'Tipo MIME Logotipo',
+        max_length=40,
+        blank=True,
+        default='',
+        db_column='logoMime',
+    )
+    icono_datos = models.BinaryField(
+        'Bytes del Ícono de App (PNG 512x512)',
+        blank=True,
+        null=True,
+        editable=False,
+        db_column='iconoDatos',
+    )
+    icono_mime = models.CharField(
+        'Tipo MIME Ícono',
+        max_length=40,
+        blank=True,
+        default='',
+        db_column='iconoMime',
+    )
+    fecha_actualizacion = models.DateTimeField(
+        'Última Actualización',
+        auto_now=True,
+        db_column='fechaActualizacion',
+    )
+
+    class Meta:
+        db_table = 'tblIdentidadSistema'
+        verbose_name = 'Identidad del Sistema'
+        verbose_name_plural = 'Identidad del Sistema'
+
+    def __str__(self):
+        return self.nombre_sistema
+
+    @property
+    def version_token(self):
+        if self.fecha_actualizacion:
+            return str(int(self.fecha_actualizacion.timestamp()))
+        return '1'
+
+    @property
+    def tiene_logo(self):
+        return bool(self.logo_datos)
+
+    @property
+    def tiene_icono(self):
+        return bool(self.icono_datos)
+
+    @property
+    def logo_url(self):
+        if self.logo_datos or self.icono_datos:
+            return f"/sistema/branding/logo/?v={self.version_token}"
+        return "/static/img/sistema-logo-neutral.svg"
+
+    @property
+    def icono_url(self):
+        return f"/sistema/branding/icono/192/?v={self.version_token}"
+
+    @property
+    def icono_512_url(self):
+        return f"/sistema/branding/icono/512/?v={self.version_token}"
+
+    @property
+    def favicon_url(self):
+        return f"/sistema/branding/icono/64/?v={self.version_token}"
+
+    @property
+    def apple_touch_icon_url(self):
+        return f"/sistema/branding/icono/180/?v={self.version_token}"
+
+    @property
+    def preloader_logo_url(self):
+        if self.icono_datos:
+            return self.icono_url
+        if self.logo_datos:
+            return self.logo_url
+        return f"/sistema/branding/icono/192/?v={self.version_token}"
+
+    @classmethod
+    def get_solo(cls):
+        obj = cls.objects.order_by('id').first()
+        if obj is not None:
+            return obj
+        obj, _ = cls.objects.get_or_create(id=1)
+        return obj
+
 
 
 

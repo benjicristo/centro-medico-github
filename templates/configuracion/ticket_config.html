@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Diseño de Ficha de Atención Impresa - Centro Médico{% endblock %}
+{% block title %}Diseño de Ficha de Atención Impresa - {{ identidad_sistema.nombre_sistema }}{% endblock %}
 {% block breadcrumb %}Ajustes / Ficha de Atención{% endblock %}
 
 {% block hero_icon %}<i class="fa-solid fa-receipt"></i>{% endblock %}
@@ -133,11 +133,11 @@
                             
                             <!-- Logo -->
                             <div id="preview-logo-box" class="mb-2 {% if not config.mostrar_logo %}hidden{% endif %}">
-                                <img id="preview-logo-img" src="{% if config.centro_medico and config.centro_medico.logo %}{{ config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% endif %}" class="max-h-12 max-w-[120px] mx-auto object-contain" alt="Logo">
+                                <img id="preview-logo-img" src="{% if config.centro_medico and config.centro_medico.logo %}{{ config.centro_medico.logo.url }}{% elif clinica_actual and clinica_actual.logo %}{{ clinica_actual.logo.url }}{% else %}{{ identidad_sistema.logo_url }}{% endif %}" class="max-h-12 max-w-[120px] mx-auto object-contain" alt="Logo" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                             </div>
 
                             <!-- Encabezado Institucional Principal -->
-                            <h2 id="preview-titulo" class="font-black text-sm uppercase m-0 tracking-wider text-slate-950 font-mono">{{ config.titulo|default:"CENTRO MÉDICO ESCÓBAR" }}</h2>
+                            <h2 id="preview-titulo" class="font-black text-sm uppercase m-0 tracking-wider text-slate-950 font-mono">{{ config.titulo|default:identidad_sistema.nombre_sistema }}</h2>
                             <p id="preview-subtitulo" class="text-[10px] font-bold text-slate-600 m-0 mt-0.5 uppercase tracking-wide">{{ config.subtitulo }}</p>
                             
                             <!-- Fecha y Hora de Emisión (Estilo POS) -->
@@ -148,8 +148,8 @@
                             <!-- Datos Institucionales Secundarios -->
                             <div class="text-[9px] text-slate-500 mt-1 space-y-0.5">
                                 <p id="preview-sede" class="m-0 font-semibold {% if not config.mostrar_sede %}hidden{% endif %}">Sede: <span id="preview-sede-nombre">{% if config.centro_medico %}{{ config.centro_medico.nombre }}{% else %}{{ clinica_actual.nombre }}{% endif %}</span></p>
-                                <p id="preview-nit" class="m-0 {% if not config.mostrar_nit %}hidden{% endif %}">NIT: <span id="preview-nit-val">{% if config.centro_medico %}{{ config.centro_medico.nit|default:"102839401" }}{% else %}{{ clinica_actual.nit|default:"102839401" }}{% endif %}</span></p>
-                                <p id="preview-telefono" class="m-0 {% if not config.mostrar_telefono %}hidden{% endif %}">Telf: <span id="preview-tel-val">{% if config.centro_medico %}{{ config.centro_medico.telefono|default:"77703729" }}{% else %}{{ clinica_actual.telefono|default:"77703729" }}{% endif %}</span></p>
+                                <p id="preview-nit" class="m-0 {% if not config.mostrar_nit %}hidden{% endif %}">NIT: <span id="preview-nit-val">{% if config.centro_medico %}{{ config.centro_medico.nit|default:"102030405" }}{% else %}{{ clinica_actual.nit|default:"102030405" }}{% endif %}</span></p>
+                                <p id="preview-telefono" class="m-0 {% if not config.mostrar_telefono %}hidden{% endif %}">Telf: <span id="preview-tel-val">{% if config.centro_medico %}{{ config.centro_medico.telefono|default:"70000000" }}{% else %}{{ clinica_actual.telefono|default:"70000000" }}{% endif %}</span></p>
                                 <p id="preview-direccion" class="m-0 {% if not config.mostrar_direccion %}hidden{% endif %}"><span id="preview-dir-val">{% if config.centro_medico %}{{ config.centro_medico.direccion|default:"Av. Principal #123" }}{% else %}{{ clinica_actual.direccion|default:"Av. Principal #123" }}{% endif %}</span></p>
                             </div>
 
@@ -173,7 +173,7 @@
                                     </tr>
                                     <tr class="align-top">
                                         <td class="text-slate-500 py-0.5">4. MÉDICO</td>
-                                        <td class="font-bold text-slate-950 text-right py-0.5">DR. JAIR ESCOBAR</td>
+                                        <td class="font-bold text-slate-950 text-right py-0.5">DR. CARLOS MENDOZA</td>
                                     </tr>
                                     <tr id="preview-consultorio-box" class="align-top {% if not config.mostrar_consultorio %}hidden{% endif %}">
                                         <td class="text-slate-500 py-0.5">5. CONSULTORIO</td>
@@ -256,7 +256,7 @@
 
                             <!-- Pie del Software -->
                             <div class="mt-3 pt-1 text-[8px] text-slate-400 font-mono">
-                                SISTEMA MÉDICO ESCÓBAR · TICKETING POS
+                                {{ identidad_sistema.texto_pie_sistema|upper }}
                             </div>
                         </div>
 
@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Reactividad en tiempo real
     if (inputTitulo) {
         inputTitulo.addEventListener('input', () => {
-            prevTitulo.textContent = inputTitulo.value || 'CENTRO MÉDICO ESCÓBAR';
+            prevTitulo.textContent = inputTitulo.value || '{{ identidad_sistema.nombre_sistema|escapejs }}';
         });
     }
 

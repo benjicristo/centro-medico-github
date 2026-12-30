@@ -296,6 +296,12 @@ def generar_ticket_png(cita, config_ticket=None, sede=None, qr_url=None, request
 
     y = 25
 
+    from .models import IdentidadSistema
+    try:
+        identidad_sistema = IdentidadSistema.get_solo()
+    except Exception:
+        identidad_sistema = IdentidadSistema()
+
     # 1. Logotipo corporativo
     if getattr(config_ticket, 'mostrar_logo', True):
         logo_img = None
@@ -305,11 +311,18 @@ def generar_ticket_png(cita, config_ticket=None, sede=None, qr_url=None, request
             except Exception:
                 logo_img = None
 
+        if not logo_img and (identidad_sistema.logo_datos or identidad_sistema.icono_datos):
+            try:
+                raw_logo = bytes(identidad_sistema.logo_datos or identidad_sistema.icono_datos)
+                logo_img = Image.open(io.BytesIO(raw_logo)).convert('RGBA')
+            except Exception:
+                logo_img = None
+
         if not logo_img:
-            default_logo = os.path.join(settings.BASE_DIR, 'static', 'img', 'logo.png')
-            if os.path.exists(default_logo):
+            default_icon = os.path.join(settings.BASE_DIR, 'static', 'img', 'sistema-icono-neutral.png')
+            if os.path.exists(default_icon):
                 try:
-                    logo_img = Image.open(default_logo).convert('RGBA')
+                    logo_img = Image.open(default_icon).convert('RGBA')
                 except Exception:
                     logo_img = None
 
@@ -320,7 +333,7 @@ def generar_ticket_png(cita, config_ticket=None, sede=None, qr_url=None, request
             y += logo_img.height + 15
 
     # 2. Encabezado principal
-    titulo = getattr(config_ticket, 'titulo', 'CENTRO MÉDICO ESCÓBAR') or 'CENTRO MÉDICO ESCÓBAR'
+    titulo = getattr(config_ticket, 'titulo', '') or identidad_sistema.nombre_sistema
     y = draw_centered(titulo.upper(), y, font_mono_lg, fill='#0f172a', line_spacing=8)
 
     subtitulo = getattr(config_ticket, 'subtitulo', 'FICHA DE ATENCIÓN MÉDICA') or 'FICHA DE ATENCIÓN MÉDICA'
@@ -410,7 +423,8 @@ def generar_ticket_png(cita, config_ticket=None, sede=None, qr_url=None, request
             y = draw_centered(line.strip(), y, font_mono_xs, fill='#475569', line_spacing=4)
 
     y += 8
-    y = draw_centered("SISTEMA MÉDICO ESCÓBAR · TICKETING POS", y, font_mono_xs, fill='#94a3b8', line_spacing=12)
+    texto_pie_img = (identidad_sistema.texto_pie_sistema or 'SISTEMA CLÍNICO · TICKETING POS').upper()
+    y = draw_centered(texto_pie_img, y, font_mono_xs, fill='#94a3b8', line_spacing=12)
     y += 16
 
     final_img = img.crop((0, 0, width, y))

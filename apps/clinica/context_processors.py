@@ -1,18 +1,23 @@
 import json
 from django.utils import timezone
-from .models import CentroMedico, ReportHeaderConfig
+from .models import CentroMedico, ReportHeaderConfig, IdentidadSistema
 from .helpers import es_superadmin_global, obtener_sede_activa
 
 
 def clinica_info(request):
     """
     Context processor global para proveer la información de la clínica activa
-    (basada en alcance del usuario y sesión) y la lista de sedes
-    para cambiar entre ellas, además del conteo de notificaciones no leídas
-    y las preferencias de guías interactivas (Product Tour).
+    (basada en alcance del usuario y sesión), la identidad visual global del sistema,
+    la lista de sedes para cambiar entre ellas, además del conteo de notificaciones
+    no leídas y las preferencias de guías interactivas (Product Tour).
     """
     user_obj = getattr(request, 'user', None)
     es_superadmin = es_superadmin_global(user_obj)
+
+    try:
+        identidad_sistema = IdentidadSistema.get_solo()
+    except Exception:
+        identidad_sistema = IdentidadSistema()
 
     try:
         todas_las_sedes = list(CentroMedico.objects.filter(activo=True, eliminado=False).prefetch_related('telefonos'))
@@ -22,7 +27,10 @@ def clinica_info(request):
         todas_las_sedes = []
 
     # Obtener configuración de reportes de la sede activa (multi-sede)
-    report_config = ReportHeaderConfig.get_solo(sede=clinica)
+    try:
+        report_config = ReportHeaderConfig.get_solo(sede=clinica)
+    except Exception:
+        report_config = None
 
     notificaciones_no_leidas = 0
     mostrar_guias_auto = False
@@ -63,6 +71,7 @@ def clinica_info(request):
             tour_prefs_json = '{}'
 
     return {
+        'identidad_sistema': identidad_sistema,
         'clinica_actual': clinica,
         'todas_las_sedes': todas_las_sedes,
         'report_config': report_config,

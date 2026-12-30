@@ -2,7 +2,7 @@ from django.contrib import admin
 from .models import (
     CentroMedico, CentroMedicoTelefono, Consultorio, ReportHeaderConfig, TipoConsultorio,
     HorarioMedico, HorarioNoDisponible, Especialidad, MedicoEspecialidad,
-    TicketConfig, CitaMedica
+    TicketConfig, CitaMedica, IdentidadSistema
 )
 
 class MedicoEspecialidadInline(admin.TabularInline):
@@ -74,5 +74,11 @@ class HorarioNoDisponibleAdmin(admin.ModelAdmin):
     list_filter = ('fecha',)
     search_fields = ('medico__email', 'medico__persona__nombres', 'motivo')
     ordering = ('-fecha', 'hora_inicio')
+
+
+@admin.register(IdentidadSistema)
+class IdentidadSistemaAdmin(admin.ModelAdmin):
+    list_display = ('nombre_sistema', 'nombre_corto_pwa', 'eslogan', 'fecha_actualizacion')
+
 
 

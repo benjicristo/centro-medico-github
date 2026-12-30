@@ -968,6 +968,7 @@ class AjustesVsConfiguracionTests(TestCase):
 
     def test_configuracion_sistema_only_admin_and_sidebar_separation(self):
         rutas_admin = [
+            'editar_identidad_sistema',
             'editar_reporte_config',
             'editar_ticket_config',
             'panel_auditoria',

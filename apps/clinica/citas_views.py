@@ -1639,7 +1639,8 @@ def cita_verificar_qr_view(request, codigo_cita):
     paciente_iniciales = "".join([part[0].upper() for part in paciente_nombre.split()[:2]]) or "PA"
 
     # Datos institucionales para guiar al paciente
-    sede_nombre = getattr(sede, 'nombre', None) or config_ticket.titulo or 'Centro Médico Escóbar'
+    from .models import IdentidadSistema
+    sede_nombre = getattr(sede, 'nombre', None) or config_ticket.titulo or IdentidadSistema.get_solo().nombre_sistema
     sede_direccion = getattr(sede, 'direccion', None) or ''
     sede_telefono = getattr(sede, 'telefono', None) or getattr(config_ticket, 'telefono', '')
     sede_nit = getattr(sede, 'nit', None) or ''
@@ -2197,8 +2198,9 @@ def _construir_payload_sala_espera(request):
         reverse=True,
     )
 
+    from .models import IdentidadSistema
     return {
-        'sede_nombre': sede_actual.nombre if sede_actual else 'Centro Médico Escóbar',
+        'sede_nombre': sede_actual.nombre if sede_actual else IdentidadSistema.get_solo().nombre_sistema,
         'fecha': hoy.strftime('%d/%m/%Y'),
         'hora_servidor': timezone.localtime(timezone.now()).strftime('%H:%M:%S'),
         'puede_gestionar': puede_gestionar,

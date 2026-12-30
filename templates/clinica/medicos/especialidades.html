@@ -8,7 +8,7 @@
 {% block hero_title %}
 Especialidades Médicas
 <span class="inline-flex items-center gap-1.5 ml-2 text-xs font-black px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white uppercase tracking-wider align-middle">
-    <i class="fa-solid fa-hospital text-[10px]"></i> {{ clinica_actual.nombre|default:"Centro Médico Escóbar" }}
+    <i class="fa-solid fa-hospital text-[10px]"></i> {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}
 </span>
 {% endblock %}
 {% block hero_subtitle %}Catálogo oficial de especialidades clínicas y asignación del plantel médico.{% endblock %}

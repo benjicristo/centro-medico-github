@@ -249,8 +249,10 @@ if (window.jQuery && $.fn && $.fn.dataTable) {
                     var mostrarFecha = $cfg.length ? ($cfg.attr('data-mostrar-fecha') === 'true') : true;
                     var usarColorTema = $cfg.length ? ($cfg.attr('data-usar-color-tema') === 'true') : false;
 
-                    var reportTitle = ($cfg.length && $cfg.attr('data-title')) ? $cfg.attr('data-title') : 'CENTRO MÉDICO';
-                    var reportSubtitle = ($cfg.length && $cfg.attr('data-subtitle')) ? $cfg.attr('data-subtitle') : 'GESTIÓN DE SALUD INTEGRAL DE EXCELENCIA';
+                    var reportTitle = ($cfg.length && $cfg.attr('data-title')) ? $cfg.attr('data-title') : 'SISTEMA CLÍNICO';
+                    var reportSubtitle = ($cfg.length && $cfg.attr('data-subtitle')) ? $cfg.attr('data-subtitle') : 'GESTIÓN MÉDICA INTEGRAL';
+                    var systemName = ($cfg.length && $cfg.attr('data-system-name')) ? $cfg.attr('data-system-name') : reportTitle;
+                    var brandFooter = ($cfg.length && $cfg.attr('data-brand-footer')) ? $cfg.attr('data-brand-footer') : systemName;
                     var reportLogo = ($cfg.length && $cfg.attr('data-logo')) ? $cfg.attr('data-logo') : '';
                     var reportNit = ($cfg.length && $cfg.attr('data-nit')) ? $cfg.attr('data-nit') : '';
                     var reportTel = ($cfg.length && $cfg.attr('data-telefono')) ? $cfg.attr('data-telefono') : '';
@@ -304,7 +306,7 @@ if (window.jQuery && $.fn && $.fn.dataTable) {
 
                     var footerHtml = '<div class="print-footer" style="margin-top: 24px; padding-top: 10px; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: #64748b;">' +
                         '<span>' + reportSubtitle + ' &copy; Documento Impreso Oficial Verificado</span>' +
-                        '<span style="font-size: 9px; color: #94a3b8; font-weight: 700;"><i class="fa-solid fa-shield-check" style="color: #0d9488; margin-right: 4px;"></i>Centro Médico Escobar</span>' +
+                        '<span style="font-size: 9px; color: #94a3b8; font-weight: 700;"><i class="fa-solid fa-shield-check" style="color: #0d9488; margin-right: 4px;"></i>' + brandFooter + '</span>' +
                     '</div>';
 
                     var printStyles = '<style>' +
@@ -381,7 +383,7 @@ if (window.jQuery && $.fn && $.fn.dataTable) {
                         '</style>';
 
                     var printWindow = window.open('', '_blank');
-                    var printHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>Reporte Impreso - Centro Médico Escobar</title><link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"><link href="/static/vendor/fontawesome/css/all.min.css" rel="stylesheet"><link href="/static/css/base.css" rel="stylesheet"><link href="/static/css/themes.css" rel="stylesheet">' + printStyles + '</head><body>' + headerHtml + tableHtml + footerHtml + '<div class="no-print mt-4 text-center"><button onclick="window.print()" class="btn btn-primary btn-sm rounded-xl font-bold px-4 py-2"><i class="fa-solid fa-print"></i> Imprimir Documento</button> <button onclick="window.close()" class="btn btn-secondary btn-sm rounded-xl font-bold px-4 py-2"><i class="fa-solid fa-xmark"></i> Cerrar</button></div></body></html>';
+                    var printHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>Reporte Impreso - ' + systemName + '</title><link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"><link href="/static/vendor/fontawesome/css/all.min.css" rel="stylesheet"><link href="/static/css/base.css" rel="stylesheet"><link href="/static/css/themes.css" rel="stylesheet">' + printStyles + '</head><body>' + headerHtml + tableHtml + footerHtml + '<div class="no-print mt-4 text-center"><button onclick="window.print()" class="btn btn-primary btn-sm rounded-xl font-bold px-4 py-2"><i class="fa-solid fa-print"></i> Imprimir Documento</button> <button onclick="window.close()" class="btn btn-secondary btn-sm rounded-xl font-bold px-4 py-2"><i class="fa-solid fa-xmark"></i> Cerrar</button></div></body></html>';
                     printWindow.document.write(printHtml);
                     printWindow.document.close();
                 }

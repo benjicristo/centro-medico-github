@@ -1,12 +1,16 @@
+import os
+import io
 import re
 import json
 from collections import defaultdict
 from datetime import datetime, date, timedelta
+from PIL import Image
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib import messages
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.utils import timezone
 from django.db import transaction
 from django.db.models import Count, Q, Prefetch
@@ -19,11 +23,12 @@ from apps.auditoria.models import LogAuditoria
 from .models import (
     CentroMedico, PisoEstablecimiento, Consultorio, ReportHeaderConfig, TipoConsultorio,
     HorarioMedico, HorarioNoDisponible, TicketConfig, CitaMedica,
-    Especialidad, MedicoEspecialidad
+    Especialidad, MedicoEspecialidad, IdentidadSistema
 )
 from .forms import (
     CentroMedicoForm, ConsultorioForm, ReportHeaderConfigForm, TipoConsultorioForm,
-    HorarioMedicoForm, HorarioNoDisponibleForm, TicketConfigForm, EspecialidadForm
+    HorarioMedicoForm, HorarioNoDisponibleForm, TicketConfigForm, EspecialidadForm,
+    IdentidadSistemaForm
 )
 from .helpers import (
     obtener_sede_activa,
@@ -2297,6 +2302,149 @@ def editar_ticket_config(request):
         'form': form,
         'config': config,
         'today_str': today_str
+    })
+
+
+def _renderizar_icono_cuadrado_png(raw_bytes, size, padding_ratio=0.0):
+    """
+    Convierte bytes de imagen en un PNG cuadrado RGBA del tamaño indicado,
+    manteniendo la proporción y respetando el margen interior opcional.
+    """
+    with Image.open(io.BytesIO(raw_bytes)) as src_img:
+        img = src_img.convert('RGBA')
+        canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+        inner = max(1, int(round(size * (1.0 - 2.0 * padding_ratio))))
+        img.thumbnail((inner, inner), Image.Resampling.LANCZOS)
+        offset_x = (size - img.width) // 2
+        offset_y = (size - img.height) // 2
+        canvas.paste(img, (offset_x, offset_y), img)
+        buffer = io.BytesIO()
+        canvas.save(buffer, format='PNG', optimize=True)
+        return buffer.getvalue()
+
+
+def branding_logo(request):
+    """
+    Sirve el logotipo global del sistema desde BD (o el emblema SVG neutro por defecto).
+    Público y cacheable para funcionar en Login, Preloader, Sala de Espera y correos.
+    """
+    try:
+        identidad = IdentidadSistema.get_solo()
+    except Exception:
+        identidad = None
+
+    if identidad and identidad.logo_datos:
+        resp = HttpResponse(bytes(identidad.logo_datos), content_type=identidad.logo_mime or 'image/webp')
+    elif identidad and identidad.icono_datos:
+        resp = HttpResponse(bytes(identidad.icono_datos), content_type=identidad.icono_mime or 'image/png')
+    else:
+        svg_path = os.path.join(settings.BASE_DIR, 'static', 'img', 'sistema-logo-neutral.svg')
+        with open(svg_path, 'rb') as fh:
+            resp = HttpResponse(fh.read(), content_type='image/svg+xml')
+    resp['Cache-Control'] = 'public, max-age=3600'
+    return resp
+
+
+def branding_icono(request, size=192):
+    """
+    Sirve el ícono cuadrado PNG (64, 180, 192 o 512 px) para favicon, Apple Touch y PWA.
+    Prioridad: icono_datos en BD -> logo_datos en BD -> static/img/sistema-icono-neutral.png.
+    """
+    size_final = size if size in (64, 180, 192, 512) else 192
+    try:
+        identidad = IdentidadSistema.get_solo()
+    except Exception:
+        identidad = None
+
+    raw_bytes = None
+    padding = 0.0
+    if identidad and identidad.icono_datos:
+        raw_bytes = bytes(identidad.icono_datos)
+        padding = 0.0
+    elif identidad and identidad.logo_datos:
+        raw_bytes = bytes(identidad.logo_datos)
+        padding = 0.08
+    else:
+        neutral_path = os.path.join(settings.BASE_DIR, 'static', 'img', 'sistema-icono-neutral.png')
+        with open(neutral_path, 'rb') as fh:
+            raw_bytes = fh.read()
+        padding = 0.0
+
+    try:
+        png_bytes = _renderizar_icono_cuadrado_png(raw_bytes, size_final, padding_ratio=padding)
+    except Exception:
+        neutral_path = os.path.join(settings.BASE_DIR, 'static', 'img', 'sistema-icono-neutral.png')
+        with open(neutral_path, 'rb') as fh:
+            png_bytes = _renderizar_icono_cuadrado_png(fh.read(), size_final, padding_ratio=0.0)
+
+    resp = HttpResponse(png_bytes, content_type='image/png')
+    resp['Cache-Control'] = 'public, max-age=3600'
+    return resp
+
+
+def branding_favicon(request):
+    """Sirve /favicon.ico dinámicamente con caché corta para reflejar cambios de identidad."""
+    resp = branding_icono(request, size=64)
+    resp['Cache-Control'] = 'public, max-age=300'
+    return resp
+
+
+@login_required
+@requiere_roles(CustomUser.Roles.ADMIN)
+def editar_identidad_sistema(request):
+    """
+    Configuración global de identidad visual (marca blanca / multi-clínica):
+    nombre, nombre corto PWA, eslogan, pie de comprobantes, logotipo e ícono de app.
+    Almacena las imágenes optimizadas en BD para persistir ante redespliegues en Render.
+    """
+    identidad = IdentidadSistema.get_solo()
+
+    if request.method == 'POST':
+        if request.POST.get('restablecer_defecto') == '1':
+            with transaction.atomic():
+                identidad.nombre_sistema = IdentidadSistema.DEFAULT_NOMBRE
+                identidad.nombre_corto_pwa = IdentidadSistema.DEFAULT_NOMBRE_CORTO
+                identidad.eslogan = IdentidadSistema.DEFAULT_ESLOGAN
+                identidad.texto_pie_sistema = IdentidadSistema.DEFAULT_TEXTO_PIE
+                identidad.logo_datos = None
+                identidad.logo_mime = ''
+                identidad.icono_datos = None
+                identidad.icono_mime = ''
+                identidad.save()
+            registrar_log_auditoria(
+                request,
+                accion=LogAuditoria.Acciones.MODIFICACION,
+                modulo='Clínica - Identidad del Sistema',
+                descripcion='Restableció la identidad visual del sistema a valores neutros por defecto',
+                metadatos={'restablecido': True},
+            )
+            messages.success(request, 'La identidad del sistema se restableció a los valores neutros por defecto.')
+            return redirect('editar_identidad_sistema')
+
+        form = IdentidadSistemaForm(request.POST, request.FILES, instance=identidad)
+        if form.is_valid():
+            with transaction.atomic():
+                identidad = form.save()
+            registrar_log_auditoria(
+                request,
+                accion=LogAuditoria.Acciones.MODIFICACION,
+                modulo='Clínica - Identidad del Sistema',
+                descripcion='Actualizó la identidad visual global y el ícono PWA del sistema',
+                metadatos={
+                    'nombre_sistema': identidad.nombre_sistema,
+                    'nombre_corto_pwa': identidad.nombre_corto_pwa,
+                    'tiene_logo': identidad.tiene_logo,
+                    'tiene_icono': identidad.tiene_icono,
+                },
+            )
+            messages.success(request, 'La identidad visual del sistema y de la aplicación PWA se actualizó correctamente.')
+            return redirect('editar_identidad_sistema')
+    else:
+        form = IdentidadSistemaForm(instance=identidad)
+
+    return render(request, 'configuracion/identidad_sistema.html', {
+        'form': form,
+        'identidad': identidad,
     })
 
 
