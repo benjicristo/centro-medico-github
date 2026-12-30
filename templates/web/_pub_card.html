@@ -32,7 +32,7 @@
     </div>
 
     <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black {% if p.tipo == 'PROMOCION' %}text-[#be185d]{% else %}text-[#0f766e]{% endif %}">
-        <span>Leer comunicado</span>
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <span>{% if p.tipo == 'PROMOCION' %}Ver campaña{% else %}Leer comunicado{% endif %}</span>
+        <i class="fa-solid fa-arrow-right ai-arrow-icon" aria-hidden="true"></i>
     </div>
 </article>

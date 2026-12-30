@@ -185,7 +185,7 @@
     <link href="{% static 'vendor/fontawesome/css/all.min.css' %}" rel="stylesheet">
 
     <!-- Hoja de estilos vectorial -->
-    <link rel="stylesheet" href="{% static 'web/css/estilos.css' %}?v=16.0.0">
+    <link rel="stylesheet" href="{% static 'web/css/estilos.css' %}?v=16.1.0">
 </head>
 
 <body class="bg-white text-[#0a192f] antialiased">
@@ -199,8 +199,8 @@
         <!-- BARRA SUPERIOR DE GUARDIA                                          -->
         <!-- ================================================================== -->
         <div class="bg-[#0a192f] text-slate-200 border-b border-[#0a192f] relative z-40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 text-xs">
-                <div class="flex items-center gap-3 min-w-0 shrink-0">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2 sm:gap-3 text-xs">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
                     <span class="inline-flex items-center gap-1.5 font-mono font-bold text-teal-300 uppercase tracking-wider text-[10px] sm:text-[11px] whitespace-nowrap">
                         <span class="w-2 h-2 rounded-full bg-[#ff1493]"></span>
                         <span>Guardia 24/7</span>
@@ -211,13 +211,13 @@
                     </span>
                 </div>
 
-                <div class="flex items-center gap-3 font-bold text-[11px] shrink-0 whitespace-nowrap">
+                <div class="flex items-center gap-2 sm:gap-3 font-bold text-[11px] shrink-0 whitespace-nowrap">
                     <a href="tel:+59175993320" class="text-slate-200 hover:text-teal-300 transition-colors">
                         <span class="hidden sm:inline text-slate-400 mr-1">Recepción:</span>
                         <strong class="text-white">75993320</strong>
                     </a>
                     <span class="text-slate-600 select-none">|</span>
-                    <a href="tel:+59177703729" class="inline-flex items-center gap-1.5 bg-pink-950/80 hover:bg-pink-900 px-2.5 py-0.5 rounded-full border border-pink-500/50 text-pink-100 transition-colors">
+                    <a href="tel:+59177703729" class="inline-flex items-center gap-1.5 bg-pink-950/80 hover:bg-pink-900 px-2 sm:px-2.5 py-0.5 rounded-full border border-pink-500/50 text-pink-100 transition-colors">
                         <i class="fa-solid fa-truck-medical text-[#ff1493]" aria-hidden="true"></i>
                         <span class="hidden sm:inline">Urgencias:</span>
                         <strong class="text-white">77703729</strong>
@@ -229,7 +229,7 @@
         <!-- ================================================================== -->
         <!-- NAVEGACIÓN PRINCIPAL                                               -->
         <!-- ================================================================== -->
-        <header class="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-[#0a192f] z-30 shadow-[0_3px_8px_rgba(10,25,47,0.06)]">
+        <header id="site-header" class="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-[#0a192f] z-40 shadow-[0_3px_8px_rgba(10,25,47,0.06)] transition-shadow">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3">
                 <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="Inicio Centro Médico Escobar">
                     {% if clinica_actual and clinica_actual.logo %}
@@ -268,7 +268,7 @@
             </div>
 
             <!-- Menú móvil -->
-            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg max-h-[calc(100dvh-72px)] overflow-y-auto">
                 <a href="#especialidades" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-bold text-[#0a192f] hover:bg-slate-50">
                     <span>Especialidades Médicas</span>
                     <span class="px-2 py-0.5 rounded bg-teal-100 text-[#0f766e] text-[10px] font-mono font-black border border-teal-300">21</span>
@@ -302,15 +302,9 @@
                                 UNIDAD QUIRÚRGICA 24/7 // EL ALTO
                             </span>
 
-                            <h1 class="text-[36px] sm:text-5xl lg:text-[52px] font-black text-[#0a192f] tracking-tight leading-[1.1]">
+                            <h1 class="text-[32px] sm:text-[44px] lg:text-[52px] font-black text-[#0a192f] tracking-tight leading-[1.1]">
                                 Cirugía Avanzada y Cuidado Clínico de
-                                <span class="relative inline-block text-[#0f766e]">
-                                    Precisión
-                                    <svg class="absolute -bottom-1.5 left-0 w-full h-3" viewBox="0 0 160 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                        <path d="M2 9C40 2 120 2 158 9" stroke="#ff1493" stroke-width="4" stroke-linecap="round"/>
-                                        <circle cx="158" cy="9" r="3" fill="#0f766e"/>
-                                    </svg>
-                                </span>.
+                                <span class="relative inline-block text-[#0f766e]">Precisión<svg class="absolute -bottom-1.5 left-0 w-full h-3 pointer-events-none" viewBox="0 0 160 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 2 120 2 158 9" stroke="#ff1493" stroke-width="4" stroke-linecap="round"/><circle cx="158" cy="9" r="3" fill="#0f766e"/></svg></span>.
                             </h1>
 
                             <p class="text-[15.5px] sm:text-lg text-slate-700 leading-relaxed max-w-xl">
@@ -329,17 +323,17 @@
                             </div>
 
                             <div class="pt-4 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg">
-                                <div class="ai-card-static p-3 bg-white">
+                                <div class="ai-card-static p-2.5 sm:p-3.5 bg-white flex flex-col justify-between">
                                     <span class="block text-lg sm:text-xl font-black text-[#0a192f] leading-none">21</span>
-                                    <span class="block text-[10px] font-mono font-bold text-[#0f766e] uppercase mt-1">Especialidades</span>
+                                    <span class="block text-[9.5px] sm:text-[10.5px] font-extrabold text-[#0f766e] uppercase tracking-tight mt-1.5 leading-tight">Especialidades</span>
                                 </div>
-                                <div class="ai-card-static p-3 bg-white">
+                                <div class="ai-card-static p-2.5 sm:p-3.5 bg-white flex flex-col justify-between">
                                     <span class="block text-lg sm:text-xl font-black text-[#be185d] leading-none">24/7</span>
-                                    <span class="block text-[10px] font-mono font-bold text-[#be185d] uppercase mt-1">Quirófano</span>
+                                    <span class="block text-[9.5px] sm:text-[10.5px] font-extrabold text-[#be185d] uppercase tracking-tight mt-1.5 leading-tight">Quirófano</span>
                                 </div>
-                                <div class="ai-card-static p-3 bg-white">
-                                    <span class="block text-sm sm:text-base font-black text-[#0a192f] leading-tight">SEDES</span>
-                                    <span class="block text-[10px] font-mono font-bold text-[#1e3a8a] uppercase mt-1">La Paz</span>
+                                <div class="ai-card-static p-2.5 sm:p-3.5 bg-white flex flex-col justify-between">
+                                    <span class="block text-lg sm:text-xl font-black text-[#0a192f] leading-none">SEDES</span>
+                                    <span class="block text-[9.5px] sm:text-[10.5px] font-extrabold text-[#1e3a8a] uppercase tracking-tight mt-1.5 leading-tight">La Paz</span>
                                 </div>
                             </div>
                         </div>
@@ -395,7 +389,7 @@
                                         <rect x="121" y="56" width="8" height="8" fill="#ffffff" stroke="#ff1493" stroke-width="2"/>
                                         <path d="M192 90H228V122H260V158H228V190H192V158H160V122H192V90Z" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>
                                         <path d="M196 94H224V126H256V154H224V186H196V154H164V126H196V94Z" stroke="#0d9488" stroke-width="1" stroke-dasharray="3 3"/>
-                                        <path d="M142 145 L162 180 L185 80 L208 198 L228 126 L245 145 Z" fill="url(#ecgAreaGrad)"/>
+                                        <path d="M125 145 L142 115 L162 180 L185 80 L208 198 L228 126 L245 145 Z" fill="url(#ecgAreaGrad)"/>
                                         <path d="M35 145 H125 L142 115 L162 180 L185 80 L208 198 L228 126 L245 145 H385" stroke="#0a192f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M162 180 L185 80 L208 198" stroke="#ff1493" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         <rect x="181" y="76" width="8" height="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
@@ -403,9 +397,9 @@
                                         <rect x="24" y="20" width="160" height="25" rx="6" fill="#0a192f"/>
                                         <circle cx="34" cy="32.5" r="3.5" fill="#06b6d4"/>
                                         <text x="44" y="36" fill="#ffffff" font-size="8.5" font-family="monospace" font-weight="bold">CIRUGÍA LAPAROSCÓPICA</text>
-                                        <rect x="268" y="240" width="134" height="25" rx="6" fill="#ffffff" stroke="#0a192f" stroke-width="1.5"/>
-                                        <circle cx="280" cy="252.5" r="3.5" fill="#ff1493"/>
-                                        <text x="290" y="256" fill="#0a192f" font-size="9" font-family="monospace" font-weight="bold">ECOGRAFÍA &amp; RX 24H</text>
+                                        <rect x="260" y="240" width="144" height="25" rx="6" fill="#ffffff" stroke="#0a192f" stroke-width="1.5"/>
+                                        <circle cx="272" cy="252.5" r="3.5" fill="#ff1493"/>
+                                        <text x="282" y="256" fill="#0a192f" font-size="9" font-family="monospace" font-weight="bold">ECOGRAFÍA &amp; RX 24H</text>
                                     </svg>
                                 </div>
 
@@ -425,14 +419,14 @@
 
                     <!-- Franja vectorial de fin de año -->
                     {% if noticia_destacada %}
-                    <a href="#noticias" class="ai-holiday-card p-3.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-underline hover:border-[#d97706] transition-colors">
+                    <a href="#noticias" class="ai-holiday-card p-3.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-underline">
                         <div class="card-accent-bar-gold"></div>
                         <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm mt-0.5">
                             <span class="ai-badge ai-badge-gold font-mono">DIC 2026</span>
                             <strong class="font-black text-[#0a192f]">{{ noticia_destacada.titulo }}</strong>
                             <span class="hidden md:inline text-slate-600">— Guardia médica y quirúrgica activa las 24 horas en feriados.</span>
                         </div>
-                        <span class="text-xs font-black text-[#92400e] whitespace-nowrap">Leer saludo →</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#92400e] whitespace-nowrap">Leer saludo <i class="fa-solid fa-arrow-right text-[10.5px] ai-arrow-icon" aria-hidden="true"></i></span>
                     </a>
                     {% endif %}
                 </div>
@@ -465,7 +459,7 @@
                                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>
                             </div>
-                            <div class="lg:col-span-7 flex gap-2 overflow-x-auto pb-1 hide-scrollbar lg:justify-end" role="group" aria-label="Categorías">
+                            <div class="lg:col-span-7 flex gap-2 overflow-x-auto pb-1.5 pr-1 hide-scrollbar lg:justify-end" role="group" aria-label="Categorías">
                                 <button type="button" class="specialty-tab-btn active" data-cat-btn="ALL" aria-pressed="true" onclick="setSpecialtyCategory('ALL')">Todas <span class="font-mono text-[11px] opacity-80">21</span></button>
                                 <button type="button" class="specialty-tab-btn" data-cat-btn="QUIRURGICA" aria-pressed="false" onclick="setSpecialtyCategory('QUIRURGICA')">Quirúrgicas <span class="font-mono text-[11px] text-[#be185d]">8</span></button>
                                 <button type="button" class="specialty-tab-btn" data-cat-btn="DIAGNOSTICO" aria-pressed="false" onclick="setSpecialtyCategory('DIAGNOSTICO')">Diagnóstico <span class="font-mono text-[11px] text-[#0f766e]">7</span></button>
@@ -479,197 +473,219 @@
 
                         <!-- 01 -->
                         <article data-category="QUIRURGICA" data-spec-title="Cirugía Laparoscópica" data-spec-keywords="laparoscopia vesicula apendice hernia calculos minima invasion" data-spec-text="Cirugía mínimamente invasiva de vesícula biliar, apéndice cecal, hernias y abdomen con microincisiones y recuperación rápida." data-spec-image="{% static 'web/img/especialidades/Laparoscopia.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">01 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Laparoscopia.webp' %}" alt="Cirugía Laparoscópica"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Quirófano 24/7</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Cirugía Laparoscópica</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Vesícula biliar, apéndice y hernias por mínima invasión.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">01 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 02 -->
                         <article data-category="QUIRURGICA" data-spec-title="ERCP Vías Biliares" data-spec-keywords="ercp colangiopancreatografia vias biliares calculos coledoco ictericia" data-spec-text="Procedimiento endoscópico y radiológico para desobstrucción de vías biliares, extracción de cálculos coledocianos y stents sin cirugía abierta." data-spec-image="{% static 'web/img/especialidades/ERCP.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">02 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/ERCP.webp' %}" alt="ERCP Vías Biliares"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Alta Complejidad</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">ERCP Vías Biliares</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Extracción endoscópica de cálculos en conductos biliares.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">02 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 03 -->
                         <article data-category="QUIRURGICA" data-spec-title="Cirugía de Várices con Láser" data-spec-keywords="varices laser piernas circulacion venas" data-spec-text="Tratamiento endovascular con láser de diodo y escleroterapia guiada por ecografía Doppler para insuficiencia venosa y úlceras varicosas." data-spec-image="{% static 'web/img/especialidades/Varices (Láser).webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">03 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Varices (Láser).webp' %}" alt="Várices con Láser"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Láser Diodo</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Várices (Láser)</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Tratamiento endovenoso guiado por ecografía Doppler.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">03 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 04 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Ecografía Integral y Doppler Color" data-spec-keywords="ecografia ultrasonido doppler abdominal renal embarazo higado vesicula" data-spec-text="Ecografía abdominal, hepatobiliar, renal, ginecológica, obstétrica, partes blandas y Doppler vascular sin radiación." data-spec-image="{% static 'web/img/especialidades/Ecografía.webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">04 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Ecografía.webp' %}" alt="Ecografía y Doppler"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">Doppler Color</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Ecografía y Doppler</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Estudios abdominales, renales, obstétricos y vasculares.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">04 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 05 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Rayos X Digitales (RX) 24 Horas" data-spec-keywords="rayos x rx radiografia torax huesos fractura placa" data-spec-text="Radiología digital de baja dosis para tórax, abdomen, columna y traumatología con revelado rápido para emergencias." data-spec-image="{% static 'web/img/especialidades/Rayos X (RX).webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">05 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Rayos X (RX).webp' %}" alt="Rayos X Digitales"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">RX 24/7</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Rayos X Digitales</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Placas digitales disponibles las 24 horas en sede.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">05 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 06 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Laboratorio Clínico Integral" data-spec-keywords="laboratorio analisis sangre orina preoperatorio glucosa hemograma" data-spec-text="Hematología automatizada, bioquímica clínica, perfil preoperatorio, coagulación, perfil lipídico, hormonas y uroanálisis completo." data-spec-image="{% static 'web/img/especialidades/Laboratorio.webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">06 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Laboratorio.webp' %}" alt="Laboratorio Clínico"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">Resultados Ágiles</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Laboratorio Clínico</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Análisis prequirúrgicos, rutina y muestras de urgencia.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">06 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 07 -->
                         <article data-category="CONSULTA" data-spec-title="Consulta de Ginecología" data-spec-keywords="ginecologia mujer papanicolaou colposcopia vph menstruacion" data-spec-text="Control ginecológico integral: Papanicolaou, colposcopia digital, prevención del VPH, trastornos menstruales y climaterio." data-spec-image="{% static 'web/img/especialidades/Ginecología.webp' %}" data-spec-badge="Consulta Especializada" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-blue hidden sm:block"></div>
+                            <div class="card-accent-bar-blue"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-blue">07 // CONSULTA</span><img loading="lazy" src="{% static 'web/img/especialidades/Ginecología.webp' %}" alt="Ginecología"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-navy mb-1.5">Salud Femenina</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Ginecología</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Control preventivo y atención integral de la mujer.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#1e3a8a]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">07 // CONS.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 08 -->
                         <article data-category="CONSULTA" data-spec-title="Traumatología y Ortopedia" data-spec-keywords="traumatologia huesos fractura esguince yeso rodilla columna dolor" data-spec-text="Diagnóstico y tratamiento de esguinces, fracturas óseas, luxaciones articulares, artrosis y dolor osteomuscular." data-spec-image="{% static 'web/img/especialidades/Traumatología.webp' %}" data-spec-badge="Consulta Especializada" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-blue hidden sm:block"></div>
+                            <div class="card-accent-bar-blue"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-blue">08 // CONSULTA</span><img loading="lazy" src="{% static 'web/img/especialidades/Traumatología.webp' %}" alt="Traumatología"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-navy mb-1.5">Ortopedia</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Traumatología</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Fracturas, esguinces y lesiones con respaldo de RX.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#1e3a8a]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">08 // CONS.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 09 -->
                         <article data-category="QUIRURGICA" data-spec-title="Cesárea y Parto Quirúrgico" data-spec-keywords="cesarea parto embarazo maternidad nacimiento bebe obstetricia" data-spec-text="Atención quirúrgica obstétrica programada y de emergencia las 24 horas con monitorización materno-fetal continua." data-spec-image="{% static 'web/img/especialidades/Cesárea.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">09 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Cesárea.webp' %}" alt="Cesárea y Parto Quirúrgico"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Maternidad 24h</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Cesárea Humanizada</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Parto quirúrgico programado y de urgencia 24 horas.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">09 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 10 -->
                         <article data-category="QUIRURGICA" data-spec-title="Histeroscopia Quirúrgica" data-spec-keywords="histeroscopia utero polipos miomas sangrado ginecologia" data-spec-text="Exploración visual y resección endoscópica de la cavidad uterina para pólipos, miomas submucosos y sangrados anormales." data-spec-image="{% static 'web/img/especialidades/Histeroscopia.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">10 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Histeroscopia.webp' %}" alt="Histeroscopia"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Ginecología</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Histeroscopia</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Microendoscopia intrauterina diagnóstica y resolutiva.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">10 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 11 -->
                         <article data-category="QUIRURGICA" data-spec-title="Cirugía Bucal y Maxilofacial" data-spec-keywords="maxilofacial muelas juicio mandibula quistes facial" data-spec-text="Cirugía de terceros molares retenidos, traumatismos faciales, quistes maxilares y corrección funcional." data-spec-image="{% static 'web/img/especialidades/Cirugía Maxilofacial.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">11 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Cirugía Maxilofacial.webp' %}" alt="Cirugía Maxilofacial"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Facial</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Cirugía Maxilofacial</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Terceros molares complejos y traumatismos faciales.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">11 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 12 -->
                         <article data-category="QUIRURGICA" data-spec-title="Cirugía Estética y Reconstructiva" data-spec-keywords="estetica plastica cicatrices reconstructiva" data-spec-text="Procedimientos estéticos y reconstructivos orientados a la armonía anatómica y corrección de cicatrices." data-spec-image="{% static 'web/img/especialidades/Cirugía Estética.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">12 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Cirugía Estética.webp' %}" alt="Cirugía Estética"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Reconstructiva</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Cirugía Estética</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Intervenciones plásticas y reconstructivas seguras.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">12 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 13 -->
                         <article data-category="QUIRURGICA" data-spec-title="Neurocirugía Especializada" data-spec-keywords="neurocirugia columna hernia discal cerebro nervios trauma craneal" data-spec-text="Evaluación quirúrgica y de urgencia para sistema nervioso, traumatismo craneoencefálico y hernias discales." data-spec-image="{% static 'web/img/especialidades/Neurocirugía.webp' %}" data-spec-badge="Especialidad Quirúrgica" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-pink hidden sm:block"></div>
+                            <div class="card-accent-bar-pink"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-pink">13 // QUIRÚRGICA</span><img loading="lazy" src="{% static 'web/img/especialidades/Neurocirugía.webp' %}" alt="Neurocirugía"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-pink mb-1.5">Columna y SNC</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Neurocirugía</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Lesiones de columna vertebral y emergencias craneales.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#be185d]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">13 // QUIR.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 14 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Endoscopia Digestiva Alta" data-spec-keywords="endoscopia estomago gastritis ulcera reflujo biopsia helicobacter" data-spec-text="Exploración de esófago, estómago y duodeno bajo sedación suave para detección de gastritis, úlceras y Helicobacter pylori." data-spec-image="{% static 'web/img/especialidades/Endoscopia.webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">14 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Endoscopia.webp' %}" alt="Endoscopia Digestiva"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">Digestivo</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Endoscopia Digestiva</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Detección de gastritis, úlceras y biopsias bajo sedación.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">14 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 15 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Colangiografía Radiológica" data-spec-keywords="colangiografia biliares higado contraste conductos" data-spec-text="Estudio contrastado radiológico para visualizar conductos biliares intra y extrahepáticos y detectar cálculos o estenosis." data-spec-image="{% static 'web/img/especialidades/Colangiografía.webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">15 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Colangiografía.webp' %}" alt="Colangiografía"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">Vías Biliares</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Colangiografía</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Evaluación radiológica contrastada de vías biliares.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">15 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 16 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Rectoscopia Digital" data-spec-keywords="rectoscopia colon recto hemorroides sangrado proctologia" data-spec-text="Visualización endoscópica del conducto anorrectal y colon distal para diagnóstico de sangrado rectal, hemorroides y fístulas." data-spec-image="{% static 'web/img/especialidades/Rectoscopia.webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">16 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Rectoscopia.webp' %}" alt="Rectoscopia Digital"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">Proctología Óptica</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Rectoscopia Digital</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Estudio óptico del canal anorrectal y colon distal.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">16 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 17 -->
                         <article data-category="DIAGNOSTICO" data-spec-title="Cistoscopia Urológica" data-spec-keywords="cistoscopia vejiga uretra orina urologia sangre" data-spec-text="Exploración directa de la uretra y vejiga mediante endoscopio para evaluar infecciones recurrentes, hematuria y litiasis." data-spec-image="{% static 'web/img/especialidades/Cistoscopia.webp' %}" data-spec-badge="Diagnóstico Clínico" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-teal hidden sm:block"></div>
+                            <div class="card-accent-bar-teal"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-teal">17 // DIAGNÓSTICO</span><img loading="lazy" src="{% static 'web/img/especialidades/Cistoscopia.webp' %}" alt="Cistoscopia"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-teal mb-1.5">Urología</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Cistoscopia</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Examen urológico ambulatorio de uretra y vejiga.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#0f766e]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">17 // DIAG.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 18 -->
                         <article data-category="CONSULTA" data-spec-title="Consulta de Proctología" data-spec-keywords="proctologia hemorroides fisura fistula dolor rectal" data-spec-text="Diagnóstico y tratamiento clínico o quirúrgico de fisuras anales, fístulas, hemorroides y dolor pélvico con absoluta reserva." data-spec-image="{% static 'web/img/especialidades/Proctología.webp' %}" data-spec-badge="Consulta Especializada" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-blue hidden sm:block"></div>
+                            <div class="card-accent-bar-blue"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-blue">18 // CONSULTA</span><img loading="lazy" src="{% static 'web/img/especialidades/Proctología.webp' %}" alt="Proctología"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-navy mb-1.5">Consulta</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Proctología</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Atención reservada de hemorroides, fisuras y fístulas.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#1e3a8a]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">18 // CONS.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 19 -->
                         <article data-category="CONSULTA" data-spec-title="Consulta de Urología Integral" data-spec-keywords="urologia prostata rinones orina calculos psa infecciones" data-spec-text="Atención de patología prostática, cálculos urinarios, infecciones recurrentes y chequeo preventivo urológico." data-spec-image="{% static 'web/img/especialidades/Urología.webp' %}" data-spec-badge="Consulta Especializada" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-blue hidden sm:block"></div>
+                            <div class="card-accent-bar-blue"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-blue">19 // CONSULTA</span><img loading="lazy" src="{% static 'web/img/especialidades/Urología.webp' %}" alt="Urología"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-navy mb-1.5">Salud Urológica</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Urología</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Próstata, riñones y vías urinarias con apoyo ecográfico.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#1e3a8a]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">19 // CONS.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 20 -->
                         <article data-category="CONSULTA" data-spec-title="Obstetricia y Control Prenatal" data-spec-keywords="obstetricia embarazo prenatal bebe ecografia parto" data-spec-text="Seguimiento del embarazo mes a mes, perfil biofísico, nutrición gestacional y preparación para parto normal o cesárea." data-spec-image="{% static 'web/img/especialidades/Obstetricia.webp' %}" data-spec-badge="Consulta Especializada" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-blue hidden sm:block"></div>
+                            <div class="card-accent-bar-blue"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-blue">20 // CONSULTA</span><img loading="lazy" src="{% static 'web/img/especialidades/Obstetricia.webp' %}" alt="Obstetricia"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-navy mb-1.5">Control Prenatal</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Obstetricia</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Control prenatal continuo con ecografía y guardia 24h.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#1e3a8a]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">20 // CONS.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
 
                         <!-- 21 -->
                         <article data-category="CONSULTA" data-spec-title="Consulta de Neumología" data-spec-keywords="neumologia pulmones tos asma bronquitis respirar altura" data-spec-text="Evaluación respiratoria para asma, bronquitis crónica, tos persistente y dificultad respiratoria en la altura." data-spec-image="{% static 'web/img/especialidades/Neumología.webp' %}" data-spec-badge="Consulta Especializada" role="button" tabindex="0" class="especialidad-item">
-                            <div class="card-accent-bar-blue hidden sm:block"></div>
+                            <div class="card-accent-bar-blue"></div>
                             <div class="spec-thumb"><span class="num-badge num-badge-blue">21 // CONSULTA</span><img loading="lazy" src="{% static 'web/img/especialidades/Neumología.webp' %}" alt="Neumología"></div>
-                            <div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-1 min-w-0">
                                 <div><span class="ai-badge ai-badge-navy mb-1.5">Vías Respiratorias</span><h3 class="text-[15.5px] font-black text-[#0a192f] leading-snug">Neumología</h3><p class="text-[12.5px] text-slate-600 mt-1 line-clamp-2">Diagnóstico y manejo de enfermedades respiratorias.</p></div>
+                                <div class="mt-2 sm:mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-black text-[#1e3a8a]"><span class="font-mono text-[10px] text-slate-400 sm:hidden">21 // CONS.</span><span class="font-mono text-[10px] text-slate-400 hidden sm:inline">Ficha clínica</span><span class="inline-flex items-center gap-1">Ver detalle <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i></span></div>
                             </div>
                         </article>
                     </div>
 
                     <div id="specialties-toggle-wrap" class="text-center pt-1">
                         <button id="specialties-toggle-btn" type="button" onclick="toggleAllSpecialties()" aria-expanded="false" class="ai-btn-outline">
-                            Ver las 21 especialidades
+                            <span id="specialties-toggle-label">Ver las 21 especialidades</span>
+                            <i id="specialties-toggle-icon" class="fa-solid fa-chevron-down text-[11px] transition-transform" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -700,7 +716,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Quirófano -->
-                        <div class="ai-card p-5 sm:p-6 flex flex-col justify-between">
+                        <div class="ai-card h-full p-5 sm:p-6 flex flex-col justify-between">
                             <div class="card-accent-bar-teal"></div>
                             <div>
                                 <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-4 mt-1">
@@ -718,8 +734,8 @@
                                         <circle cx="150" cy="65" r="24" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="4 2"/>
                                         <path d="M120 78 C135 52 165 52 180 78" stroke="#ff1493" stroke-width="2.5" stroke-linecap="round"/>
                                         <circle cx="150" cy="56" r="3.5" fill="#f43f5e"/>
-                                        <rect x="82" y="32" width="55" height="12" rx="3" fill="#0f766e"/>
-                                        <text x="86" y="41" fill="#ffffff" font-size="7" font-family="monospace" font-weight="bold">ACTIVO 24/7</text>
+                                        <rect x="82" y="32" width="60" height="12" rx="3" fill="#0f766e"/>
+                                        <text x="112" y="40.5" text-anchor="middle" fill="#ffffff" font-size="7" font-family="monospace" font-weight="bold">ACTIVO 24/7</text>
                                         <circle cx="212" cy="38" r="3" fill="#ef4444"/>
                                         <rect x="142" y="115" width="16" height="20" fill="#0a192f"/>
                                         <rect x="90" y="135" width="120" height="48" rx="6" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
@@ -741,7 +757,7 @@
                         </div>
 
                         <!-- Ecografía -->
-                        <div class="ai-card ai-card-pink p-5 sm:p-6 flex flex-col justify-between">
+                        <div class="ai-card ai-card-pink h-full p-5 sm:p-6 flex flex-col justify-between">
                             <div class="card-accent-bar-pink"></div>
                             <div>
                                 <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-4 mt-1">
@@ -755,10 +771,10 @@
                                         <line x1="0" y1="150" x2="300" y2="150" stroke="#e2e8f0" stroke-dasharray="3 3"/>
                                         <rect x="65" y="25" width="170" height="95" rx="8" fill="#0a192f" stroke="#0a192f" stroke-width="2"/>
                                         <rect x="71" y="31" width="158" height="83" rx="4" fill="#020617"/>
-                                        <path d="M80 75 Q110 35 140 75 T200 75" stroke="#ff1493" stroke-width="3" fill="none"/>
-                                        <path d="M80 75 Q110 115 140 75 T200 75" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 2" fill="none"/>
-                                        <line x1="75" y1="75" x2="215" y2="75" stroke="#f59e0b" stroke-width="1.2"/>
-                                        <rect x="136" y="71" width="8" height="8" fill="#ffffff" stroke="#ff1493" stroke-width="2"/>
+                                        <path d="M82 75 Q116 36 150 75 T218 75" stroke="#ff1493" stroke-width="3" fill="none"/>
+                                        <path d="M82 75 Q116 114 150 75 T218 75" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 2" fill="none"/>
+                                        <line x1="78" y1="75" x2="222" y2="75" stroke="#f59e0b" stroke-width="1.2"/>
+                                        <rect x="146" y="71" width="8" height="8" fill="#ffffff" stroke="#ff1493" stroke-width="2"/>
                                         <path d="M235 90 C250 90 260 115 250 145" stroke="#0a192f" stroke-width="2.5" stroke-linecap="round"/>
                                         <path d="M238 145 H262 L258 175 H242 Z" fill="#0f766e" stroke="#0a192f" stroke-width="1.5"/>
                                         <circle cx="250" cy="155" r="3" fill="#ffffff"/>
@@ -767,6 +783,8 @@
                                         <circle cx="150" cy="152" r="3.5" fill="#ff1493"/>
                                         <line x1="95" y1="145" x2="125" y2="145" stroke="#06b6d4" stroke-width="2"/>
                                         <line x1="95" y1="155" x2="125" y2="155" stroke="#cbd5e1" stroke-width="2"/>
+                                        <line x1="175" y1="145" x2="205" y2="145" stroke="#0f766e" stroke-width="2"/>
+                                        <line x1="175" y1="155" x2="198" y2="155" stroke="#cbd5e1" stroke-width="2"/>
                                     </svg>
                                 </div>
                                 <h3 class="text-lg font-black text-[#0a192f] mb-1.5">Ecografía y Doppler Color</h3>
@@ -779,7 +797,7 @@
                         </div>
 
                         <!-- Rayos X y Lab -->
-                        <div class="ai-card ai-card-blue p-5 sm:p-6 flex flex-col justify-between">
+                        <div class="ai-card ai-card-blue h-full p-5 sm:p-6 flex flex-col justify-between">
                             <div class="card-accent-bar-blue"></div>
                             <div>
                                 <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-4 mt-1">
@@ -797,14 +815,16 @@
                                         <line x1="60" y1="65" x2="35" y2="135" stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="4 2"/>
                                         <line x1="110" y1="65" x2="135" y2="135" stroke="#ff1493" stroke-width="1.8" stroke-dasharray="4 2"/>
                                         <rect x="30" y="135" width="110" height="16" rx="4" fill="#0a192f"/>
-                                        <rect x="180" y="55" width="16" height="85" rx="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
-                                        <rect x="182" y="85" width="12" height="50" rx="6" fill="#e11d48"/>
-                                        <rect x="210" y="45" width="16" height="95" rx="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
-                                        <rect x="212" y="75" width="12" height="60" rx="6" fill="#f59e0b"/>
-                                        <rect x="240" y="65" width="16" height="75" rx="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
-                                        <rect x="242" y="90" width="12" height="45" rx="6" fill="#06b6d4"/>
-                                        <line x1="170" y1="135" x2="265" y2="135" stroke="#0a192f" stroke-width="3.5"/>
-                                        <line x1="170" y1="155" x2="265" y2="155" stroke="#0a192f" stroke-width="2.5"/>
+                                        <rect x="180" y="55" width="16" height="93" rx="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
+                                        <rect x="182" y="92" width="12" height="53" rx="6" fill="#e11d48"/>
+                                        <rect x="210" y="45" width="16" height="103" rx="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
+                                        <rect x="212" y="82" width="12" height="63" rx="6" fill="#f59e0b"/>
+                                        <rect x="240" y="65" width="16" height="83" rx="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
+                                        <rect x="242" y="98" width="12" height="47" rx="6" fill="#06b6d4"/>
+                                        <line x1="173" y1="115" x2="173" y2="152" stroke="#0a192f" stroke-width="2.5"/>
+                                        <line x1="263" y1="115" x2="263" y2="152" stroke="#0a192f" stroke-width="2.5"/>
+                                        <line x1="171" y1="115" x2="265" y2="115" stroke="#0a192f" stroke-width="3"/>
+                                        <line x1="171" y1="152" x2="265" y2="152" stroke="#0a192f" stroke-width="3.5"/>
                                     </svg>
                                 </div>
                                 <h3 class="text-lg font-black text-[#0a192f] mb-1.5">Rayos X y Laboratorio</h3>
@@ -858,6 +878,10 @@
 
                                         <!-- Sello concéntrico SEDES -->
                                         <circle cx="190" cy="118" r="82" fill="#0f766e" fill-opacity="0.08" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 5"/>
+                                        <line x1="190" y1="32" x2="190" y2="40" stroke="#0f766e" stroke-width="2"/>
+                                        <line x1="190" y1="196" x2="190" y2="204" stroke="#0f766e" stroke-width="2"/>
+                                        <line x1="104" y1="118" x2="112" y2="118" stroke="#0f766e" stroke-width="2"/>
+                                        <line x1="268" y1="118" x2="276" y2="118" stroke="#0f766e" stroke-width="2"/>
                                         <circle cx="190" cy="118" r="64" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
 
                                         <!-- Cruz y escudo quirúrgico -->
@@ -874,13 +898,13 @@
                                         <rect x="226" y="136" width="8" height="8" fill="#ffffff" stroke="#0a192f" stroke-width="2"/>
 
                                         <!-- Etiquetas mono -->
-                                        <rect x="16" y="16" width="136" height="24" rx="5" fill="#0a192f"/>
+                                        <rect x="16" y="16" width="124" height="24" rx="5" fill="#0a192f"/>
                                         <circle cx="28" cy="28" r="3" fill="#2dd4bf"/>
                                         <text x="37" y="31.5" fill="#ffffff" font-size="8.5" font-family="monospace" font-weight="bold">SEDES // LA PAZ</text>
 
-                                        <rect x="242" y="198" width="122" height="24" rx="5" fill="#ffffff" stroke="#0a192f" stroke-width="1.5"/>
-                                        <circle cx="254" cy="210" r="3" fill="#ff1493"/>
-                                        <text x="263" y="213.5" fill="#0a192f" font-size="8.5" font-family="monospace" font-weight="bold">GUARDIA 24 / 7</text>
+                                        <rect x="244" y="198" width="120" height="24" rx="5" fill="#ffffff" stroke="#0a192f" stroke-width="1.5"/>
+                                        <circle cx="256" cy="210" r="3" fill="#ff1493"/>
+                                        <text x="265" y="213.5" fill="#0a192f" font-size="8.5" font-family="monospace" font-weight="bold">GUARDIA 24 / 7</text>
                                     </svg>
                                 </div>
                             </div>
@@ -921,7 +945,7 @@
                     <!-- 4 unidades multidisciplinarias -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                         <!-- Cirugía -->
-                        <article class="ai-card p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="cirugia" role="button" tabindex="0">
+                        <article class="ai-card h-full p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="cirugia" role="button" tabindex="0">
                             <div class="card-accent-bar-teal"></div>
                             <div class="space-y-3 mt-1">
                                 <div class="unit-artboard flex items-center justify-between">
@@ -933,21 +957,21 @@
                                 <div>
                                     <span class="ai-badge ai-badge-teal mb-1.5">Unidad Quirúrgica</span>
                                     <h3 class="text-[16.5px] font-black text-[#0a192f] leading-snug">Cirugía General y Subespecialidades</h3>
-                                    <ul class="mt-2.5 space-y-1 text-[12.5px] text-slate-600">
-                                        <li>• Laparoscopia y abierta</li>
-                                        <li>• Ginecología, urología y trauma</li>
-                                        <li>• Diagnóstico inmediato en sede</li>
+                                    <ul class="mt-2.5 space-y-1.5 text-[12.5px] text-slate-600">
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#0f766e] mt-[6px] shrink-0" aria-hidden="true"></span><span>Laparoscopia y abierta</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#0f766e] mt-[6px] shrink-0" aria-hidden="true"></span><span>Ginecología, urología y trauma</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#0f766e] mt-[6px] shrink-0" aria-hidden="true"></span><span>Diagnóstico inmediato en sede</span></li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black text-[#0f766e]">
                                 <span class="font-mono text-[10.5px] text-slate-500">24H</span>
-                                <span>Ver detalle →</span>
+                                <span class="inline-flex items-center gap-1.5">Ver detalle <i class="fa-solid fa-arrow-right text-[10.5px] ai-arrow-icon" aria-hidden="true"></i></span>
                             </div>
                         </article>
 
                         <!-- Anestesiología -->
-                        <article class="ai-card ai-card-pink p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="anestesia" role="button" tabindex="0">
+                        <article class="ai-card ai-card-pink h-full p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="anestesia" role="button" tabindex="0">
                             <div class="card-accent-bar-pink"></div>
                             <div class="space-y-3 mt-1">
                                 <div class="unit-artboard unit-artboard-pink flex items-center justify-between">
@@ -959,21 +983,21 @@
                                 <div>
                                     <span class="ai-badge ai-badge-pink mb-1.5">Monitoreo</span>
                                     <h3 class="text-[16.5px] font-black text-[#0a192f] leading-snug">Anestesiología y Monitoreo</h3>
-                                    <ul class="mt-2.5 space-y-1 text-[12.5px] text-slate-600">
-                                        <li>• Sedación, regional y general</li>
-                                        <li>• Capnografía y oximetría</li>
-                                        <li>• Control del dolor</li>
+                                    <ul class="mt-2.5 space-y-1.5 text-[12.5px] text-slate-600">
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#be185d] mt-[6px] shrink-0" aria-hidden="true"></span><span>Sedación, regional y general</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#be185d] mt-[6px] shrink-0" aria-hidden="true"></span><span>Capnografía y oximetría</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#be185d] mt-[6px] shrink-0" aria-hidden="true"></span><span>Control del dolor</span></li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black text-[#be185d]">
                                 <span class="font-mono text-[10.5px] text-slate-500">QUIRÓFANO</span>
-                                <span>Ver detalle →</span>
+                                <span class="inline-flex items-center gap-1.5">Ver detalle <i class="fa-solid fa-arrow-right text-[10.5px] ai-arrow-icon" aria-hidden="true"></i></span>
                             </div>
                         </article>
 
                         <!-- Instrumentación -->
-                        <article class="ai-card ai-card-blue p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="instrumentacion" role="button" tabindex="0">
+                        <article class="ai-card ai-card-blue h-full p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="instrumentacion" role="button" tabindex="0">
                             <div class="card-accent-bar-blue"></div>
                             <div class="space-y-3 mt-1">
                                 <div class="unit-artboard unit-artboard-blue flex items-center justify-between">
@@ -985,21 +1009,21 @@
                                 <div>
                                     <span class="ai-badge ai-badge-navy mb-1.5">Bioseguridad</span>
                                     <h3 class="text-[16.5px] font-black text-[#0a192f] leading-snug">Instrumentación Quirúrgica</h3>
-                                    <ul class="mt-2.5 space-y-1 text-[12.5px] text-slate-600">
-                                        <li>• Esterilización autoclave</li>
-                                        <li>• Protocolo de cirugía segura</li>
-                                        <li>• Instrumental laparoscópico</li>
+                                    <ul class="mt-2.5 space-y-1.5 text-[12.5px] text-slate-600">
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#1e3a8a] mt-[6px] shrink-0" aria-hidden="true"></span><span>Esterilización autoclave</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#1e3a8a] mt-[6px] shrink-0" aria-hidden="true"></span><span>Protocolo de cirugía segura</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#1e3a8a] mt-[6px] shrink-0" aria-hidden="true"></span><span>Instrumental laparoscópico</span></li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black text-[#1e3a8a]">
                                 <span class="font-mono text-[10.5px] text-slate-500">ASEPSIA</span>
-                                <span>Ver detalle →</span>
+                                <span class="inline-flex items-center gap-1.5">Ver detalle <i class="fa-solid fa-arrow-right text-[10.5px] ai-arrow-icon" aria-hidden="true"></i></span>
                             </div>
                         </article>
 
                         <!-- Enfermería -->
-                        <article class="ai-card p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="enfermeria" role="button" tabindex="0">
+                        <article class="ai-card h-full p-5 flex flex-col justify-between cursor-pointer js-open-team-modal" data-team-key="enfermeria" role="button" tabindex="0">
                             <div class="card-accent-bar-teal"></div>
                             <div class="space-y-3 mt-1">
                                 <div class="unit-artboard flex items-center justify-between">
@@ -1011,42 +1035,59 @@
                                 <div>
                                     <span class="ai-badge ai-badge-teal mb-1.5">Guardia 24/7</span>
                                     <h3 class="text-[16.5px] font-black text-[#0a192f] leading-snug">Enfermería, Triaje y Recuperación</h3>
-                                    <ul class="mt-2.5 space-y-1 text-[12.5px] text-slate-600">
-                                        <li>• Triaje inmediato en urgencias</li>
-                                        <li>• Monitoreo postoperatorio</li>
-                                        <li>• Cuidados cercanos 24/7</li>
+                                    <ul class="mt-2.5 space-y-1.5 text-[12.5px] text-slate-600">
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#0d9488] mt-[6px] shrink-0" aria-hidden="true"></span><span>Triaje inmediato en urgencias</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#0d9488] mt-[6px] shrink-0" aria-hidden="true"></span><span>Monitoreo postoperatorio</span></li>
+                                        <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#0d9488] mt-[6px] shrink-0" aria-hidden="true"></span><span>Cuidados cercanos 24/7</span></li>
                                     </ul>
                                 </div>
                             </div>
                             <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black text-[#0f766e]">
                                 <span class="font-mono text-[10.5px] text-slate-500">ROTATIVA</span>
-                                <span>Ver detalle →</span>
+                                <span class="inline-flex items-center gap-1.5">Ver detalle <i class="fa-solid fa-arrow-right text-[10.5px] ai-arrow-icon" aria-hidden="true"></i></span>
                             </div>
                         </article>
                     </div>
 
                     <!-- Flujo de seguridad quirúrgica compacto -->
                     <div class="ai-card-static p-5 sm:p-6 bg-white">
-                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                            <div class="space-y-1">
-                                <span class="font-mono text-xs font-black text-[#0f766e]">01 // VALORACIÓN</span>
+                        <div class="card-accent-bar-teal"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-slate-200 pb-3 mb-4 mt-1">
+                            <span class="text-[11px] font-mono font-black uppercase tracking-wider text-[#0a192f]">Protocolo de atención quirúrgica segura</span>
+                            <span class="ai-badge ai-badge-teal font-mono">4 etapas integradas</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-slate-300">
+                            <div class="space-y-1.5 lg:px-5 first:lg:pl-0 last:lg:pr-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-teal-100 text-[#0f766e] border border-teal-300 font-mono text-[10.5px] font-black inline-flex items-center justify-center shrink-0">01</span>
+                                    <span class="font-mono text-[11px] font-black text-[#0f766e] uppercase">Valoración</span>
+                                </div>
                                 <h4 class="text-sm font-black text-[#0a192f]">Diagnóstico en sede</h4>
-                                <p class="text-xs text-slate-600">Laboratorio, ecografía y RX integrados.</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Laboratorio, ecografía y RX integrados.</p>
                             </div>
-                            <div class="space-y-1">
-                                <span class="font-mono text-xs font-black text-[#1e3a8a]">02 // PREANESTESIA</span>
+                            <div class="space-y-1.5 lg:px-5 first:lg:pl-0 last:lg:pr-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-indigo-100 text-[#1e3a8a] border border-indigo-300 font-mono text-[10.5px] font-black inline-flex items-center justify-center shrink-0">02</span>
+                                    <span class="font-mono text-[11px] font-black text-[#1e3a8a] uppercase">Preanestesia</span>
+                                </div>
                                 <h4 class="text-sm font-black text-[#0a192f]">Evaluación de riesgo</h4>
-                                <p class="text-xs text-slate-600">Técnica segura adaptada al paciente.</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Técnica segura adaptada al paciente.</p>
                             </div>
-                            <div class="space-y-1">
-                                <span class="font-mono text-xs font-black text-[#be185d]">03 // QUIRÓFANO</span>
+                            <div class="space-y-1.5 lg:px-5 first:lg:pl-0 last:lg:pr-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-pink-100 text-[#be185d] border border-pink-300 font-mono text-[10.5px] font-black inline-flex items-center justify-center shrink-0">03</span>
+                                    <span class="font-mono text-[11px] font-black text-[#be185d] uppercase">Quirófano</span>
+                                </div>
                                 <h4 class="text-sm font-black text-[#0a192f]">Intervención controlada</h4>
-                                <p class="text-xs text-slate-600">Asepsia y monitoreo continuo.</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Asepsia y monitoreo continuo.</p>
                             </div>
-                            <div class="space-y-1">
-                                <span class="font-mono text-xs font-black text-[#0f766e]">04 // RECUPERACIÓN</span>
+                            <div class="space-y-1.5 lg:px-5 first:lg:pl-0 last:lg:pr-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-teal-100 text-[#0f766e] border border-teal-300 font-mono text-[10.5px] font-black inline-flex items-center justify-center shrink-0">04</span>
+                                    <span class="font-mono text-[11px] font-black text-[#0f766e] uppercase">Recuperación</span>
+                                </div>
                                 <h4 class="text-sm font-black text-[#0a192f]">Seguimiento 24/7</h4>
-                                <p class="text-xs text-slate-600">Acompañamiento hasta el alta médica.</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Acompañamiento hasta el alta médica.</p>
                             </div>
                         </div>
                     </div>
@@ -1089,36 +1130,41 @@
                                         <line x1="190" y1="0" x2="190" y2="230" stroke="#fde68a" stroke-dasharray="4 4"/>
 
                                         <!-- Pinos geométricos minimalistas -->
-                                        <polygon points="88,185 112,126 136,185" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
-                                        <polygon points="94,158 112,115 130,158" fill="#0f766e" stroke="#0a192f" stroke-width="1.8" stroke-linejoin="round"/>
-                                        <line x1="112" y1="185" x2="112" y2="197" stroke="#0a192f" stroke-width="3"/>
+                                        <polygon points="50,174 72,118 94,174" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+                                        <polygon points="56,148 72,106 88,148" fill="#0f766e" stroke="#0a192f" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <line x1="72" y1="174" x2="72" y2="186" stroke="#0a192f" stroke-width="3"/>
+                                        <line x1="56" y1="186" x2="88" y2="186" stroke="#0a192f" stroke-width="2" stroke-linecap="round"/>
 
-                                        <polygon points="244,185 268,126 292,185" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
-                                        <polygon points="250,158 268,115 286,158" fill="#0f766e" stroke="#0a192f" stroke-width="1.8" stroke-linejoin="round"/>
-                                        <line x1="268" y1="185" x2="268" y2="197" stroke="#0a192f" stroke-width="3"/>
+                                        <polygon points="286,174 308,118 330,174" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
+                                        <polygon points="292,148 308,106 324,148" fill="#0f766e" stroke="#0a192f" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <line x1="308" y1="174" x2="308" y2="186" stroke="#0a192f" stroke-width="3"/>
+                                        <line x1="292" y1="186" x2="324" y2="186" stroke="#0a192f" stroke-width="2" stroke-linecap="round"/>
 
                                         <!-- Arco dorado Bézier -->
-                                        <path d="M55 182 Q190 42 325 182" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
-                                        <circle cx="55" cy="182" r="4" fill="#d97706"/>
-                                        <circle cx="325" cy="182" r="4" fill="#d97706"/>
+                                        <path d="M42 186 Q190 28 338 186" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5"/>
+                                        <circle cx="42" cy="186" r="4" fill="#d97706"/>
+                                        <circle cx="338" cy="186" r="4" fill="#d97706"/>
 
-                                        <!-- Estrella geométrica central -->
-                                        <circle cx="190" cy="96" r="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-                                        <path d="M190 54 L199 87 L232 96 L199 105 L190 138 L181 105 L148 96 L181 87 Z" fill="#f59e0b" stroke="#0a192f" stroke-width="2" stroke-linejoin="round"/>
-                                        <circle cx="190" cy="96" r="5" fill="#ffffff" stroke="#0a192f" stroke-width="1.8"/>
+                                        <!-- Estrella geométrica central con cruz médica sutil -->
+                                        <circle cx="190" cy="90" r="40" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                                        <path d="M190 50 L199 81 L230 90 L199 99 L190 130 L181 99 L150 90 L181 81 Z" fill="#f59e0b" stroke="#0a192f" stroke-width="2" stroke-linejoin="round"/>
+                                        <circle cx="190" cy="90" r="9.5" fill="#ffffff" stroke="#0a192f" stroke-width="1.8"/>
+                                        <path d="M188.2 84.5 H191.8 V88.2 H195.5 V91.8 H191.8 V95.5 H188.2 V91.8 H184.5 V88.2 H188.2 Z" fill="#0f766e"/>
 
                                         <!-- Nodos decorativos -->
-                                        <rect x="136" y="54" width="7" height="7" fill="#ffffff" stroke="#ff1493" stroke-width="1.8"/>
-                                        <rect x="237" y="54" width="7" height="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+                                        <rect x="136" y="48" width="7" height="7" fill="#ffffff" stroke="#ff1493" stroke-width="1.8"/>
+                                        <rect x="237" y="48" width="7" height="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
 
-                                        <!-- Banda mono 2026 -> 2027 -->
-                                        <rect x="115" y="166" width="150" height="30" rx="7" fill="#0a192f"/>
-                                        <text x="190" y="185" text-anchor="middle" fill="#fde68a" font-size="11.5" font-family="monospace" font-weight="bold">2026  →  2027</text>
+                                        <!-- Banda mono 2026 -> 2027 (flecha vectorial) -->
+                                        <rect x="114" y="164" width="152" height="30" rx="7" fill="#0a192f"/>
+                                        <text x="167" y="183.5" text-anchor="end" fill="#fde68a" font-size="11.5" font-family="monospace" font-weight="bold">2026</text>
+                                        <path d="M177 179.5 H203 M198 175.5 L203.5 179.5 L198 183.5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <text x="213" y="183.5" text-anchor="start" fill="#fde68a" font-size="11.5" font-family="monospace" font-weight="bold">2027</text>
 
                                         <!-- Destellos simples -->
-                                        <circle cx="62" cy="70" r="3" fill="#f59e0b"/>
-                                        <circle cx="318" cy="74" r="3.5" fill="#0f766e"/>
-                                        <circle cx="80" cy="112" r="2.5" fill="#ff1493"/>
+                                        <circle cx="62" cy="64" r="3" fill="#f59e0b"/>
+                                        <circle cx="318" cy="68" r="3.5" fill="#0f766e"/>
+                                        <circle cx="96" cy="100" r="2.5" fill="#ff1493"/>
                                     </svg>
                                 </div>
                             </div>
@@ -1145,7 +1191,7 @@
                                 {% if noticia_destacada.destacados %}
                                 <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                                     {% for item in noticia_destacada.destacados %}
-                                    <li class="p-2.5 rounded-lg bg-white border border-[#e5d2a7] text-[12px] font-bold text-[#0a192f] leading-snug flex items-start gap-2">
+                                    <li class="p-2.5 rounded-lg bg-white border-[1.5px] border-[#e5d2a7] shadow-[2px_2px_0px_#f3e2bc] text-[12px] font-bold text-[#0a192f] leading-snug flex items-start gap-2">
                                         <i class="fa-solid fa-check text-[#d97706] mt-0.5 text-[11px] shrink-0" aria-hidden="true"></i>
                                         <span>{{ item }}</span>
                                     </li>
@@ -1179,7 +1225,7 @@
 
                     <!-- Comunicados y campañas filtrables -->
                     <div class="space-y-5">
-                        <div class="flex gap-2 overflow-x-auto pb-1 hide-scrollbar" role="group" aria-label="Filtrar comunicados">
+                        <div class="flex gap-2 overflow-x-auto pb-1.5 pr-1 hide-scrollbar" role="group" aria-label="Filtrar comunicados">
                             <button type="button" class="pub-tab-btn active" data-pub-btn="ALL" aria-pressed="true" onclick="setPubCategory('ALL')">Todos <span class="font-mono text-[11px] opacity-80">{{ publicaciones_todas|length }}</span></button>
                             <button type="button" class="pub-tab-btn" data-pub-btn="NOTICIA" aria-pressed="false" onclick="setPubCategory('NOTICIA')">Comunicados <span class="font-mono text-[11px] text-[#0f766e]">{{ noticias|length }}</span></button>
                             <button type="button" class="pub-tab-btn" data-pub-btn="PROMOCION" aria-pressed="false" onclick="setPubCategory('PROMOCION')">Campañas <span class="font-mono text-[11px] text-[#be185d]">{{ promociones|length }}</span></button>
@@ -1232,11 +1278,11 @@
                                 </address>
 
                                 <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200">
-                                    <a href="tel:+59175993320" class="p-3 rounded-xl border-[1.5px] border-[#0a192f] bg-teal-50/60 hover:bg-teal-100/70 transition-colors">
+                                    <a href="tel:+59175993320" class="p-3 rounded-xl border-[1.5px] border-[#0a192f] bg-teal-50/60 hover:bg-teal-100/70 shadow-[2px_2px_0px_#0a192f] transition-colors">
                                         <span class="block text-[10px] font-mono font-bold uppercase text-slate-600">Recepción</span>
                                         <span class="block text-base font-black text-[#0a192f] mt-0.5">75993320</span>
                                     </a>
-                                    <a href="tel:+59177703729" class="p-3 rounded-xl border-[1.5px] border-[#be185d] bg-pink-50/70 hover:bg-pink-100/80 transition-colors">
+                                    <a href="tel:+59177703729" class="p-3 rounded-xl border-[1.5px] border-[#be185d] bg-pink-50/70 hover:bg-pink-100/80 shadow-[2px_2px_0px_#be185d] transition-colors">
                                         <span class="block text-[10px] font-mono font-bold uppercase text-[#be185d]">Urgencias 24h</span>
                                         <span class="block text-base font-black text-[#be185d] mt-0.5">77703729</span>
                                     </a>
@@ -1266,6 +1312,24 @@
                                         <dd class="font-semibold text-slate-700 text-right">Guardia 24h</dd>
                                     </div>
                                 </dl>
+                            </div>
+
+                            <div class="ai-card-static p-5 sm:p-6 space-y-3">
+                                <div class="card-accent-bar-blue"></div>
+                                <div class="flex items-center justify-between gap-2 mt-1">
+                                    <h3 class="text-xs font-mono font-black uppercase tracking-wider text-[#0a192f]">
+                                        Medios de pago y acceso
+                                    </h3>
+                                    <span class="ai-badge ai-badge-navy font-mono">Recibo / Factura</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="focus-chip"><i class="fa-solid fa-money-bill-wave text-[#0f766e] text-[10px]" aria-hidden="true"></i> Efectivo (BOB)</span>
+                                    <span class="focus-chip"><i class="fa-solid fa-qrcode text-[#1e3a8a] text-[10px]" aria-hidden="true"></i> Código QR Simple</span>
+                                    <span class="focus-chip"><i class="fa-solid fa-building-columns text-[#be185d] text-[10px]" aria-hidden="true"></i> Transferencia Bancaria</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-dashed border-slate-200">
+                                    Ingreso peatonal por Calle Chiripujio — Edificio Oscar Malls, Zona Santiago II (referencia rápida para ambulancias y familias).
+                                </p>
                             </div>
                         </div>
 
@@ -1321,20 +1385,20 @@
                         <div class="ai-faq-item">
                             <button type="button" class="ai-faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
                                 <span class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-teal-100 text-[#0f766e] flex items-center justify-center text-xs font-mono font-black shrink-0">01</span>
+                                    <span class="w-7 h-7 rounded-lg bg-teal-100 text-[#0f766e] border border-teal-300 flex items-center justify-center text-xs font-mono font-black shrink-0">01</span>
                                     <span>¿Cómo puedo agendar una consulta o un estudio?</span>
                                 </span>
                                 <i class="fa-solid fa-chevron-down ai-faq-icon text-xs" aria-hidden="true"></i>
                             </button>
                             <div class="ai-faq-body hidden">
-                                Escriba por WhatsApp al <strong>75993320</strong>, llame a recepción o acuda directamente a Zona Santiago II, Edificio Oscar Malls, Calle Chiripujio.
+                                Escriba por WhatsApp al <a href="tel:+59175993320" class="font-black text-[#0f766e] underline decoration-dotted hover:decoration-solid">75993320</a>, llame a recepción o acuda directamente a Zona Santiago II, Edificio Oscar Malls, Calle Chiripujio.
                             </div>
                         </div>
 
                         <div class="ai-faq-item">
                             <button type="button" class="ai-faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
                                 <span class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-pink-100 text-[#be185d] flex items-center justify-center text-xs font-mono font-black shrink-0">02</span>
+                                    <span class="w-7 h-7 rounded-lg bg-pink-100 text-[#be185d] border border-pink-300 flex items-center justify-center text-xs font-mono font-black shrink-0">02</span>
                                     <span>¿Qué preparación necesito para ecografía o laboratorio?</span>
                                 </span>
                                 <i class="fa-solid fa-chevron-down ai-faq-icon text-xs" aria-hidden="true"></i>
@@ -1347,7 +1411,7 @@
                         <div class="ai-faq-item">
                             <button type="button" class="ai-faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
                                 <span class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-teal-100 text-[#0f766e] flex items-center justify-center text-xs font-mono font-black shrink-0">03</span>
+                                    <span class="w-7 h-7 rounded-lg bg-teal-100 text-[#0f766e] border border-teal-300 flex items-center justify-center text-xs font-mono font-black shrink-0">03</span>
                                     <span>¿Cuáles son las ventajas de la cirugía laparoscópica?</span>
                                 </span>
                                 <i class="fa-solid fa-chevron-down ai-faq-icon text-xs" aria-hidden="true"></i>
@@ -1360,7 +1424,7 @@
                         <div class="ai-faq-item">
                             <button type="button" class="ai-faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
                                 <span class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-[#1e3a8a] flex items-center justify-center text-xs font-mono font-black shrink-0">04</span>
+                                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-[#1e3a8a] border border-indigo-300 flex items-center justify-center text-xs font-mono font-black shrink-0">04</span>
                                     <span>¿Qué medios de pago aceptan?</span>
                                 </span>
                                 <i class="fa-solid fa-chevron-down ai-faq-icon text-xs" aria-hidden="true"></i>
@@ -1373,13 +1437,13 @@
                         <div class="ai-faq-item">
                             <button type="button" class="ai-faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
                                 <span class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-pink-100 text-[#be185d] flex items-center justify-center text-xs font-mono font-black shrink-0">05</span>
+                                    <span class="w-7 h-7 rounded-lg bg-pink-100 text-[#be185d] border border-pink-300 flex items-center justify-center text-xs font-mono font-black shrink-0">05</span>
                                     <span>¿Cómo funciona la guardia y urgencias 24 horas?</span>
                                 </span>
                                 <i class="fa-solid fa-chevron-down ai-faq-icon text-xs" aria-hidden="true"></i>
                             </button>
                             <div class="ai-faq-body hidden">
-                                Triaje, quirófano, rayos X, ecografía y laboratorio de urgencia atienden las 24 horas todos los días del año. Ante emergencias llame al <strong>77703729</strong> o acuda directamente a nuestra sede.
+                                Triaje, quirófano, rayos X, ecografía y laboratorio de urgencia atienden las 24 horas todos los días del año. Ante emergencias llame al <a href="tel:+59177703729" class="font-black text-[#be185d] underline decoration-dotted hover:decoration-solid">77703729</a> o acuda directamente a nuestra sede.
                             </div>
                         </div>
                     </div>
@@ -1457,15 +1521,20 @@
 
     <!-- Barra rápida fija en celular -->
     <div class="ai-mobile-bar md:hidden grid grid-cols-2 gap-2.5" role="region" aria-label="Contacto rápido">
-        <a href="tel:+59177703729" class="ai-btn-pink !w-full !text-xs">
+        <a href="tel:+59177703729" class="ai-btn-pink !w-full !px-3 !text-xs">
             <i class="fa-solid fa-truck-medical" aria-hidden="true"></i>
             <span>Urgencias 24h</span>
         </a>
-        <a href="https://wa.me/59175993320?text=Hola,%20deseo%20agendar%20una%20consulta." target="_blank" rel="noopener" class="ai-btn-primary !w-full !text-xs">
+        <a href="https://wa.me/59175993320?text=Hola,%20deseo%20agendar%20una%20consulta." target="_blank" rel="noopener" class="ai-btn-primary !w-full !px-3 !text-xs">
             <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
             <span>WhatsApp Citas</span>
         </a>
     </div>
+
+    <!-- Volver arriba discreto en escritorio -->
+    <button id="scroll-top-btn" type="button" class="ai-scroll-top-btn hidden md:inline-flex" aria-label="Volver arriba" title="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <!-- WhatsApp discreto en escritorio -->
     <a href="https://wa.me/59175993320?text=Hola,%20deseo%20agendar%20una%20consulta." target="_blank" rel="noopener" class="ai-whatsapp-fab hidden md:inline-flex" aria-label="WhatsApp Recepción">
@@ -1476,12 +1545,12 @@
     <!-- MODALES VECTORIALES                                                    -->
     <!-- ====================================================================== -->
     <div id="modal" class="fixed inset-0 ai-modal-backdrop z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="ai-modal-dialog max-w-xl w-full overflow-hidden">
-            <div class="card-accent-bar-teal"></div>
-            <button onclick="closeModal()" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white border-[1.5px] border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
+        <div class="ai-modal-dialog max-w-xl w-full">
+            <div id="modalAccentBar" class="card-accent-bar-teal"></div>
+            <button onclick="closeModal()" type="button" class="ai-modal-close absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white border-[1.5px] border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
-            <div class="aspect-[16/9] bg-slate-100 border-b-[1.5px] border-[#0a192f]">
+            <div class="aspect-[16/9] bg-slate-100 border-b-[1.5px] border-[#0a192f] overflow-hidden rounded-t-[16px]">
                 <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
             </div>
             <div class="p-5 sm:p-6 space-y-4">
@@ -1503,8 +1572,8 @@
 
     <div id="teamModal" class="fixed inset-0 ai-modal-backdrop z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
         <div class="ai-modal-dialog max-w-lg w-full p-6 space-y-4">
-            <div class="card-accent-bar-teal"></div>
-            <button onclick="closeTeamModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 border border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
+            <div id="teamModalAccentBar" class="card-accent-bar-teal"></div>
+            <button onclick="closeTeamModal()" type="button" class="ai-modal-close absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 border-[1.5px] border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
             <div class="pr-10 space-y-1 mt-1">
@@ -1530,8 +1599,8 @@
 
     <div id="pubModal" class="fixed inset-0 ai-modal-backdrop z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pubModalTitle">
         <div class="ai-modal-dialog max-w-xl w-full p-6 space-y-4">
-            <div class="card-accent-bar-gold"></div>
-            <button onclick="closePubModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 border border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
+            <div id="pubModalAccentBar" class="card-accent-bar-gold"></div>
+            <button onclick="closePubModal()" type="button" class="ai-modal-close absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 border-[1.5px] border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
             <div class="space-y-2 pr-10 mt-1">
@@ -1560,7 +1629,7 @@
             <div class="card-accent-bar-teal"></div>
             <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 mt-1">
                 <h3 id="legalModalTitle" class="text-lg font-black text-[#0a192f]">Aviso legal</h3>
-                <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-slate-100 border border-[#0a192f] text-[#0a192f] flex items-center justify-center" aria-label="Cerrar">
+                <button type="button" onclick="closeLegalModal()" class="ai-modal-close w-9 h-9 rounded-full bg-slate-100 border-[1.5px] border-[#0a192f] text-[#0a192f] flex items-center justify-center shrink-0" aria-label="Cerrar">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
             </div>
@@ -1572,8 +1641,8 @@
     </div>
 
     <!-- Scripts modulares -->
-    <script src="{% static 'web/js/medical-3d.js' %}" defer></script>
-    <script src="{% static 'web/js/landing.js' %}?v=2.1.0" defer></script>
+    <script src="{% static 'web/js/medical-3d.js' %}?v=2.0.0" defer></script>
+    <script src="{% static 'web/js/landing.js' %}?v=2.2.0" defer></script>
 
     <!--
     ================================================================================

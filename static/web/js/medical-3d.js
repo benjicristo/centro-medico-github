@@ -65,7 +65,8 @@
   }
 
   function boot() {
-    if (!hasWebGL()) {
+    var preferLight2D = coarse || saveData || tier === 0 || (window.innerWidth < 768);
+    if (preferLight2D || !hasWebGL()) {
       initFallback2D(canvas);
       return;
     }
@@ -401,9 +402,13 @@
 
     var width = window.innerWidth;
     var height = window.innerHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, CFG.dpr);
     var mouse = { x: -1000, y: -1000, radius: 280 };
     var blobs = [];
+    var minDt = 1000 / CFG.fps - 2;
+    var lastFrame = 0;
+    var raf2D = 0;
+    var resizeTimer = 0;
 
     function resize() {
       width = window.innerWidth;
@@ -424,7 +429,7 @@
         { r: 219, g: 39,  b: 119, alpha: 0.13, radius: 270, x: width * 0.12, y: height * 0.58 },
         { r: 14,  g: 165, b: 233, alpha: 0.14, radius: 310, x: width * 0.88, y: height * 0.78 },
         { r: 10,  g: 25,  b: 47,  alpha: 0.07, radius: 290, x: width * 0.50, y: height * 0.90 }
-      ];
+      ].slice(0, CFG.blobCount);
 
       blobs = config.map(function (c, i) {
         return {
@@ -483,43 +488,67 @@
       }
     }
 
-    var running2D = true;
-    function animate() {
+    var running2D = false;
+    function animate(now) {
       if (!running2D) return;
+      raf2D = requestAnimationFrame(animate);
+      if (now - lastFrame < minDt) return;
+      lastFrame = now;
       update();
       render();
-      requestAnimationFrame(animate);
+    }
+
+    function start2D() {
+      if (running2D || reduceMotion) return;
+      running2D = true;
+      lastFrame = performance.now();
+      raf2D = requestAnimationFrame(animate);
+    }
+
+    function stop2D() {
+      running2D = false;
+      cancelAnimationFrame(raf2D);
     }
 
     resize();
     createBlobs();
+    render();
 
     window.addEventListener('resize', function () {
-      resize();
-      createBlobs();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var widthChanged = Math.abs(window.innerWidth - width) > 20;
+        resize();
+        if (widthChanged) createBlobs();
+        if (reduceMotion || !running2D) render();
+      }, 120);
     }, { passive: true });
 
-    window.addEventListener('mousemove', function (e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    }, { passive: true });
+    if (!reduceMotion) {
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stop2D();
+        else start2D();
+      });
 
-    window.addEventListener('mouseleave', function () {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    }, { passive: true });
+      if (!coarse) {
+        window.addEventListener('mousemove', function (e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
 
-    animate();
+        window.addEventListener('mouseleave', function () {
+          mouse.x = -1000;
+          mouse.y = -1000;
+        }, { passive: true });
+      }
+
+      start2D();
+    }
 
     window.medical3DInstance = {
       type: 'Canvas2DFallback',
-      pause: function () { running2D = false; },
-      resume: function () {
-        if (!running2D) {
-          running2D = true;
-          animate();
-        }
-      }
+      pause: stop2D,
+      resume: start2D
     };
   }
 })();

@@ -41,6 +41,7 @@
 
     var TEAM_DATA = {
         director: {
+            tone: 'teal',
             badge: 'Dirección Médica · SEDES La Paz',
             name: 'Dr. Jair Escobar T.',
             role: 'Director Médico · Cirujano General y Laparoscopista',
@@ -56,6 +57,7 @@
             waMessage: 'Hola, deseo solicitar una consulta con el Dr. Jair Escobar T.'
         },
         cirugia: {
+            tone: 'teal',
             badge: 'Unidad quirúrgica',
             name: 'Cirugía General y Subespecialidades',
             role: 'Cirugía programada y de emergencia',
@@ -70,6 +72,7 @@
             waMessage: 'Hola, deseo consultar sobre una valoración quirúrgica.'
         },
         anestesia: {
+            tone: 'pink',
             badge: 'Anestesiología',
             name: 'Anestesiología y Monitoreo',
             role: 'Evaluación preanestésica y control del dolor',
@@ -84,6 +87,7 @@
             waMessage: 'Hola, necesito información sobre evaluación preanestésica.'
         },
         instrumentacion: {
+            tone: 'blue',
             badge: 'Bioseguridad',
             name: 'Instrumentación Quirúrgica y Bioseguridad',
             role: 'Asepsia y esterilización de quirófano',
@@ -98,6 +102,7 @@
             waMessage: 'Hola, deseo consultar sobre preparación para un procedimiento.'
         },
         enfermeria: {
+            tone: 'teal',
             badge: 'Enfermería 24/7',
             name: 'Enfermería, Triaje y Recuperación',
             role: 'Atención inicial y cuidados continuos',
@@ -209,10 +214,15 @@
 
         var toggleWrap = document.getElementById('specialties-toggle-wrap');
         var toggleBtn = document.getElementById('specialties-toggle-btn');
+        var toggleLabel = document.getElementById('specialties-toggle-label');
+        var toggleIcon = document.getElementById('specialties-toggle-icon');
         if (toggleWrap && toggleBtn) {
             var showToggle = (activeSpecialtyCategory === 'ALL') && !query && cards.length > INITIAL_VISIBLE_LIMIT;
+            var labelText = showAllSpecialties ? 'Mostrar menos' : 'Ver las ' + cards.length + ' especialidades';
             toggleWrap.classList.toggle('hidden', !showToggle);
-            toggleBtn.textContent = showAllSpecialties ? 'Mostrar menos' : 'Ver las ' + cards.length + ' especialidades';
+            if (toggleLabel) toggleLabel.textContent = labelText;
+            else toggleBtn.textContent = labelText;
+            if (toggleIcon) toggleIcon.classList.toggle('rotate-180', showAllSpecialties);
             toggleBtn.setAttribute('aria-expanded', showAllSpecialties ? 'true' : 'false');
         }
 
@@ -230,20 +240,35 @@
         setSpecialtyCategory('ALL');
     }
 
-    function openModal(title, text, image, badgeText) {
+    function openModal(title, text, image, badgeText, category) {
         var titleEl = document.getElementById('modalTitle');
         var textEl = document.getElementById('modalText');
         var imgEl = document.getElementById('modalImage');
         var badgeEl = document.getElementById('modalCategoryBadge');
+        var accentBar = document.getElementById('modalAccentBar');
         var waBtn = document.getElementById('modalWhatsappBtn');
 
+        var barClass = 'card-accent-bar-teal';
+        var badgeClass = 'ai-badge ai-badge-teal mb-2';
+        if (category === 'QUIRURGICA') {
+            barClass = 'card-accent-bar-pink';
+            badgeClass = 'ai-badge ai-badge-pink mb-2';
+        } else if (category === 'CONSULTA') {
+            barClass = 'card-accent-bar-blue';
+            badgeClass = 'ai-badge ai-badge-navy mb-2';
+        }
+
+        if (accentBar) accentBar.className = barClass;
         if (titleEl) titleEl.textContent = title || '';
         if (textEl) textEl.textContent = text || '';
         if (imgEl && image) {
             imgEl.src = image;
             imgEl.alt = title || 'Especialidad médica';
         }
-        if (badgeEl) badgeEl.textContent = badgeText || 'Especialidad';
+        if (badgeEl) {
+            badgeEl.textContent = badgeText || 'Especialidad';
+            badgeEl.className = badgeClass;
+        }
         if (waBtn) {
             var msg = 'Hola, deseo información o una cita para: ' + (title || '');
             waBtn.href = 'https://wa.me/' + WA_RECEPCION + '?text=' + encodeURIComponent(msg);
@@ -260,6 +285,7 @@
         var data = TEAM_DATA[key];
         if (!data) return;
 
+        var accentBar = document.getElementById('teamModalAccentBar');
         var badgeEl = document.getElementById('teamModalBadge');
         var titleEl = document.getElementById('teamModalTitle');
         var roleEl = document.getElementById('teamModalRole');
@@ -268,15 +294,27 @@
         var schedEl = document.getElementById('teamModalSchedule');
         var waBtn = document.getElementById('teamModalWhatsappBtn');
 
-        if (badgeEl) badgeEl.textContent = data.badge;
+        var tone = data.tone || 'teal';
+        var barClass = tone === 'pink' ? 'card-accent-bar-pink' : (tone === 'blue' ? 'card-accent-bar-blue' : 'card-accent-bar-teal');
+        var badgeClass = tone === 'pink' ? 'ai-badge ai-badge-pink mb-1.5' : (tone === 'blue' ? 'ai-badge ai-badge-navy mb-1.5' : 'ai-badge ai-badge-teal mb-1.5');
+        var accentText = tone === 'pink' ? 'text-[#be185d]' : (tone === 'blue' ? 'text-[#1e3a8a]' : 'text-[#0f766e]');
+
+        if (accentBar) accentBar.className = barClass;
+        if (badgeEl) {
+            badgeEl.textContent = data.badge;
+            badgeEl.className = badgeClass;
+        }
         if (titleEl) titleEl.textContent = data.name;
-        if (roleEl) roleEl.textContent = data.role;
+        if (roleEl) {
+            roleEl.textContent = data.role;
+            roleEl.className = 'text-sm font-bold ' + accentText;
+        }
         if (descEl) descEl.textContent = data.description;
         if (schedEl) schedEl.textContent = data.schedule;
         if (listEl) {
             listEl.innerHTML = data.protocols.map(function (item) {
                 return '<li class="flex items-start gap-2.5 text-[14px] text-slate-700 leading-snug">' +
-                    '<i class="fa-solid fa-check text-[#0f766e] mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
+                    '<i class="fa-solid fa-check ' + accentText + ' mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
                     '<span>' + escapeHtml(item) + '</span></li>';
             }).join('');
         }
@@ -312,6 +350,7 @@
     }
 
     function openPubModal(title, contentText, type, date, image, badgeLabel) {
+        var accentBar = document.getElementById('pubModalAccentBar');
         var titleEl = document.getElementById('pubModalTitle');
         var textEl = document.getElementById('pubModalText');
         var dateEl = document.getElementById('pubModalDate');
@@ -320,6 +359,11 @@
         var imgEl = document.getElementById('pubModalImage');
         var waBtn = document.getElementById('pubModalWhatsappBtn');
 
+        if (accentBar) {
+            accentBar.className = type === 'FESTIVIDAD'
+                ? 'card-accent-bar-gold'
+                : (type === 'PROMOCION' ? 'card-accent-bar-pink' : 'card-accent-bar-teal');
+        }
         if (titleEl) titleEl.textContent = title || '';
         if (textEl) textEl.innerHTML = formatParagraphs(contentText);
         if (dateEl) dateEl.textContent = date || '';
@@ -411,7 +455,54 @@
         });
     }
 
-    /* 7. EVENTOS */
+    /* 7. SCROLL-SPY, ELEVACIÓN DE CABECERA Y VOLVER ARRIBA */
+    function initScrollEnhancements() {
+        var header = document.getElementById('site-header');
+        var scrollTopBtn = document.getElementById('scroll-top-btn');
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.ai-nav-link[href^="#"]'));
+        var sections = navLinks.map(function (link) {
+            var id = link.getAttribute('href').slice(1);
+            return { link: link, el: document.getElementById(id) };
+        }).filter(function (item) { return !!item.el; });
+
+        if (scrollTopBtn) {
+            scrollTopBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        var ticking = false;
+        function updateOnScroll() {
+            var y = window.scrollY || window.pageYOffset || 0;
+            if (header) header.classList.toggle('is-scrolled', y > 16);
+            if (scrollTopBtn) scrollTopBtn.classList.toggle('is-visible', y > 520);
+
+            if (sections.length) {
+                var activeId = '';
+                var offset = y + 140;
+                for (var i = 0; i < sections.length; i++) {
+                    if (sections[i].el.offsetTop <= offset) {
+                        activeId = sections[i].el.id;
+                    }
+                }
+                sections.forEach(function (item) {
+                    item.link.classList.toggle('is-active', activeId && item.el.id === activeId);
+                });
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateOnScroll);
+            }
+        }, { passive: true });
+
+        updateOnScroll();
+    }
+
+    /* 8. EVENTOS */
     function bindEvents() {
         document.querySelectorAll('.especialidad-item').forEach(function (card) {
             function trigger() {
@@ -419,7 +510,8 @@
                     card.getAttribute('data-spec-title'),
                     card.getAttribute('data-spec-text'),
                     card.getAttribute('data-spec-image'),
-                    card.getAttribute('data-spec-badge')
+                    card.getAttribute('data-spec-badge'),
+                    card.getAttribute('data-category')
                 );
             }
             card.addEventListener('click', trigger);
@@ -496,6 +588,7 @@
         initMobileMenu();
         bindEvents();
         filterSpecialties();
+        initScrollEnhancements();
     });
 
     window.openModal = openModal;
