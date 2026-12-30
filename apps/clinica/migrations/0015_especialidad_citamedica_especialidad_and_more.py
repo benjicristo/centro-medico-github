@@ -35,9 +35,19 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='citamedica',
             name='especialidad',
+            field=models.ForeignKey(blank=True, db_column='idEspecialidad', db_constraint=False, db_index=False, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='citas', to='clinica.especialidad', verbose_name='Especialidad Médica'),
+        ),
+        migrations.AlterField(
+            model_name='citamedica',
+            name='especialidad',
             field=models.ForeignKey(blank=True, db_column='idEspecialidad', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='citas', to='clinica.especialidad', verbose_name='Especialidad Médica'),
         ),
         migrations.AddField(
+            model_name='horariomedico',
+            name='especialidad',
+            field=models.ForeignKey(blank=True, db_column='idEspecialidad', db_constraint=False, db_index=False, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='horarios_atencion', to='clinica.especialidad', verbose_name='Especialidad Médica'),
+        ),
+        migrations.AlterField(
             model_name='horariomedico',
             name='especialidad',
             field=models.ForeignKey(blank=True, db_column='idEspecialidad', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='horarios_atencion', to='clinica.especialidad', verbose_name='Especialidad Médica'),

@@ -19,6 +19,11 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='horariomedico',
             name='consultorio',
+            field=models.ForeignKey(blank=True, db_column='idConsultorio', db_constraint=False, db_index=False, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='horarios_atencion', to='clinica.consultorio', verbose_name='Consultorio / Sala Asignada'),
+        ),
+        migrations.AlterField(
+            model_name='horariomedico',
+            name='consultorio',
             field=models.ForeignKey(blank=True, db_column='idConsultorio', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='horarios_atencion', to='clinica.consultorio', verbose_name='Consultorio / Sala Asignada'),
         ),
         migrations.AlterField(

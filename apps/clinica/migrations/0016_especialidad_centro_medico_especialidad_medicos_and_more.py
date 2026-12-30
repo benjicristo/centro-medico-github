@@ -16,6 +16,11 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='especialidad',
             name='centro_medico',
+            field=models.ForeignKey(blank=True, db_column='idCentroMedico', db_constraint=False, db_index=False, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='especialidades', to='clinica.centromedico', verbose_name='Centro Médico / Sede'),
+        ),
+        migrations.AlterField(
+            model_name='especialidad',
+            name='centro_medico',
             field=models.ForeignKey(blank=True, db_column='idCentroMedico', null=True, on_delete=django.db.models.deletion.CASCADE, related_name='especialidades', to='clinica.centromedico', verbose_name='Centro Médico / Sede'),
         ),
         migrations.AddField(
