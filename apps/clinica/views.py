@@ -25,7 +25,12 @@ from .forms import (
     CentroMedicoForm, ConsultorioForm, ReportHeaderConfigForm, TipoConsultorioForm,
     HorarioMedicoForm, HorarioNoDisponibleForm, TicketConfigForm, EspecialidadForm
 )
-from .helpers import obtener_sede_activa, es_superadmin_global, obtener_sede_asignada_usuario
+from .helpers import (
+    obtener_sede_activa,
+    es_superadmin_global,
+    obtener_sede_asignada_usuario,
+    asegurar_consulta_general,
+)
 
 
 def _validar_y_normalizar_pisos(pisos_raw, centro_existente=None):
@@ -214,6 +219,7 @@ def clinica_sedes(request):
                     form.instance.es_principal = True
                 centro = form.save(commit=True)
                 _guardar_estructura_pisos(centro, pisos_normalizados)
+                asegurar_consulta_general()
             
             estado_txt = "modificado" if edit_mode else "registrado"
             messages.success(request, f"Centro Médico '{centro.nombre}' {estado_txt} con éxito.")
@@ -2311,6 +2317,7 @@ def medico_especialidades(request):
     is_recepcion = user.role == CustomUser.Roles.RECEPCIONISTA
 
     clinica_actual = obtener_sede_activa(request)
+    asegurar_consulta_general()
     estado = request.GET.get('estado', '')
 
     all_esp = Especialidad.objects.all()

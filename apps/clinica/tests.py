@@ -1943,6 +1943,110 @@ class AuditoriaUiYFlujosRegressionTests(TestCase):
         self.assertIn('Solicitar Cita', html)
 
 
+class ConsultaGeneralYEmisionNoBloqueanteTest(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_user(
+            email='admin_cg_test@test.com',
+            password='password123',
+            role='ADMIN',
+            is_active=True,
+            is_superuser=True,
+            is_staff=True,
+        )
+
+    def test_crear_sede_crea_consulta_general_inmediatamente(self):
+        self.assertFalse(Especialidad.objects.filter(slug='consulta-general').exists())
+        self.client.force_login(self.admin)
+        resp = self.client.post(reverse('clinica_sedes'), {
+            'nombre': 'Sede Central Nueva',
+            'direccion': 'Av. Principal #100',
+            'telefono': '70011223',
+            'numero_pisos': 1,
+            'total_salas': 2,
+            'es_principal': 'on',
+            'activo': 'on',
+        })
+        self.assertEqual(resp.status_code, 302)
+        esp = Especialidad.objects.filter(slug='consulta-general', eliminado=False).first()
+        self.assertIsNotNone(esp)
+        self.assertTrue(esp.activo)
+        self.assertIsNone(esp.centro_medico)
+
+    def test_medico_especialidades_muestra_consulta_general_y_helper_asigna_medico(self):
+        from apps.clinica.helpers import asegurar_consulta_general
+        from apps.clinica.models import MedicoEspecialidad
+
+        sede = CentroMedico.objects.create(
+            nombre='Sede Especialidades Test',
+            direccion='Calle Salud 10',
+            es_principal=True,
+            activo=True,
+        )
+        medico = User.objects.create_user(
+            email='doc_cg_test@test.com',
+            password='password123',
+            role='MEDICO',
+            is_active=True,
+        )
+        Persona.objects.create(
+            user=medico,
+            nombres='Carlos',
+            apellido_paterno='Mendoza',
+            centro_medico=sede,
+        )
+
+        esp = asegurar_consulta_general(medico=medico)
+        self.assertEqual(esp.slug, 'consulta-general')
+        self.assertTrue(MedicoEspecialidad.objects.filter(medico=medico, especialidad=esp, activo=True).exists())
+
+        self.client.force_login(self.admin)
+        resp = self.client.get(reverse('medico_especialidades'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('Consulta General', resp.content.decode('utf-8'))
+
+    def test_email_ticket_no_bloquea_sin_credenciales_smtp(self):
+        from django.test import override_settings, RequestFactory
+        from apps.usuarios.email_service import enviar_ticket_cita_email
+
+        sede = CentroMedico.objects.create(
+            nombre='Sede Email Test',
+            direccion='Calle Correo 5',
+            es_principal=True,
+            activo=True,
+        )
+        tipo = TipoConsultorio.objects.create(centro_medico=sede, nombre='General', activo=True)
+        consultorio = Consultorio.objects.create(centro_medico=sede, nombre='Cons 1', piso=0, tipo=tipo, activo=True)
+        medico = User.objects.create_user(email='doc_email@test.com', password='password123', role='MEDICO', is_active=True)
+        Persona.objects.create(user=medico, nombres='Ana', apellido_paterno='Perez', centro_medico=sede)
+        paciente = User.objects.create_user(email='paciente_real@gmail.com', password='password123', role='PACIENTE', is_active=True)
+        Persona.objects.create(user=paciente, nombres='Luis', apellido_paterno='Gomez', centro_medico=sede)
+
+        cita = CitaMedica.objects.create(
+            centro_medico=sede,
+            paciente=paciente,
+            medico=medico,
+            consultorio=consultorio,
+            fecha=timezone.localdate() + timedelta(days=1),
+            hora_inicio=time(9, 0),
+            hora_fin=time(9, 30),
+            numero_ficha=1,
+            tipo_atencion='Consulta General',
+            codigo_cita='CM-TEST-EMAIL-01',
+        )
+
+        rf = RequestFactory()
+        request = rf.get('/')
+        with override_settings(
+            EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend',
+            EMAIL_HOST_USER='',
+            EMAIL_HOST_PASSWORD='',
+        ):
+            ok, motivo = enviar_ticket_cita_email(request, cita, en_segundo_plano=True)
+            self.assertFalse(ok)
+            self.assertIn('SMTP', motivo)
+
+
+
 
 
 

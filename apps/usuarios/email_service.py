@@ -1,4 +1,5 @@
 import logging
+import threading
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
@@ -8,6 +9,47 @@ from django.utils.encoding import force_bytes
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
 
 logger = logging.getLogger(__name__)
+
+
+def _es_backend_smtp():
+    backend = getattr(settings, 'EMAIL_BACKEND', '') or ''
+    return 'smtp' in backend.lower()
+
+
+def _smtp_disponible():
+    """
+    Si el backend es SMTP real, exige credenciales configuradas para evitar
+    intentos de conexión vacíos que bloqueen la petición HTTP.
+    """
+    if not _es_backend_smtp():
+        return True
+    return bool(getattr(settings, 'EMAIL_HOST_USER', '') and getattr(settings, 'EMAIL_HOST_PASSWORD', ''))
+
+
+def _despachar_email(email_obj, descripcion='', en_segundo_plano=False):
+    """
+    Envía el objeto EmailMultiAlternatives.
+    Cuando en_segundo_plano=True y el backend es SMTP real, despacha el envío en un
+    hilo daemon para que la respuesta HTTP nunca quede colgada por latencia o bloqueo SMTP.
+    En backends locales/de prueba (locmem, dummy, console) envía de forma síncrona.
+    """
+    if not _smtp_disponible():
+        logger.info("Envío de correo omitido (SMTP sin credenciales): %s", descripcion)
+        return False, "Servicio de correo SMTP no configurado."
+
+    if en_segundo_plano and _es_backend_smtp():
+        def _worker():
+            try:
+                email_obj.send(fail_silently=False)
+            except Exception as exc:
+                logger.error("Error en envío asíncrono de correo (%s): %s", descripcion, exc)
+
+        hilo = threading.Thread(target=_worker, name=f"mail-{descripcion[:24]}", daemon=True)
+        hilo.start()
+        return True, None
+
+    email_obj.send(fail_silently=False)
+    return True, None
 
 
 class EmailVerificationTokenGenerator(PasswordResetTokenGenerator):
@@ -57,13 +99,16 @@ def generar_enlace_verificacion(request, user):
     return f"http://localhost:8000{path}"
 
 
-def enviar_correo_verificacion(request, user):
+def enviar_correo_verificacion(request, user, en_segundo_plano=False):
     """
     Envía el correo de verificación de cuenta al paciente.
-    Retorna (True, None) si tuvo éxito o (False, mensaje_error).
+    Retorna (True, None) si tuvo éxito o se encoló correctamente, o (False, mensaje_error).
     """
     if not user.email:
         return False, "El usuario no tiene una dirección de correo electrónico registrada."
+
+    if not _smtp_disponible():
+        return False, "Servicio de correo SMTP no configurado."
 
     try:
         enlace = generar_enlace_verificacion(request, user)
@@ -78,7 +123,7 @@ def enviar_correo_verificacion(request, user):
             'enlace_verificacion': enlace,
         }
 
-        # Renderizar versión HTML y texto plano
+        # Renderizar versión HTML y texto plano en el hilo de la petición
         cuerpo_html = render_to_string('usuarios/emails/verificar_correo.html', contexto)
         cuerpo_texto = (
             f"Hola {nombre_destinatario},\n\n"
@@ -94,20 +139,22 @@ def enviar_correo_verificacion(request, user):
             to=[user.email]
         )
         email.attach_alternative(cuerpo_html, "text/html")
-        email.send(fail_silently=False)
-        return True, None
+        return _despachar_email(email, descripcion=f"verif-{user.pk}", en_segundo_plano=en_segundo_plano)
     except Exception as e:
         logger.error(f"Error enviando correo de verificación a {user.email}: {e}")
         return False, str(e)
 
 
-def enviar_ticket_cita_email(request, cita):
+def enviar_ticket_cita_email(request, cita, en_segundo_plano=False):
     """
     Envía el comprobante digital de la ficha médica al correo del paciente (si tiene correo válido).
     """
     paciente_user = cita.paciente
     if not paciente_user or not paciente_user.email:
         return False, "El paciente no tiene un correo registrado."
+
+    if not _smtp_disponible():
+        return False, "Servicio de correo SMTP no configurado."
 
     try:
         from apps.clinica.models import TicketConfig
@@ -154,8 +201,7 @@ def enviar_ticket_cita_email(request, cita):
             to=[paciente_user.email]
         )
         email.attach_alternative(cuerpo_html, "text/html")
-        email.send(fail_silently=False)
-        return True, None
+        return _despachar_email(email, descripcion=f"ticket-{cita.codigo_cita}", en_segundo_plano=en_segundo_plano)
     except Exception as e:
         logger.error(f"Error enviando ticket por correo de cita {cita.codigo_cita}: {e}")
         return False, str(e)

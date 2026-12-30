@@ -1175,15 +1175,23 @@
         slotPendienteConfirmar = null;
     }
 
-    function confirmarEmisionCita() {
-        if (!slotPendienteConfirmar) return;
+    let isEmitiendoCita = false;
 
+    function confirmarEmisionCita() {
+        if (!slotPendienteConfirmar || isEmitiendoCita) return;
+        isEmitiendoCita = true;
+
+        const fechaReservada = slotPendienteConfirmar.fecha || currentDayStr;
         const pacIdInput = document.getElementById('paciente_id_seleccionado');
         const pacId = pacIdInput ? pacIdInput.value : '';
         const btn = document.getElementById('btn_modal_aceptar');
         if (btn) {
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Emitiendo...`;
+        }
+
+        if (window.CMPreloader) {
+            window.CMPreloader.show('Emitiendo ficha médica...', 25000);
         }
 
         const tipoAtencion = (slotPendienteConfirmar.cupo && (slotPendienteConfirmar.cupo.tipo_atencion || slotPendienteConfirmar.cupo.agenda_nombre)) 
@@ -1202,16 +1210,34 @@
             reprogramar_codigo: '{{ cita_reprogramar.codigo_cita|default:""|escapejs }}'
         };
 
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+
         fetch('/clinica/citas/api/emitir/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRFToken': '{{ csrf_token }}'
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: controller.signal
         })
-        .then(res => res.json())
+        .then(async res => {
+            const rawText = await res.text();
+            let data;
+            try {
+                data = JSON.parse(rawText);
+            } catch (_) {
+                throw new Error(`Respuesta inválida del servidor (HTTP ${res.status}).`);
+            }
+            return data;
+        })
         .then(data => {
+            clearTimeout(timeoutId);
+            isEmitiendoCita = false;
+            if (window.CMPreloader) {
+                window.CMPreloader.hide();
+            }
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> Aceptar y Emitir`;
@@ -1220,6 +1246,11 @@
             if (data.ok) {
                 cerrarModalConfirmacion();
                 abrirModalExito(data);
+                try {
+                    if (typeof cargarDisponibilidadMes === 'function') {
+                        cargarDisponibilidadMes(true);
+                    }
+                } catch (_) {}
             } else {
                 Swal.fire({
                     icon: 'error',
@@ -1229,18 +1260,26 @@
                     customClass: { popup: 'rounded-[24px]' }
                 });
                 cerrarModalConfirmacion();
-                cargarTurnosDia(slotPendienteConfirmar ? slotPendienteConfirmar.fecha : currentDayStr);
+                cargarTurnosDia(fechaReservada);
             }
         })
         .catch(err => {
+            clearTimeout(timeoutId);
+            isEmitiendoCita = false;
+            if (window.CMPreloader) {
+                window.CMPreloader.hide();
+            }
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> Aceptar y Emitir`;
             }
+            const esTimeout = err && err.name === 'AbortError';
             Swal.fire({
                 icon: 'error',
-                title: 'Error de Conexión',
-                text: 'Hubo un fallo de comunicación con el servidor al emitir la ficha.',
+                title: esTimeout ? 'Tiempo de espera agotado' : 'Error de Conexión',
+                text: esTimeout
+                    ? 'El servidor tardó demasiado en responder. Verifique en Citas Programadas si la ficha ya fue emitida.'
+                    : 'Hubo un fallo de comunicación con el servidor al emitir la ficha.',
                 confirmButtonColor: 'var(--primary)',
                 customClass: { popup: 'rounded-[24px]' }
             });

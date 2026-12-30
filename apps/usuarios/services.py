@@ -229,7 +229,7 @@ def registrar_o_actualizar_paciente(
     debe_enviar_verificacion = (not edit_mode or email_cambio) and es_correo_real_verificable(user_obj.email)
     if debe_enviar_verificacion:
         try:
-            correo_enviado, _ = enviar_correo_verificacion(request, user_obj)
+            correo_enviado, _ = enviar_correo_verificacion(request, user_obj, en_segundo_plano=True)
         except Exception:
             correo_enviado = False
 

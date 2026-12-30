@@ -44,7 +44,14 @@ from .models import (
     CentroMedico, Consultorio, HorarioMedico, HorarioNoDisponible,
     TicketConfig, CitaMedica, Especialidad, MedicoEspecialidad
 )
-from .helpers import obtener_sede_activa, obtener_host_qr, obtener_url_qr, generar_ticket_png, formatear_nombre_doctor
+from .helpers import (
+    obtener_sede_activa,
+    obtener_host_qr,
+    obtener_url_qr,
+    generar_ticket_png,
+    formatear_nombre_doctor,
+    asegurar_consulta_general,
+)
 from .realtime import notificar_cita_en_sala_espera
 
 
@@ -320,19 +327,7 @@ def agenda_servicios(request):
     )
     esp_general = Especialidad.objects.filter(slug='consulta-general', eliminado=False).prefetch_related(medicos_activos_prefetch).first()
     if not esp_general:
-        esp_general, _ = Especialidad.objects.get_or_create(
-            slug='consulta-general',
-            defaults={
-                'nombre': 'Consulta General',
-                'codigo': 'GEN',
-                'color': '#059669',
-                'icono': 'fa-solid fa-stethoscope',
-                'descripcion': 'Evaluación médica integral, medicina general, diagnóstico preventivo y derivación a especialidades.',
-                'activo': True,
-                'eliminado': False,
-                'centro_medico': sede_actual
-            }
-        )
+        esp_general = asegurar_consulta_general()
         esp_general.medicos_activos = list(
             esp_general.medicos.filter(role=CustomUser.Roles.MEDICO, is_active=True, eliminado=False).select_related('persona')
         )
@@ -1440,11 +1435,11 @@ def api_citas_emitir(request):
             if cita_antigua:
                 notificar_cita_en_sala_espera(cita_antigua, evento='cita_reprogramada')
 
-        # Envío de correo FUERA de la transacción atómica para no bloquear registros por latencia de red SMTP
+        # Envío de correo FUERA de la transacción atómica y en segundo plano para no bloquear la emisión por latencia SMTP
         email_enviado = False
         if paciente.email and '@' in paciente.email and not paciente.email.endswith('@centroescobar.com'):
             try:
-                ok_email, _ = enviar_ticket_cita_email(request, nueva_cita)
+                ok_email, _ = enviar_ticket_cita_email(request, nueva_cita, en_segundo_plano=True)
                 email_enviado = ok_email
             except Exception:
                 email_enviado = False

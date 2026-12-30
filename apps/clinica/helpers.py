@@ -2,6 +2,67 @@ import re
 from .models import CentroMedico
 
 
+def asegurar_consulta_general(medico=None):
+    """
+    Garantiza que la especialidad base institucional 'Consulta General' exista,
+    esté activa (no eliminada) y disponible globalmente para todas las sedes.
+    Si se proporciona un usuario con rol MEDICO, asegura también su asignación.
+    """
+    from django.db.models import Q
+    from .models import Especialidad, MedicoEspecialidad
+
+    esp = (
+        Especialidad.objects.filter(
+            Q(slug='consulta-general') | Q(nombre__iexact='Consulta General')
+        )
+        .order_by('id')
+        .first()
+    )
+    if esp is None:
+        esp, _ = Especialidad.objects.get_or_create(
+            slug='consulta-general',
+            defaults={
+                'nombre': 'Consulta General',
+                'codigo': 'GEN',
+                'color': '#059669',
+                'icono': 'fa-solid fa-stethoscope',
+                'descripcion': (
+                    'Evaluación médica integral, medicina general, '
+                    'diagnóstico preventivo y derivación a especialidades.'
+                ),
+                'activo': True,
+                'eliminado': False,
+                'centro_medico': None,
+            },
+        )
+    else:
+        campos_actualizar = []
+        if not esp.slug:
+            esp.slug = 'consulta-general'
+            campos_actualizar.append('slug')
+        if esp.eliminado:
+            esp.eliminado = False
+            esp.fecha_eliminacion = None
+            campos_actualizar.extend(['eliminado', 'fecha_eliminacion'])
+        if not esp.activo:
+            esp.activo = True
+            campos_actualizar.append('activo')
+        if esp.centro_medico_id is not None:
+            esp.centro_medico = None
+            campos_actualizar.append('centro_medico')
+        if campos_actualizar:
+            esp.save(update_fields=campos_actualizar)
+
+    if medico is not None and getattr(medico, 'role', '') == 'MEDICO':
+        MedicoEspecialidad.objects.get_or_create(
+            medico=medico,
+            especialidad=esp,
+            defaults={'activo': True},
+        )
+
+    return esp
+
+
 def formatear_nombre_doctor(nombre):
     """Formatea el nombre de un médico asegurando un único prefijo 'Dr.' o 'Dra.'."""
     texto = (nombre or '').strip()

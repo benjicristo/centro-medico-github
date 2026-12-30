@@ -842,6 +842,10 @@ def _procesar_formulario_personal(request, persona_obj=None, user_obj=None, edit
 
                     persona.save()
 
+                    if user_obj.role == CustomUser.Roles.MEDICO:
+                        from apps.clinica.helpers import asegurar_consulta_general
+                        asegurar_consulta_general(medico=user_obj)
+
                     emerg_nombres = form.cleaned_data.get('emergencia_nombres')
                     if emerg_nombres:
                         ContactoEmergencia.objects.update_or_create(
