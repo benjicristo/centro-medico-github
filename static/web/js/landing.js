@@ -6,7 +6,7 @@
     'use strict';
 
     var WA_RECEPCION = '59175993320';
-    var WA_URGENCIAS = '59177703729';
+    var WA_DR_JAIR = '59177703729';
     var INITIAL_VISIBLE_LIMIT = 8;
 
     var activeSpecialtyCategory = 'ALL';
@@ -42,6 +42,8 @@
     var TEAM_DATA = {
         director: {
             tone: 'teal',
+            icon: 'fa-user-doctor',
+            usePhoto: true,
             badge: 'Dirección Médica · SEDES La Paz',
             name: 'Dr. Jair Escobar T.',
             role: 'Director Médico · Cirujano General y Laparoscopista',
@@ -52,12 +54,17 @@
                 'Coordinación directa con anestesiología, laboratorio e imagenología.',
                 'Seguimiento claro al paciente y su familia antes y después de cada procedimiento.'
             ],
-            schedule: 'Consulta programada y guardia quirúrgica 24 horas',
-            waNumber: WA_RECEPCION,
-            waMessage: 'Hola, deseo solicitar una consulta con el Dr. Jair Escobar T.'
+            schedule: 'Consulta programada y guardia 24h',
+            phoneLabel: 'Línea directa Dr. Jair',
+            phoneDisplay: '77703729',
+            phoneTel: '+59177703729',
+            waNumber: WA_DR_JAIR,
+            waMessage: 'Buenas tardes Dr. Jair Escobar, deseo solicitar una consulta médica.'
         },
         cirugia: {
             tone: 'teal',
+            icon: 'fa-stethoscope',
+            usePhoto: false,
             badge: 'Unidad quirúrgica',
             name: 'Cirugía General y Subespecialidades',
             role: 'Cirugía programada y de emergencia',
@@ -67,12 +74,17 @@
                 'Atención quirúrgica programada y de urgencia las 24 horas.',
                 'Apoyo directo de ecografía Doppler, rayos X y laboratorio en la misma sede.'
             ],
-            schedule: 'Consultas de lunes a sábado · Urgencias 24 horas',
+            schedule: 'Lun–Sáb · Urgencias 24 horas',
+            phoneLabel: 'Recepción y valoraciones',
+            phoneDisplay: '75993320',
+            phoneTel: '+59175993320',
             waNumber: WA_RECEPCION,
             waMessage: 'Hola, deseo consultar sobre una valoración quirúrgica.'
         },
         anestesia: {
             tone: 'pink',
+            icon: 'fa-heart-pulse',
+            usePhoto: false,
             badge: 'Anestesiología',
             name: 'Anestesiología y Monitoreo',
             role: 'Evaluación preanestésica y control del dolor',
@@ -82,12 +94,17 @@
                 'Sedación para endoscopias, anestesia regional y anestesia general.',
                 'Monitoreo continuo de oximetría, frecuencia cardíaca y capnografía.'
             ],
-            schedule: 'Cobertura quirúrgica permanente 24 horas',
-            waNumber: WA_URGENCIAS,
+            schedule: 'Cobertura quirúrgica 24 horas',
+            phoneLabel: 'Guardia quirúrgica 24h',
+            phoneDisplay: '77703729',
+            phoneTel: '+59177703729',
+            waNumber: WA_DR_JAIR,
             waMessage: 'Hola, necesito información sobre evaluación preanestésica.'
         },
         instrumentacion: {
             tone: 'blue',
+            icon: 'fa-shield-halved',
+            usePhoto: false,
             badge: 'Bioseguridad',
             name: 'Instrumentación Quirúrgica y Bioseguridad',
             role: 'Asepsia y esterilización de quirófano',
@@ -97,12 +114,17 @@
                 'Preparación y verificación de equipos antes de cada cirugía.',
                 'Aplicación estricta de protocolos de asepsia y bioseguridad.'
             ],
-            schedule: 'Turnos quirúrgicos continuos 24 horas',
+            schedule: 'Turnos quirúrgicos 24 horas',
+            phoneLabel: 'Recepción y preparación',
+            phoneDisplay: '75993320',
+            phoneTel: '+59175993320',
             waNumber: WA_RECEPCION,
             waMessage: 'Hola, deseo consultar sobre preparación para un procedimiento.'
         },
         enfermeria: {
             tone: 'teal',
+            icon: 'fa-user-nurse',
+            usePhoto: false,
             badge: 'Enfermería 24/7',
             name: 'Enfermería, Triaje y Recuperación',
             role: 'Atención inicial y cuidados continuos',
@@ -112,9 +134,12 @@
                 'Control de signos vitales y vigilancia postoperatoria.',
                 'Trato respetuoso, claro y humano hacia el paciente y sus acompañantes.'
             ],
-            schedule: 'Guardia rotativa las 24 horas, todos los días',
-            waNumber: WA_URGENCIAS,
-            waMessage: 'Hola, deseo comunicarme con recepción / urgencias.'
+            schedule: 'Guardia rotativa 24/7',
+            phoneLabel: 'Urgencias y triaje 24h',
+            phoneDisplay: '77703729',
+            phoneTel: '+59177703729',
+            waNumber: WA_DR_JAIR,
+            waMessage: 'Hola, deseo comunicarme con urgencias y triaje.'
         }
     };
 
@@ -285,21 +310,38 @@
         var data = TEAM_DATA[key];
         if (!data) return;
 
+        var modalEl = document.getElementById('teamModal');
         var accentBar = document.getElementById('teamModalAccentBar');
+        var headerEl = document.getElementById('teamModalHeader');
+        var avatarWrap = document.getElementById('teamModalAvatarWrap');
         var badgeEl = document.getElementById('teamModalBadge');
         var titleEl = document.getElementById('teamModalTitle');
         var roleEl = document.getElementById('teamModalRole');
         var descEl = document.getElementById('teamModalDesc');
         var listEl = document.getElementById('teamModalProtocols');
         var schedEl = document.getElementById('teamModalSchedule');
+        var phoneLabelEl = document.getElementById('teamModalPhoneLabel');
+        var phoneDisplayEl = document.getElementById('teamModalPhoneDisplay');
         var waBtn = document.getElementById('teamModalWhatsappBtn');
+        var callBtn = document.getElementById('teamModalCallBtn');
 
         var tone = data.tone || 'teal';
         var barClass = tone === 'pink' ? 'card-accent-bar-pink' : (tone === 'blue' ? 'card-accent-bar-blue' : 'card-accent-bar-teal');
-        var badgeClass = tone === 'pink' ? 'ai-badge ai-badge-pink mb-1.5' : (tone === 'blue' ? 'ai-badge ai-badge-navy mb-1.5' : 'ai-badge ai-badge-teal mb-1.5');
+        var headerClass = tone === 'pink' ? 'team-modal-header-pink' : (tone === 'blue' ? 'team-modal-header-blue' : 'team-modal-header-teal');
+        var iconClass = tone === 'pink' ? 'team-icon-pink' : (tone === 'blue' ? 'team-icon-blue' : 'team-icon-teal');
+        var badgeClass = tone === 'pink' ? 'ai-badge ai-badge-pink mb-1' : (tone === 'blue' ? 'ai-badge ai-badge-navy mb-1' : 'ai-badge ai-badge-teal mb-1');
         var accentText = tone === 'pink' ? 'text-[#be185d]' : (tone === 'blue' ? 'text-[#1e3a8a]' : 'text-[#0f766e]');
+        var doctorPhoto = modalEl ? modalEl.getAttribute('data-doctor-photo') : '';
 
         if (accentBar) accentBar.className = barClass;
+        if (headerEl) headerEl.className = 'relative p-5 sm:p-6 border-b border-slate-100 ' + headerClass;
+        if (avatarWrap) {
+            if (data.usePhoto && doctorPhoto) {
+                avatarWrap.innerHTML = '<img src="' + escapeHtml(doctorPhoto) + '" alt="' + escapeHtml(data.name) + '" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0">';
+            } else {
+                avatarWrap.innerHTML = '<div class="w-14 h-14 rounded-2xl ' + iconClass + ' text-xl shrink-0"><i class="fa-solid ' + escapeHtml(data.icon || 'fa-user-doctor') + '" aria-hidden="true"></i></div>';
+            }
+        }
         if (badgeEl) {
             badgeEl.textContent = data.badge;
             badgeEl.className = badgeClass;
@@ -307,21 +349,28 @@
         if (titleEl) titleEl.textContent = data.name;
         if (roleEl) {
             roleEl.textContent = data.role;
-            roleEl.className = 'text-sm font-bold ' + accentText;
+            roleEl.className = 'text-xs sm:text-sm font-semibold ' + accentText;
         }
         if (descEl) descEl.textContent = data.description;
         if (schedEl) schedEl.textContent = data.schedule;
+        if (phoneLabelEl) phoneLabelEl.textContent = data.phoneLabel || 'Teléfono directo';
+        if (phoneDisplayEl) phoneDisplayEl.textContent = data.phoneDisplay || '75993320';
         if (listEl) {
             listEl.innerHTML = data.protocols.map(function (item) {
-                return '<li class="flex items-start gap-2.5 text-[14px] text-slate-700 leading-snug">' +
-                    '<i class="fa-solid fa-check ' + accentText + ' mt-1 shrink-0 text-xs" aria-hidden="true"></i>' +
+                return '<li class="flex items-start gap-2.5 text-[13.5px] text-slate-700 leading-snug">' +
+                    '<i class="fa-solid fa-check ' + accentText + ' mt-1 shrink-0 text-[11px]" aria-hidden="true"></i>' +
                     '<span>' + escapeHtml(item) + '</span></li>';
             }).join('');
         }
         if (waBtn) {
             waBtn.href = 'https://wa.me/' + data.waNumber + '?text=' + encodeURIComponent(data.waMessage);
+            waBtn.innerHTML = '<i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i><span>WhatsApp ' + escapeHtml(data.phoneDisplay || '') + '</span>';
         }
-        showModal(document.getElementById('teamModal'));
+        if (callBtn) {
+            callBtn.href = 'tel:' + (data.phoneTel || '+59175993320');
+            callBtn.innerHTML = '<i class="fa-solid fa-phone text-xs" aria-hidden="true"></i><span>Llamar ' + escapeHtml(data.phoneDisplay || '') + '</span>';
+        }
+        showModal(modalEl);
     }
 
     function closeTeamModal() {

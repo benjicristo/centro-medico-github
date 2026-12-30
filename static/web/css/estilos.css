@@ -1,10 +1,12 @@
 /* ==========================================================================
-   CENTRO MÉDICO ESCOBAR — ESTILO LIMPIO, CLÍNICO Y LIGERO (MÓVIL-PRIMERO)
-   Sin bordes pesados, sin sombras duras ni saturación de recuadros.
+   CENTRO MÉDICO ESCOBAR — SISTEMA VISUAL LIMPIO CON IDENTIDAD CLÍNICA
+   Equilibrio: aire visual, WebP rápido, toques de color institucional
+   (teal, cyan, rosa urgencia, ámbar temporada) sin saturación ni pesadez.
    ========================================================================== */
 
 :root {
     --primary: #0f766e;
+    --primary-light: #0d9488;
     --primary-hover: #0d625b;
     --primary-soft: #f0fdfa;
     --ink: #0f172a;
@@ -68,6 +70,36 @@ section[id] {
 }
 
 /* ==========================================================================
+   ELEMENTOS DE IDENTIDAD INSTITUCIONAL
+   ========================================================================== */
+.cme-top-ribbon {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, #0f766e 0%, #06b6d4 50%, #be185d 100%);
+}
+
+.cme-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background-color: rgba(240, 253, 250, 0.95);
+    border: 1px solid rgba(153, 246, 228, 0.85);
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.cme-surface {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+}
+
+/* ==========================================================================
    NAVEGACIÓN
    ========================================================================== */
 #site-header.is-scrolled {
@@ -125,7 +157,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   BOTONES LIMPIOS (ÁREA TÁCTIL >= 44px)
+   BOTONES REFINADOS (ÁREA TÁCTIL >= 44px)
    ========================================================================== */
 .ai-btn-primary,
 .ai-btn-outline,
@@ -141,21 +173,22 @@ section[id] {
     font-size: 0.875rem;
     border-radius: 12px;
     border: 1px solid transparent;
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .ai-btn-primary {
-    background-color: var(--primary);
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+    box-shadow: 0 4px 12px -2px rgba(15, 118, 110, 0.28);
 }
 
 .ai-btn-primary:hover {
-    background-color: var(--primary-hover);
-    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    background: linear-gradient(135deg, #0d625b 0%, #0f766e 100%);
+    box-shadow: 0 8px 18px -4px rgba(15, 118, 110, 0.34);
+    transform: translateY(-1px);
     color: #ffffff;
 }
 
@@ -172,25 +205,29 @@ section[id] {
 }
 
 .ai-btn-pink {
-    background-color: var(--rose);
+    background: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(190, 24, 93, 0.22);
+    box-shadow: 0 4px 12px -2px rgba(190, 24, 93, 0.28);
 }
 
 .ai-btn-pink:hover {
-    background-color: var(--rose-hover);
+    background: linear-gradient(135deg, #9d174d 0%, #be185d 100%);
+    box-shadow: 0 8px 18px -4px rgba(190, 24, 93, 0.34);
+    transform: translateY(-1px);
     color: #ffffff;
 }
 
 .ai-btn-gold {
-    background-color: var(--amber-btn);
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(180, 83, 9, 0.22);
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #0f172a;
+    font-weight: 700;
+    box-shadow: 0 4px 12px -2px rgba(217, 119, 6, 0.28);
 }
 
 .ai-btn-gold:hover {
-    background-color: var(--amber);
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
     color: #ffffff;
+    transform: translateY(-1px);
 }
 
 .ai-btn-primary:active,
@@ -213,7 +250,7 @@ button:hover .ai-arrow-icon,
 }
 
 /* ==========================================================================
-   ETIQUETAS SUAVES Y BARRA SUTIL DE MODALES
+   ETIQUETAS SUAVES Y BARRA SUTIL SUPERIOR
    ========================================================================== */
 .ai-badge {
     display: inline-flex;
@@ -259,11 +296,11 @@ button:hover .ai-arrow-icon,
     top: 0;
     left: 0;
     right: 0;
-    height: 3px;
+    height: 3.5px;
     z-index: 2;
 }
 
-.card-accent-bar-teal { background: linear-gradient(90deg, #0f766e, #14b8a6); }
+.card-accent-bar-teal { background: linear-gradient(90deg, #0f766e, #06b6d4); }
 .card-accent-bar-pink { background: linear-gradient(90deg, #be185d, #ec4899); }
 .card-accent-bar-blue { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
 .card-accent-bar-gold { background: linear-gradient(90deg, #d97706, #f59e0b); }
@@ -306,7 +343,7 @@ button:hover .ai-arrow-icon,
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink-muted);
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -323,6 +360,7 @@ button:hover .ai-arrow-icon,
     background-color: var(--ink);
     color: #ffffff;
     border-color: var(--ink);
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.25);
 }
 
 .specialty-tab-btn.active span,
@@ -332,7 +370,8 @@ button:hover .ai-arrow-icon,
 }
 
 .especialidad-item {
-    background: rgba(255, 255, 255, 0.96);
+    position: relative;
+    background: rgba(255, 255, 255, 0.97);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 10px;
@@ -341,12 +380,48 @@ button:hover .ai-arrow-icon,
     flex-direction: row;
     align-items: center;
     cursor: pointer;
+    overflow: hidden;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
+.especialidad-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, #0f766e, #06b6d4);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    z-index: 3;
+}
+
+.especialidad-item[data-category="QUIRURGICA"]::before {
+    background: linear-gradient(90deg, #be185d, #ec4899);
+}
+
+.especialidad-item[data-category="CONSULTA"]::before {
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+}
+
+.especialidad-item:hover::before {
+    opacity: 1;
+}
+
 .especialidad-item:hover {
-    border-color: var(--line-strong);
-    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+    border-color: #99f6e4;
+    box-shadow: 0 14px 26px -12px rgba(15, 118, 110, 0.22);
+}
+
+.especialidad-item[data-category="QUIRURGICA"]:hover {
+    border-color: #fbcfe8;
+    box-shadow: 0 14px 26px -12px rgba(190, 24, 93, 0.2);
+}
+
+.especialidad-item[data-category="CONSULTA"]:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 14px 26px -12px rgba(30, 58, 138, 0.2);
 }
 
 .especialidad-item .spec-thumb {
@@ -376,10 +451,9 @@ button:hover .ai-arrow-icon,
         align-items: stretch;
         padding: 0;
         gap: 0;
-        overflow: hidden;
     }
     .especialidad-item:hover {
-        transform: translateY(-2px);
+        transform: translateY(-3px);
     }
     .especialidad-item .spec-thumb {
         width: 100%;
@@ -394,24 +468,51 @@ button:hover .ai-arrow-icon,
 }
 
 /* ==========================================================================
-   FILAS DE EQUIPO MÉDICO (LISTA ABIERTA SIN RECUADROS)
+   CUERPO MÉDICO — FILAS E ICONOS + CABECERA DE MODAL
    ========================================================================== */
 .team-row {
     display: flex;
     align-items: center;
     gap: 14px;
     width: 100%;
-    padding: 16px 12px;
-    border-radius: 12px;
+    padding: 16px 18px;
     text-align: left;
     background: transparent;
     border: none;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.16s ease;
 }
 
 .team-row:hover {
-    background-color: rgba(248, 250, 252, 0.92);
+    background-color: #f8fafc;
+}
+
+.team-icon-teal,
+.team-icon-pink,
+.team-icon-blue,
+.team-icon-emerald {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.18);
+}
+
+.team-icon-teal { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); }
+.team-icon-pink { background: linear-gradient(135deg, #be185d 0%, #e11d48 100%); }
+.team-icon-blue { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+.team-icon-emerald { background: linear-gradient(135deg, #047857 0%, #0d9488 100%); }
+
+.team-modal-header-teal {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 60%, #ecfeff 100%);
+}
+
+.team-modal-header-pink {
+    background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 60%, #fff1f2 100%);
+}
+
+.team-modal-header-blue {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%, #eef2ff 100%);
 }
 
 /* ==========================================================================
@@ -461,8 +562,29 @@ button:hover .ai-arrow-icon,
 }
 
 /* ==========================================================================
-   BARRA MÓVIL, VOLVER ARRIBA & WHATSAPP FAB
+   PIE DE PÁGINA, BARRA MÓVIL, VOLVER ARRIBA & WHATSAPP FAB
    ========================================================================== */
+.footer-social-pill {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.footer-social-pill:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 .ai-mobile-bar {
     position: fixed;
     left: 0;
@@ -534,10 +656,10 @@ button:hover .ai-arrow-icon,
 }
 
 /* ==========================================================================
-   MODALES LIMPIOS (HOJA INFERIOR EN MÓVIL)
+   MODALES REFINADOS (HOJA INFERIOR EN MÓVIL)
    ========================================================================== */
 .ai-modal-backdrop {
-    background-color: rgba(15, 23, 42, 0.55);
+    background-color: rgba(15, 23, 42, 0.58);
     backdrop-filter: blur(4px);
 }
 
@@ -549,6 +671,7 @@ button:hover .ai-arrow-icon,
     position: relative;
     max-height: 90dvh;
     overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .ai-modal-dialog .card-accent-bar-teal,

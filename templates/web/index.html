@@ -162,8 +162,8 @@
     <link href="{% static 'css/fonts.css' %}" rel="stylesheet">
     <link href="{% static 'vendor/fontawesome/css/all.min.css' %}" rel="stylesheet">
 
-    <!-- Hoja de estilos limpia -->
-    <link rel="stylesheet" href="{% static 'web/css/estilos.css' %}?v=17.0.0">
+    <!-- Hoja de estilos refinada -->
+    <link rel="stylesheet" href="{% static 'web/css/estilos.css' %}?v=18.0.0">
 </head>
 
 <body class="bg-white text-[#0f172a] antialiased">
@@ -189,7 +189,7 @@
                     </a>
                     <span class="text-slate-600 select-none">·</span>
                     <a href="tel:+59177703729" class="text-rose-200 hover:text-white transition-colors">
-                        <span class="hidden sm:inline mr-1">Urgencias:</span><strong class="text-white font-semibold">77703729</strong>
+                        <span class="hidden sm:inline mr-1">Dr. Jair / Urgencias:</span><strong class="text-white font-semibold">77703729</strong>
                     </a>
                 </div>
             </div>
@@ -248,19 +248,19 @@
             <!-- ============================================================== -->
             <!-- 1. PORTADA CON FOTO REAL DEL CENTRO MÉDICO                     -->
             <!-- ============================================================== -->
-            <section class="py-10 sm:py-14 lg:py-16 border-b border-slate-100">
+            <section class="py-10 sm:py-14 lg:py-16 border-b border-slate-200/70">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
                         <!-- Texto conciso -->
                         <div class="lg:col-span-6 space-y-5">
-                            <p class="inline-flex items-center gap-2 text-xs font-semibold text-[#0f766e]">
-                                <span class="w-2 h-2 rounded-full bg-[#be185d]"></span>
-                                Atención médica y urgencias 24/7 · El Alto
-                            </p>
+                            <span class="cme-eyebrow">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#be185d]"></span>
+                                Atención médica y urgencias 24/7
+                            </span>
 
                             <h1 class="text-[32px] sm:text-[42px] lg:text-[46px] font-extrabold text-[#0f172a] tracking-tight leading-[1.12]">
-                                Cirugía, diagnóstico y cuidado médico en El Alto.
+                                Cirugía, diagnóstico y cuidado médico <span class="relative inline-block text-[#0f766e]">en El Alto<svg class="absolute -bottom-1 left-0 w-full h-2.5 pointer-events-none" viewBox="0 0 160 10" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C42 2 118 2 158 7" stroke="#be185d" stroke-width="3" stroke-linecap="round"/></svg></span>.
                             </h1>
 
                             <p class="text-[15.5px] sm:text-base text-slate-600 leading-relaxed max-w-lg">
@@ -319,13 +319,14 @@
             <!-- ============================================================== -->
             <!-- 2. ESPECIALIDADES (CATÁLOGO LIMPIO Y RÁPIDO)                   -->
             <!-- ============================================================== -->
-            <section id="especialidades" class="py-12 sm:py-16 border-b border-slate-100">
+            <section id="especialidades" class="py-12 sm:py-16 border-b border-slate-200/70 bg-slate-50/55">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
 
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                        <div>
+                        <div class="space-y-2">
+                            <span class="cme-eyebrow"><i class="fa-solid fa-stethoscope text-[10px]" aria-hidden="true"></i> Catálogo clínico</span>
                             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">21 Especialidades</h2>
-                            <p class="text-sm text-slate-500 mt-1">Busque o toque una especialidad para ver detalles y agendar.</p>
+                            <p class="text-sm text-slate-500">Busque o toque una especialidad para ver detalles y agendar.</p>
                         </div>
                     </div>
 
@@ -557,89 +558,130 @@
             </section>
 
             <!-- ============================================================== -->
-            <!-- 3. CUERPO MÉDICO Y EQUIPO QUIRÚRGICO (LIMPIO, SIN RECUADROS)   -->
+            <!-- 3. CUERPO MÉDICO Y EQUIPO QUIRÚRGICO                           -->
             <!-- ============================================================== -->
-            <section id="equipo" class="py-12 sm:py-16 border-b border-slate-100">
+            <section id="equipo" class="py-12 sm:py-16 border-b border-slate-200/70">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
-                        Cuerpo Médico y Equipo Quirúrgico
-                    </h2>
+                    <div class="space-y-2">
+                        <span class="cme-eyebrow"><i class="fa-solid fa-user-doctor text-[10px]" aria-hidden="true"></i> Dirección y especialistas</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
+                            Cuerpo Médico y Equipo Quirúrgico
+                        </h2>
+                    </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                        <!-- Dirección Médica -->
-                        <div class="lg:col-span-5 rounded-2xl bg-[#f8fafc] border border-slate-200 p-6 sm:p-7 space-y-4">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-[#0f766e]/10 text-[#0f766e] flex items-center justify-center shrink-0 text-lg">
-                                    <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                        <!-- Dirección Médica con foto genérica WebP y línea directa real -->
+                        <article class="lg:col-span-5 cme-surface overflow-hidden">
+                            <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                                <img
+                                    src="{% static 'web/img/doctor_direccion.webp' %}"
+                                    alt="Dirección Médica — Dr. Jair Escobar T."
+                                    width="640"
+                                    height="427"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-full h-full object-cover object-center"
+                                >
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f172a]/80 via-[#0f172a]/20 to-transparent p-4">
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/95 text-[#0f766e] px-2.5 py-1 text-[11px] font-semibold shadow-sm">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#0f766e]"></span>
+                                        Dirección Médica · SEDES La Paz
+                                    </span>
                                 </div>
+                            </div>
+
+                            <div class="p-5 sm:p-6 space-y-4">
                                 <div>
-                                    <p class="text-xs font-semibold text-[#0f766e]">Dirección Médica · SEDES La Paz</p>
                                     <h3 class="text-xl font-extrabold text-[#0f172a] leading-tight">Dr. Jair Escobar T.</h3>
-                                    <p class="text-xs font-medium text-slate-500">Cirujano General y Laparoscopista</p>
+                                    <p class="text-xs sm:text-sm font-semibold text-[#0f766e] mt-0.5">Cirujano General y Laparoscopista</p>
+                                </div>
+
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Dirige la unidad quirúrgica y la guardia médica 24 horas en El Alto, especializado en cirugía laparoscópica, vesícula, hernias y endoscopia biliar.
+                                </p>
+
+                                <a href="tel:+59177703729" class="flex items-center justify-between gap-2 rounded-xl border border-pink-100 bg-pink-50/60 hover:border-[#be185d]/40 px-3.5 py-2.5 transition-colors">
+                                    <span class="text-xs font-medium text-[#9d174d] flex items-center gap-2">
+                                        <i class="fa-solid fa-phone-volume text-[11px]" aria-hidden="true"></i>
+                                        Línea directa Dr. Jair
+                                    </span>
+                                    <strong class="text-sm font-bold text-[#be185d]">77703729</strong>
+                                </a>
+
+                                <div class="flex flex-wrap items-center gap-3 pt-0.5">
+                                    <a href="https://wa.me/59177703729?text=Buenas%20tardes%20Dr.%20Jair%20Escobar,%20deseo%20solicitar%20una%20consulta%20m%C3%A9dica." target="_blank" rel="noopener" class="ai-btn-primary flex-1 sm:flex-none">
+                                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                                        <span>WhatsApp Dr. Jair</span>
+                                    </a>
+                                    <button type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f766e] hover:text-[#0d625b] py-2 js-open-team-modal" data-team-key="director">
+                                        <span>Ver perfil</span>
+                                        <i class="fa-solid fa-arrow-right text-[11px] ai-arrow-icon" aria-hidden="true"></i>
+                                    </button>
                                 </div>
                             </div>
+                        </article>
 
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Dirige la unidad quirúrgica y la guardia médica 24 horas en El Alto, especializado en cirugía laparoscópica, vesícula, hernias y endoscopia biliar.
-                            </p>
-
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <a href="https://wa.me/59175993320?text=Hola,%20deseo%20una%20consulta%20con%20el%20Dr.%20Jair%20Escobar%20T." target="_blank" rel="noopener" class="ai-btn-primary">
-                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
-                                    <span>Agendar consulta</span>
-                                </a>
-                                <button type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f766e] hover:text-[#0d625b] py-2 js-open-team-modal" data-team-key="director">
-                                    <span>Ver perfil completo</span>
-                                    <i class="fa-solid fa-arrow-right text-[11px] ai-arrow-icon" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- 4 áreas en lista limpia con separadores -->
-                        <div class="lg:col-span-7">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Áreas del equipo quirúrgico</p>
-                            <div class="divide-y divide-slate-200 border-y border-slate-200">
+                        <!-- 4 áreas en un único panel limpio con separadores y números reales -->
+                        <div class="lg:col-span-7 space-y-3">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 px-1">Equipo quirúrgico y guardia 24/7</p>
+                            <div class="cme-surface overflow-hidden divide-y divide-slate-100">
                                 <button type="button" class="team-row js-open-team-modal" data-team-key="cirugia">
-                                    <span class="w-10 h-10 rounded-full bg-teal-50 text-[#0f766e] flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-user-doctor text-sm" aria-hidden="true"></i>
+                                    <span class="w-11 h-11 rounded-2xl team-icon-teal shrink-0">
+                                        <i class="fa-solid fa-stethoscope text-base" aria-hidden="true"></i>
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[15px] font-bold text-[#0f172a]">Cirugía General y Subespecialidades</span>
-                                        <span class="block text-[13px] text-slate-500 mt-0.5">Intervenciones programadas y urgencias quirúrgicas 24 horas.</span>
+                                        <span class="flex flex-wrap items-center gap-2">
+                                            <span class="text-[15px] font-bold text-[#0f172a]">Cirugía General y Subespecialidades</span>
+                                            <span class="ai-badge ai-badge-teal !py-0.5 !px-2 !text-[10px]">24h</span>
+                                        </span>
+                                        <span class="block text-[13px] text-slate-500 mt-0.5">Intervenciones programadas y urgencias quirúrgicas.</span>
                                     </span>
+                                    <span class="hidden sm:inline-block text-xs font-semibold text-slate-400 shrink-0 mr-1">75993320</span>
                                     <i class="fa-solid fa-chevron-right text-xs text-slate-300 shrink-0 ai-arrow-icon" aria-hidden="true"></i>
                                 </button>
 
                                 <button type="button" class="team-row js-open-team-modal" data-team-key="anestesia">
-                                    <span class="w-10 h-10 rounded-full bg-pink-50 text-[#be185d] flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-heart-pulse text-sm" aria-hidden="true"></i>
+                                    <span class="w-11 h-11 rounded-2xl team-icon-pink shrink-0">
+                                        <i class="fa-solid fa-heart-pulse text-base" aria-hidden="true"></i>
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[15px] font-bold text-[#0f172a]">Anestesiología y Monitoreo</span>
-                                        <span class="block text-[13px] text-slate-500 mt-0.5">Evaluación preanestésica, sedación y vigilancia continua de signos vitales.</span>
+                                        <span class="flex flex-wrap items-center gap-2">
+                                            <span class="text-[15px] font-bold text-[#0f172a]">Anestesiología y Monitoreo</span>
+                                            <span class="ai-badge ai-badge-pink !py-0.5 !px-2 !text-[10px]">Quirófano</span>
+                                        </span>
+                                        <span class="block text-[13px] text-slate-500 mt-0.5">Evaluación preanestésica, sedación y vigilancia continua.</span>
                                     </span>
+                                    <span class="hidden sm:inline-block text-xs font-semibold text-slate-400 shrink-0 mr-1">77703729</span>
                                     <i class="fa-solid fa-chevron-right text-xs text-slate-300 shrink-0 ai-arrow-icon" aria-hidden="true"></i>
                                 </button>
 
                                 <button type="button" class="team-row js-open-team-modal" data-team-key="instrumentacion">
-                                    <span class="w-10 h-10 rounded-full bg-blue-50 text-[#1e3a8a] flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-shield-halved text-sm" aria-hidden="true"></i>
+                                    <span class="w-11 h-11 rounded-2xl team-icon-blue shrink-0">
+                                        <i class="fa-solid fa-shield-halved text-base" aria-hidden="true"></i>
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[15px] font-bold text-[#0f172a]">Instrumentación y Bioseguridad</span>
-                                        <span class="block text-[13px] text-slate-500 mt-0.5">Esterilización en autoclave y protocolos estrictos de asepsia.</span>
+                                        <span class="flex flex-wrap items-center gap-2">
+                                            <span class="text-[15px] font-bold text-[#0f172a]">Instrumentación y Bioseguridad</span>
+                                            <span class="ai-badge ai-badge-navy !py-0.5 !px-2 !text-[10px]">Autoclave</span>
+                                        </span>
+                                        <span class="block text-[13px] text-slate-500 mt-0.5">Esterilización controlada y asepsia quirúrgica.</span>
                                     </span>
+                                    <span class="hidden sm:inline-block text-xs font-semibold text-slate-400 shrink-0 mr-1">75993320</span>
                                     <i class="fa-solid fa-chevron-right text-xs text-slate-300 shrink-0 ai-arrow-icon" aria-hidden="true"></i>
                                 </button>
 
                                 <button type="button" class="team-row js-open-team-modal" data-team-key="enfermeria">
-                                    <span class="w-10 h-10 rounded-full bg-teal-50 text-[#0f766e] flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-user-nurse text-sm" aria-hidden="true"></i>
+                                    <span class="w-11 h-11 rounded-2xl team-icon-emerald shrink-0">
+                                        <i class="fa-solid fa-user-nurse text-base" aria-hidden="true"></i>
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[15px] font-bold text-[#0f172a]">Enfermería, Triaje y Recuperación</span>
+                                        <span class="flex flex-wrap items-center gap-2">
+                                            <span class="text-[15px] font-bold text-[#0f172a]">Enfermería, Triaje y Recuperación</span>
+                                            <span class="ai-badge ai-badge-teal !py-0.5 !px-2 !text-[10px]">Triaje 24/7</span>
+                                        </span>
                                         <span class="block text-[13px] text-slate-500 mt-0.5">Atención inicial inmediata y cuidado postoperatorio cercano.</span>
                                     </span>
+                                    <span class="hidden sm:inline-block text-xs font-semibold text-slate-400 shrink-0 mr-1">77703729</span>
                                     <i class="fa-solid fa-chevron-right text-xs text-slate-300 shrink-0 ai-arrow-icon" aria-hidden="true"></i>
                                 </button>
                             </div>
@@ -651,14 +693,17 @@
             <!-- ============================================================== -->
             <!-- 4. NOTICIAS, FIN DE AÑO Y COMUNICADOS                          -->
             <!-- ============================================================== -->
-            <section id="noticias" class="py-12 sm:py-16 border-b border-slate-100">
+            <section id="noticias" class="py-12 sm:py-16 border-b border-slate-200/70 bg-slate-50/55">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
-                        Noticias y Comunicados
-                    </h2>
+                    <div class="space-y-2">
+                        <span class="cme-eyebrow"><i class="fa-solid fa-bullhorn text-[10px]" aria-hidden="true"></i> Actualidad</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
+                            Noticias y Comunicados
+                        </h2>
+                    </div>
 
                     {% if noticia_destacada %}
-                    <article class="rounded-2xl border border-amber-200/90 bg-gradient-to-r from-[#fffbeb] via-[#fffdf8] to-[#f0fdfa] p-6 sm:p-7">
+                    <article class="rounded-2xl border border-amber-200/90 bg-gradient-to-r from-[#fffbeb] via-[#fffdf8] to-[#f0fdfa] p-6 sm:p-7 shadow-sm">
                         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                             <div class="space-y-2.5 max-w-2xl">
                                 <span class="ai-badge ai-badge-gold">{{ noticia_destacada.fecha }} · {{ noticia_destacada.etiqueta }}</span>
@@ -719,13 +764,16 @@
             <!-- ============================================================== -->
             <!-- 5. SEDE INSTITUCIONAL Y HORARIOS (UN SOLO PANEL LIMPIO)        -->
             <!-- ============================================================== -->
-            <section id="sede" class="py-12 sm:py-16 border-b border-slate-100">
+            <section id="sede" class="py-12 sm:py-16 border-b border-slate-200/70">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
-                        Sede Institucional y Horarios
-                    </h2>
+                    <div class="space-y-2">
+                        <span class="cme-eyebrow"><i class="fa-solid fa-location-dot text-[10px]" aria-hidden="true"></i> Ubicación y atención</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
+                            Sede Institucional y Horarios
+                        </h2>
+                    </div>
 
-                    <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+                    <div class="cme-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                         <!-- Datos de sede unificados -->
                         <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
                             <div class="space-y-5">
@@ -755,15 +803,25 @@
                                 </dl>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-3">
-                                <a href="tel:+59175993320" class="rounded-xl border border-slate-200 bg-slate-50 hover:border-[#0f766e] hover:bg-teal-50/40 px-3.5 py-3 transition-colors">
-                                    <span class="block text-[11px] font-medium text-slate-500">Recepción</span>
-                                    <span class="block text-base font-bold text-[#0f172a] mt-0.5">75993320</span>
-                                </a>
-                                <a href="tel:+59177703729" class="rounded-xl border border-pink-200 bg-pink-50/50 hover:border-[#be185d] hover:bg-pink-50 px-3.5 py-3 transition-colors">
-                                    <span class="block text-[11px] font-medium text-[#be185d]">Urgencias 24h</span>
-                                    <span class="block text-base font-bold text-[#be185d] mt-0.5">77703729</span>
-                                </a>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 flex items-center justify-between gap-2">
+                                    <a href="tel:+59175993320" class="min-w-0 hover:text-[#0f766e] transition-colors">
+                                        <span class="block text-[10.5px] font-medium text-slate-500">Recepción / Citas</span>
+                                        <span class="block text-[15px] font-bold text-[#0f172a] mt-0.5">75993320</span>
+                                    </a>
+                                    <a href="https://wa.me/59175993320?text=Hola,%20deseo%20informaci%C3%B3n%20sobre%20citas." target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white flex items-center justify-center shrink-0 transition-colors" aria-label="WhatsApp Recepción 75993320">
+                                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div class="rounded-xl border border-pink-200 bg-pink-50/55 px-3.5 py-3 flex items-center justify-between gap-2">
+                                    <a href="tel:+59177703729" class="min-w-0">
+                                        <span class="block text-[10.5px] font-medium text-[#be185d]">Dr. Jair / Urgencias</span>
+                                        <span class="block text-[15px] font-bold text-[#be185d] mt-0.5">77703729</span>
+                                    </a>
+                                    <a href="https://wa.me/59177703729?text=Buenas%20tardes%20Dr.%20Jair%20Escobar,%20urgencia%20o%20consulta%20m%C3%A9dica." target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-pink-100 text-[#be185d] hover:bg-[#be185d] hover:text-white flex items-center justify-center shrink-0 transition-colors" aria-label="WhatsApp Dr. Jair / Urgencias 77703729">
+                                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
@@ -789,7 +847,7 @@
             <!-- ============================================================== -->
             <!-- 6. PREGUNTAS FRECUENTES (ACORDEÓN SIN CAJAS)                   -->
             <!-- ============================================================== -->
-            <section id="faq" class="py-12 sm:py-16">
+            <section id="faq" class="py-12 sm:py-16 bg-slate-50/55">
                 <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight text-center">
                         Preguntas frecuentes
@@ -850,65 +908,83 @@
             </section>
         </main>
 
-        <!-- PIE DE PÁGINA -->
-        <footer class="bg-[#f8fafc] border-t border-slate-200 text-slate-600 pt-10 pb-28 md:pb-10 text-xs">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+        <!-- PIE DE PÁGINA (RESPONSIVE PULIDO EN MÓVIL Y PC) -->
+        <footer class="bg-white border-t border-slate-200 text-slate-600 text-xs">
+            <div class="cme-top-ribbon"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-24 md:py-10 space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Marca y dirección -->
                     <div class="lg:col-span-4 space-y-3">
-                        <img src="{% static 'web/img/logo_web.webp' %}" alt="Centro Médico Escobar" width="130" height="50" loading="lazy" decoding="async" class="h-8 w-auto object-contain">
-                        <p class="leading-relaxed max-w-xs text-slate-500">
-                            Cirugía general y laparoscópica, diagnóstico por imagen, laboratorio y urgencias 24/7 en El Alto.
+                        <div class="flex items-center justify-between gap-4 lg:block lg:space-y-3">
+                            <img src="{% static 'web/img/logo_web.webp' %}" alt="Centro Médico Escobar" width="130" height="50" loading="lazy" decoding="async" class="h-8 sm:h-9 w-auto object-contain">
+                            <div class="flex items-center gap-2">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="Facebook">
+                                    <i class="fa-brands fa-facebook-f text-xs" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="Instagram">
+                                    <i class="fa-brands fa-instagram text-xs" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="TikTok">
+                                    <i class="fa-brands fa-tiktok text-xs" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="leading-relaxed text-slate-500 max-w-xs">
+                            Cirugía general y laparoscópica, diagnóstico por imagen, laboratorio y urgencias 24/7.
                         </p>
-                        <div class="flex items-center gap-3 pt-1 text-slate-500">
-                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#0f172a] transition-colors" aria-label="Facebook">
-                                <i class="fa-brands fa-facebook-f text-sm" aria-hidden="true"></i>
+                        <p class="text-[11px] font-medium text-slate-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[#0f766e]" aria-hidden="true"></i>
+                            Zona Santiago II, Edificio Oscar Malls · El Alto
+                        </p>
+                    </div>
+
+                    <!-- Teléfonos destacados en móvil (2 columnas) / columna derecha en PC -->
+                    <div class="lg:col-span-3 lg:order-last space-y-2.5">
+                        <h4 class="font-semibold text-[#0f172a] hidden lg:block">Contacto directo</h4>
+                        <div class="grid grid-cols-2 gap-2.5 lg:grid-cols-1 lg:gap-2">
+                            <a href="tel:+59175993320" class="rounded-xl border border-slate-200 bg-slate-50 hover:border-[#0f766e] px-3 py-2.5 lg:p-0 lg:border-0 lg:bg-transparent transition-colors">
+                                <span class="block text-[10.5px] font-medium text-slate-500">Recepción / Citas</span>
+                                <span class="block text-sm font-bold text-[#0f172a] mt-0.5">75993320</span>
                             </a>
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#0f172a] transition-colors" aria-label="Instagram">
-                                <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#0f172a] transition-colors" aria-label="TikTok">
-                                <i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
+                            <a href="tel:+59177703729" class="rounded-xl border border-pink-200 bg-pink-50/50 hover:border-[#be185d] px-3 py-2.5 lg:p-0 lg:border-0 lg:bg-transparent transition-colors">
+                                <span class="block text-[10.5px] font-medium text-[#be185d]">Dr. Jair / Urgencias</span>
+                                <span class="block text-sm font-bold text-[#be185d] mt-0.5">77703729</span>
                             </a>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-3 space-y-2.5">
-                        <h4 class="font-semibold text-[#0f172a]">Secciones</h4>
-                        <ul class="space-y-2">
-                            <li><a href="#especialidades" class="hover:text-[#0f766e]">21 Especialidades</a></li>
-                            <li><a href="#equipo" class="hover:text-[#0f766e]">Cuerpo Médico</a></li>
-                            <li><a href="#noticias" class="hover:text-[#0f766e]">Noticias y Comunicados</a></li>
-                            <li><a href="#sede" class="hover:text-[#0f766e]">Sede y Horarios</a></li>
-                            <li><a href="#faq" class="hover:text-[#0f766e]">Preguntas Frecuentes</a></li>
-                        </ul>
-                    </div>
+                    <!-- Enlaces lado a lado en móvil (2 columnas compactas) -->
+                    <div class="grid grid-cols-2 gap-6 lg:col-span-5 lg:gap-8">
+                        <div class="space-y-2.5">
+                            <h4 class="font-semibold text-[#0f172a]">Secciones</h4>
+                            <ul class="space-y-2">
+                                <li><a href="#especialidades" class="hover:text-[#0f766e] inline-block py-0.5">21 Especialidades</a></li>
+                                <li><a href="#equipo" class="hover:text-[#0f766e] inline-block py-0.5">Cuerpo Médico</a></li>
+                                <li><a href="#noticias" class="hover:text-[#0f766e] inline-block py-0.5">Noticias</a></li>
+                                <li><a href="#sede" class="hover:text-[#0f766e] inline-block py-0.5">Sede y Horarios</a></li>
+                                <li><a href="#faq" class="hover:text-[#0f766e] inline-block py-0.5">Preguntas Frecuentes</a></li>
+                            </ul>
+                        </div>
 
-                    <div class="lg:col-span-3 space-y-2.5">
-                        <h4 class="font-semibold text-[#0f172a]">Legal y Sistema</h4>
-                        <ul class="space-y-2">
-                            <li><button type="button" onclick="openLegalModal('aviso')" class="hover:text-[#0f766e] text-left">Aviso legal y médico</button></li>
-                            <li><button type="button" onclick="openLegalModal('privacidad')" class="hover:text-[#0f766e] text-left">Privacidad (Ley N° 3131)</button></li>
-                            <li><button type="button" onclick="openLegalModal('cookies')" class="hover:text-[#0f766e] text-left">Uso de cookies</button></li>
-                            <li class="pt-1">
-                                <a href="{% url 'login_usuario' %}" class="text-[#0f766e] font-semibold hover:underline">
-                                    Acceso al sistema interno →
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="lg:col-span-2 space-y-1.5">
-                        <h4 class="font-semibold text-[#0f172a]">Teléfonos</h4>
-                        <a href="tel:+59175993320" class="block text-sm font-bold text-[#0f172a] hover:text-[#0f766e]">75993320</a>
-                        <span class="block text-[11px] text-slate-400">Recepción y citas</span>
-                        <a href="tel:+59177703729" class="block text-sm font-bold text-[#be185d] pt-2 hover:text-[#9d174d]">77703729</a>
-                        <span class="block text-[11px] text-slate-400">Urgencias 24h</span>
+                        <div class="space-y-2.5">
+                            <h4 class="font-semibold text-[#0f172a]">Legal y Sistema</h4>
+                            <ul class="space-y-2">
+                                <li><button type="button" onclick="openLegalModal('aviso')" class="hover:text-[#0f766e] text-left py-0.5">Aviso legal</button></li>
+                                <li><button type="button" onclick="openLegalModal('privacidad')" class="hover:text-[#0f766e] text-left py-0.5">Privacidad (Ley 3131)</button></li>
+                                <li><button type="button" onclick="openLegalModal('cookies')" class="hover:text-[#0f766e] text-left py-0.5">Uso de cookies</button></li>
+                                <li class="pt-0.5">
+                                    <a href="{% url 'login_usuario' %}" class="text-[#0f766e] font-semibold hover:underline inline-block py-0.5">
+                                        Sistema interno →
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
-                <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+                <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400 text-center sm:text-left">
                     <p>&copy; 2026 Centro Médico Escobar · El Alto, Bolivia.</p>
-                    <p class="sm:text-right">Información orientativa; no reemplaza la consulta médica presencial.</p>
+                    <p>Información orientativa; no reemplaza la consulta médica presencial.</p>
                 </div>
             </div>
         </footer>
@@ -965,29 +1041,52 @@
         </div>
     </div>
 
-    <div id="teamModal" class="fixed inset-0 ai-modal-backdrop z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
-        <div class="ai-modal-dialog max-w-lg w-full p-6 space-y-4">
+    <div id="teamModal" data-doctor-photo="{% static 'web/img/doctor_direccion.webp' %}" class="fixed inset-0 ai-modal-backdrop z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+        <div class="ai-modal-dialog max-w-lg w-full">
             <div id="teamModalAccentBar" class="card-accent-bar-teal"></div>
-            <button onclick="closeTeamModal()" type="button" class="ai-modal-close absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center" aria-label="Cerrar">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-            <div class="pr-10 space-y-1 mt-1">
-                <span id="teamModalBadge" class="ai-badge ai-badge-teal mb-1.5"></span>
-                <h3 id="teamModalTitle" class="text-xl sm:text-2xl font-bold text-[#0f172a]"></h3>
-                <p id="teamModalRole" class="text-sm font-semibold text-[#0f766e]"></p>
+            <div id="teamModalHeader" class="relative p-5 sm:p-6 border-b border-slate-100 team-modal-header-teal">
+                <button onclick="closeTeamModal()" type="button" class="ai-modal-close absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <div class="flex items-center gap-4 pr-10">
+                    <div id="teamModalAvatarWrap" class="shrink-0"></div>
+                    <div class="min-w-0 space-y-1">
+                        <span id="teamModalBadge" class="ai-badge ai-badge-teal"></span>
+                        <h3 id="teamModalTitle" class="text-lg sm:text-xl font-extrabold text-[#0f172a] leading-snug"></h3>
+                        <p id="teamModalRole" class="text-xs sm:text-sm font-semibold text-[#0f766e]"></p>
+                    </div>
+                </div>
             </div>
-            <p id="teamModalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
-            <ul id="teamModalProtocols" class="space-y-2 pt-3 border-t border-slate-100"></ul>
-            <p class="text-xs font-medium text-slate-500">
-                <i class="fa-regular fa-clock mr-1.5" aria-hidden="true"></i>
-                <span id="teamModalSchedule"></span>
-            </p>
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-                <a id="teamModalWhatsappBtn" href="#" target="_blank" rel="noopener" class="ai-btn-primary flex-1">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                    <span>Contactar por WhatsApp</span>
-                </a>
-                <button type="button" onclick="closeTeamModal()" class="ai-btn-outline">Cerrar</button>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <p id="teamModalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+                <div class="rounded-xl bg-slate-50 border border-slate-100 p-4 space-y-2.5">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Atención y protocolos</p>
+                    <ul id="teamModalProtocols" class="space-y-2"></ul>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white">
+                        <span class="block text-[10.5px] font-medium text-slate-400">Horario</span>
+                        <span id="teamModalSchedule" class="block font-semibold text-[#0f172a] mt-0.5"></span>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white">
+                        <span id="teamModalPhoneLabel" class="block text-[10.5px] font-medium text-slate-400">Teléfono directo</span>
+                        <span id="teamModalPhoneDisplay" class="block font-bold text-[#0f172a] text-sm mt-0.5"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <a id="teamModalWhatsappBtn" href="#" target="_blank" rel="noopener" class="ai-btn-primary flex-1">
+                        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                    <a id="teamModalCallBtn" href="#" class="ai-btn-outline">
+                        <i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
+                        <span>Llamar</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -1037,7 +1136,7 @@
 
     <!-- Scripts modulares -->
     <script src="{% static 'web/js/medical-3d.js' %}?v=2.0.0" defer></script>
-    <script src="{% static 'web/js/landing.js' %}?v=2.2.0" defer></script>
+    <script src="{% static 'web/js/landing.js' %}?v=2.3.0" defer></script>
 
     <!--
     ================================================================================
