@@ -475,30 +475,78 @@ Sedes y Clínicas
                         <input type="hidden" name="total_salas" id="id_total_salas" value="{{ form.instance.total_salas|default:4 }}">
                     </div>
 
-                    <!-- 5. Logotipo e Identidad Visual (Centralizado en Configuración del Sistema) -->
-                    <div class="pt-1 border-t border-card">
+                    <!-- 5. Logotipo e Identidad Visual (Carga inicial directa o edición en Identidad del Sistema) -->
+                    <div class="pt-1 border-t border-card space-y-3">
+                        {% if not identidad_sistema.tiene_logo and not identidad_sistema.tiene_icono %}
+                        <div class="p-3.5 rounded-2xl bg-slate-500/5 border border-card space-y-3">
+                            <div class="space-y-0.5">
+                                <span class="text-xs font-black uppercase tracking-wider text-title-custom flex items-center gap-1.5">
+                                    <i class="fa-solid fa-swatchbook text-primary"></i>
+                                    Logotipo e Ícono de App (PWA)
+                                    <span class="font-normal normal-case text-muted-custom">(opcional)</span>
+                                </span>
+                                <p class="text-[11px] text-muted-custom m-0 leading-relaxed">
+                                    Sube aquí tu imagen inicial (PNG, WebP o JPG, máx. 2 MB). Se guardará en la base de datos y después podrás ajustarla con vista previa en <strong class="text-title-custom">Configuración del Sistema → Identidad del Sistema</strong>.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-card border border-card space-y-2">
+                                    <label for="id_sede_logo_archivo" class="text-[11px] font-bold uppercase tracking-wider text-subtitle-custom block m-0">
+                                        Logotipo Principal
+                                    </label>
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-11 h-11 rounded-lg bg-slate-500/10 border border-card p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                            <img id="sede-logo-preview" src="{{ identidad_sistema.logo_url }}" alt="Logotipo" class="max-h-full max-w-full object-contain">
+                                        </div>
+                                        <input type="file" name="logo_archivo" id="id_sede_logo_archivo" accept="image/png,image/webp,image/jpeg" class="form-input w-full px-2 py-1.5 rounded-lg text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[10px] file:font-bold file:bg-primary file:text-white cursor-pointer">
+                                    </div>
+                                    <p class="text-[10px] text-rose-500 font-semibold hidden m-0" id="error-sede-logo"></p>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-card border border-card space-y-2">
+                                    <label for="id_sede_icono_archivo" class="text-[11px] font-bold uppercase tracking-wider text-subtitle-custom block m-0">
+                                        Ícono App (Cuadrado)
+                                    </label>
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-11 h-11 rounded-lg bg-slate-500/10 border border-card p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                            <img id="sede-icono-preview" src="{{ identidad_sistema.preloader_logo_url }}" alt="Ícono App" class="w-full h-full object-contain rounded-md">
+                                        </div>
+                                        <input type="file" name="icono_archivo" id="id_sede_icono_archivo" accept="image/png,image/webp,image/jpeg" class="form-input w-full px-2 py-1.5 rounded-lg text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[10px] file:font-bold file:bg-primary file:text-white cursor-pointer">
+                                    </div>
+                                    <p class="text-[10px] text-rose-500 font-semibold hidden m-0" id="error-sede-icono"></p>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
                         <div class="p-3.5 rounded-2xl bg-primary-rgba border border-primary/20 flex flex-col sm:flex-row sm:items-center gap-3">
-                            <div class="w-12 h-12 rounded-xl bg-card border border-card p-1.5 flex items-center justify-center shrink-0">
-                                <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="max-h-full max-w-full object-contain">
+                            <div class="flex items-center gap-2 shrink-0">
+                                <div class="w-12 h-12 rounded-xl bg-card border border-card p-1.5 flex items-center justify-center overflow-hidden" title="Logotipo actual">
+                                    <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="max-h-full max-w-full object-contain">
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-card border border-card p-1 flex items-center justify-center overflow-hidden" title="Ícono App actual">
+                                    <img src="{{ identidad_sistema.preloader_logo_url }}" alt="Ícono PWA" class="w-full h-full object-contain rounded-lg">
+                                </div>
                             </div>
                             <div class="flex-1 min-w-0 space-y-1">
                                 <span class="text-xs font-black uppercase tracking-wider text-title-custom flex items-center gap-1.5">
                                     <i class="fa-solid fa-swatchbook text-primary"></i>
-                                    Logotipo e Identidad Visual
+                                    Logotipo e Ícono ya configurados
                                 </span>
                                 <p class="text-[11px] text-subtitle-custom m-0 leading-relaxed">
-                                    El logotipo, la pantalla de carga y el ícono de la app (PWA) se configuran en <strong class="text-title-custom">Configuración del Sistema → Identidad del Sistema</strong>. Puedes guardar primero esta sede o abrirlo en otra pestaña sin perder lo que estás llenando.
+                                    Para cambiarlos o ver la vista previa en todo el sistema, ve a <strong class="text-title-custom">Configuración del Sistema → Identidad del Sistema</strong>.
                                 </p>
                                 <div class="pt-1 flex flex-wrap items-center gap-2">
                                     <a href="{% url 'editar_identidad_sistema' %}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary rounded-xl px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap no-underline" title="Se abre en una pestaña nueva para no perder tus datos">
                                         <i class="fa-solid fa-swatchbook"></i>
-                                        <span>Abrir en pestaña nueva</span>
+                                        <span>Cambiar en Identidad del Sistema</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
                                     </a>
                                     <span class="text-[10px] text-muted-custom font-medium">No cierra este formulario</span>
                                 </div>
                             </div>
                         </div>
+                        {% endif %}
                     </div>
 
                     <!-- 6. Detalles Adicionales (Opcional) -->
@@ -983,6 +1031,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <script id="pisos-iniciales-data" type="application/json">{{ pisos_iniciales_json|safe }}</script>
 <script id="ocupacion-pisos-data" type="application/json">{{ ocupacion_pisos_json|safe }}</script>
+<script src="{% static 'js/sedes-branding.js' %}?v=1.0.0"></script>
 <script src="{% static 'js/sedes-edificio.js' %}?v=3.0.0"></script>
 <script src="{% static 'js/sedes-mapa.js' %}?v=1.2.0"></script>
 {% endblock %}

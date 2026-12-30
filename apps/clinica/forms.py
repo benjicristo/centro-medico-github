@@ -831,6 +831,52 @@ class EspecialidadForm(forms.ModelForm):
         return color
 
 
+def validar_imagen_branding(archivo, etiqueta):
+    """Valida tamaño (<=2MB), extensión y formato real de una imagen de branding."""
+    if not archivo:
+        return None
+    if archivo.size > 2 * 1024 * 1024:
+        raise ValidationError(f"{etiqueta} no debe superar los 2 MB.")
+    nombre = (archivo.name or '').lower()
+    if not nombre.endswith(('.png', '.webp', '.jpg', '.jpeg')):
+        raise ValidationError(f"{etiqueta} debe estar en formato PNG, WebP o JPG.")
+    try:
+        with Image.open(archivo) as img:
+            img.verify()
+        archivo.seek(0)
+    except Exception:
+        raise ValidationError(f"{etiqueta} no es una imagen válida.")
+    return archivo
+
+
+def procesar_logo_webp(logo_file):
+    """Optimiza un logotipo en RAM a formato WebP (máx. 600x260) y retorna (bytes, mime)."""
+    with Image.open(logo_file) as src_logo:
+        if src_logo.mode in ('RGBA', 'LA', 'P'):
+            img = src_logo.convert('RGBA')
+        else:
+            img = src_logo.convert('RGB')
+        img.thumbnail((600, 260), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        img.save(out, format='WEBP', quality=88)
+        return out.getvalue(), 'image/webp'
+
+
+def procesar_icono_png_512(icono_file):
+    """Genera un ícono PWA cuadrado 512x512 PNG en RAM preservando proporción y retorna (bytes, mime)."""
+    with Image.open(icono_file) as src_icono:
+        img = src_icono.convert('RGBA')
+        canvas = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
+        target = 512 if img.width == img.height else 480
+        img.thumbnail((target, target), Image.Resampling.LANCZOS)
+        offset_x = (512 - img.width) // 2
+        offset_y = (512 - img.height) // 2
+        canvas.paste(img, (offset_x, offset_y), img)
+        out = io.BytesIO()
+        canvas.save(out, format='PNG', optimize=True)
+        return out.getvalue(), 'image/png'
+
+
 class IdentidadSistemaForm(forms.ModelForm):
     """
     Formulario para personalizar la identidad visual global del sistema interno
@@ -900,27 +946,11 @@ class IdentidadSistemaForm(forms.ModelForm):
         valor = (self.cleaned_data.get('texto_pie_sistema') or '').strip()
         return valor or IdentidadSistema.DEFAULT_TEXTO_PIE
 
-    def _validar_imagen(self, archivo, etiqueta):
-        if not archivo:
-            return None
-        if archivo.size > 2 * 1024 * 1024:
-            raise ValidationError(f"{etiqueta} no debe superar los 2 MB.")
-        nombre = (archivo.name or '').lower()
-        if not nombre.endswith(('.png', '.webp', '.jpg', '.jpeg')):
-            raise ValidationError(f"{etiqueta} debe estar en formato PNG, WebP o JPG.")
-        try:
-            with Image.open(archivo) as img:
-                img.verify()
-            archivo.seek(0)
-        except Exception:
-            raise ValidationError(f"{etiqueta} no es una imagen válida.")
-        return archivo
-
     def clean_logo_archivo(self):
-        return self._validar_imagen(self.cleaned_data.get('logo_archivo'), 'El logotipo')
+        return validar_imagen_branding(self.cleaned_data.get('logo_archivo'), 'El logotipo')
 
     def clean_icono_archivo(self):
-        return self._validar_imagen(self.cleaned_data.get('icono_archivo'), 'El ícono de aplicación')
+        return validar_imagen_branding(self.cleaned_data.get('icono_archivo'), 'El ícono de aplicación')
 
     def save(self, commit=True):
         instance = super().save(commit=False)
@@ -931,16 +961,7 @@ class IdentidadSistemaForm(forms.ModelForm):
 
         logo_file = self.cleaned_data.get('logo_archivo')
         if isinstance(logo_file, UploadedFile):
-            with Image.open(logo_file) as src_logo:
-                if src_logo.mode in ('RGBA', 'LA', 'P'):
-                    img = src_logo.convert('RGBA')
-                else:
-                    img = src_logo.convert('RGB')
-                img.thumbnail((600, 260), Image.Resampling.LANCZOS)
-                out = io.BytesIO()
-                img.save(out, format='WEBP', quality=88)
-                instance.logo_datos = out.getvalue()
-                instance.logo_mime = 'image/webp'
+            instance.logo_datos, instance.logo_mime = procesar_logo_webp(logo_file)
 
         if self.cleaned_data.get('eliminar_icono'):
             instance.icono_datos = None
@@ -948,18 +969,7 @@ class IdentidadSistemaForm(forms.ModelForm):
 
         icono_file = self.cleaned_data.get('icono_archivo')
         if isinstance(icono_file, UploadedFile):
-            with Image.open(icono_file) as src_icono:
-                img = src_icono.convert('RGBA')
-                canvas = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
-                target = 512 if img.width == img.height else 480
-                img.thumbnail((target, target), Image.Resampling.LANCZOS)
-                offset_x = (512 - img.width) // 2
-                offset_y = (512 - img.height) // 2
-                canvas.paste(img, (offset_x, offset_y), img)
-                out = io.BytesIO()
-                canvas.save(out, format='PNG', optimize=True)
-                instance.icono_datos = out.getvalue()
-                instance.icono_mime = 'image/png'
+            instance.icono_datos, instance.icono_mime = procesar_icono_png_512(icono_file)
 
         if commit:
             instance.save()

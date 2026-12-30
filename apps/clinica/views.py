@@ -212,7 +212,22 @@ def clinica_sedes(request):
                 post_data[coord_key] = post_data[coord_key].replace(',', '.').strip()
 
         form = CentroMedicoForm(post_data, request.FILES, instance=instance)
-        if not error_pisos and form.is_valid():
+        logo_inicial = request.FILES.get('logo_archivo')
+        icono_inicial = request.FILES.get('icono_archivo')
+        error_branding = None
+        if logo_inicial or icono_inicial:
+            from django.core.exceptions import ValidationError as DjangoValidationError
+            from .forms import validar_imagen_branding, procesar_logo_webp, procesar_icono_png_512
+            try:
+                if logo_inicial:
+                    validar_imagen_branding(logo_inicial, 'El logotipo')
+                if icono_inicial:
+                    validar_imagen_branding(icono_inicial, 'El ícono de aplicación')
+            except DjangoValidationError as exc:
+                error_branding = exc.messages[0] if getattr(exc, 'messages', None) else str(exc)
+                messages.error(request, error_branding)
+
+        if not error_pisos and not error_branding and form.is_valid():
             with transaction.atomic():
                 if not es_superadmin and instance:
                     form.instance.es_principal = instance.es_principal
@@ -225,6 +240,14 @@ def clinica_sedes(request):
                 centro = form.save(commit=True)
                 _guardar_estructura_pisos(centro, pisos_normalizados)
                 asegurar_consulta_general()
+
+                if logo_inicial or icono_inicial:
+                    identidad = IdentidadSistema.get_solo()
+                    if logo_inicial:
+                        identidad.logo_datos, identidad.logo_mime = procesar_logo_webp(logo_inicial)
+                    if icono_inicial:
+                        identidad.icono_datos, identidad.icono_mime = procesar_icono_png_512(icono_inicial)
+                    identidad.save()
             
             estado_txt = "modificado" if edit_mode else "registrado"
             messages.success(request, f"Centro Médico '{centro.nombre}' {estado_txt} con éxito.")

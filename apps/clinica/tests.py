@@ -2213,22 +2213,57 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         resp = self.client.get(reverse('editar_identidad_sistema'))
         self.assertRedirects(resp, reverse('dashboard'), fetch_redirect_response=False)
 
-    def test_modal_sede_no_tiene_input_logo_y_enlaza_a_identidad(self):
+    def test_modal_sede_permite_subir_branding_inicial_y_luego_enlaza_a_identidad(self):
+        from apps.clinica.models import IdentidadSistema
+
         sede = CentroMedico.objects.create(
-            nombre='Sede Sin Input Logo',
+            nombre='Sede Inicial Sin Logo',
             direccion='Av. Test 55',
             email='sede_sin_logo@test.com',
             es_principal=True,
             activo=True,
         )
         self.client.force_login(self.admin)
+
+        # 1. Sin logo/icono configurados: muestra campos inline de carga inicial
         resp = self.client.get(f"{reverse('clinica_sedes')}?edit={sede.pk}")
         self.assertEqual(resp.status_code, 200)
         html = resp.content.decode('utf-8')
         self.assertNotIn('name="logo"', html)
-        self.assertIn(reverse('editar_identidad_sistema'), html)
-        self.assertIn('target="_blank"', html)
-        self.assertIn('Identidad del Sistema', html)
+        self.assertIn('name="logo_archivo"', html)
+        self.assertIn('name="icono_archivo"', html)
+
+        # 2. Subir logo e ícono directamente al guardar la sede los persiste en IdentidadSistema
+        resp_post = self.client.post(f"{reverse('clinica_sedes')}?edit={sede.pk}", {
+            'nombre': 'Sede Inicial Sin Logo',
+            'direccion': 'Av. Test 55',
+            'email': 'sede_sin_logo@test.com',
+            'telefono': '70011223',
+            'numero_pisos': 1,
+            'total_salas': 4,
+            'es_principal': 'on',
+            'activo': 'on',
+            'logo_archivo': self._crear_png_memoria(300, 120, (15, 118, 110, 255), 'logo_sede.png'),
+            'icono_archivo': self._crear_png_memoria(256, 256, (29, 78, 216, 255), 'icono_sede.png'),
+        })
+        self.assertEqual(resp_post.status_code, 302)
+        identidad = IdentidadSistema.get_solo()
+        self.assertTrue(identidad.tiene_logo)
+        self.assertTrue(identidad.tiene_icono)
+
+        # 3. Ya configurados: muestra enlace en pestaña nueva a Identidad del Sistema
+        resp_after = self.client.get(f"{reverse('clinica_sedes')}?edit={sede.pk}")
+        html_after = resp_after.content.decode('utf-8')
+        self.assertIn(reverse('editar_identidad_sistema'), html_after)
+        self.assertIn('target="_blank"', html_after)
+        self.assertIn('Identidad del Sistema', html_after)
+        self.assertNotIn('name="logo_archivo"', html_after)
+
+        # 4. Topbar y Service Worker soportan botón Actualizar App
+        self.assertIn('id="pwa-update-btn"', html_after)
+        self.assertIn('data-app-version=', html_after)
+        resp_sw = self.client.get(reverse('pwa_sw'))
+        self.assertIn('SKIP_WAITING', resp_sw.content.decode('utf-8'))
 
 
 

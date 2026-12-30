@@ -26,6 +26,11 @@
             <i class="fa-solid fa-mobile-screen-button text-xs animate-pulse"></i>
             <span class="hidden md:inline">Instalar App</span>
         </button>
+        <!-- Botón de actualización PWA (visible cuando la app está instalada y hay cambios nuevos) -->
+        <button id="pwa-update-btn" type="button" data-app-version="{{ identidad_sistema.version_token }}" class="hidden btn btn-sm bg-amber-500 hover:bg-amber-600 text-white rounded-xl px-2.5 sm:px-3 py-1.5 text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-xs transition-all border-0 cursor-pointer" title="Hay nuevos cambios disponibles. Toca para actualizar la app.">
+            <i class="fa-solid fa-rotate text-xs"></i>
+            <span class="hidden md:inline">Actualizar App</span>
+        </button>
 
         <!-- Guía interactiva de la pantalla actual -->
         {% if user.is_authenticated %}

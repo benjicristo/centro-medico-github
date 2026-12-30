@@ -387,7 +387,7 @@
             navigator.serviceWorker.register('/sw.js', { scope: '/' });
         }
     </script>
-    <script src="{% static 'js/pwa-install.js' %}?v=1.0.0"></script>
+    <script src="{% static 'js/pwa-install.js' %}?v=2.0.0"></script>
     {% if user.is_authenticated %}
     <script id="cm-tour-config" type="application/json">{{ tour_prefs_json|safe }}</script>
     <script src="{% static 'js/product-tour.js' %}?v=1.1.0"></script>
