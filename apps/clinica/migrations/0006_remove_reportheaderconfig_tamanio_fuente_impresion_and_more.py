@@ -15,11 +15,6 @@ class Migration(migrations.Migration):
             model_name='reportheaderconfig',
             name='tamanio_fuente_impresion',
         ),
-        migrations.AddField(
-            model_name='reportheaderconfig',
-            name='centro_medico',
-            field=models.ForeignKey(blank=True, db_column='idCentroMedico', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='report_configs', to='clinica.centromedico', verbose_name='Centro Médico Asociado'),
-        ),
         migrations.AlterField(
             model_name='centromedico',
             name='activo',
@@ -44,6 +39,11 @@ class Migration(migrations.Migration):
             model_name='centromedico',
             name='id',
             field=models.BigAutoField(db_column='idCentroMedico', primary_key=True, serialize=False),
+        ),
+        migrations.AddField(
+            model_name='reportheaderconfig',
+            name='centro_medico',
+            field=models.ForeignKey(blank=True, db_column='idCentroMedico', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='report_configs', to='clinica.centromedico', verbose_name='Centro Médico Asociado'),
         ),
         migrations.AlterField(
             model_name='centromedico',
