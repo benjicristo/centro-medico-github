@@ -31,7 +31,7 @@
                 </div>
                 <div class="space-y-1">
                     <h2 class="text-xl font-black text-title-custom m-0">
-                        {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}
+                        {{ nombre_marca_sistema|default:identidad_sistema.nombre_sistema }}
                     </h2>
                     <p class="text-xs text-subtitle-custom font-semibold m-0">
                         {{ identidad_sistema.eslogan }} · Gestión Clínica, Turnos y Comprobantes QR

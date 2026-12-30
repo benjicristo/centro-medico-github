@@ -6,7 +6,7 @@
         <a href="/" class="logo-container flex justify-center items-center w-full">
             {% if identidad_sistema.tiene_logo or identidad_sistema.tiene_icono %}
                 <img src="{{ identidad_sistema.logo_url }}" alt="{{ identidad_sistema.nombre_sistema }}" class="logo-img object-contain" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
-                <span id="logo-text" class="hidden text-[11px] font-black tracking-wider text-title-custom logo-title uppercase opacity-90">{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</span>
+                <span id="logo-text" class="hidden text-[11px] font-black tracking-wider text-title-custom logo-title uppercase opacity-90">{{ nombre_marca_sistema|default:identidad_sistema.nombre_sistema }}</span>
             {% elif clinica_actual and clinica_actual.logo %}
                 <img src="{{ clinica_actual.logo.url }}" alt="{{ clinica_actual.nombre }}" class="logo-img object-contain" onerror="this.onerror=null; this.src='{{ identidad_sistema.logo_url }}';">
                 <span id="logo-text" class="hidden text-[11px] font-black tracking-wider text-title-custom logo-title uppercase opacity-90">{{ clinica_actual.nombre }}</span>

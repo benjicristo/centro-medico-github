@@ -2112,6 +2112,8 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         resp_manifest = self.client.get(reverse('pwa_manifest'))
         self.assertEqual(resp_manifest.status_code, 200)
         data = json.loads(resp_manifest.content.decode('utf-8'))
+        self.assertEqual(data.get('id'), '/')
+        self.assertIn('no-store', resp_manifest.get('Cache-Control', ''))
         icon_srcs = [item['src'] for item in data['icons']]
         self.assertTrue(any('/sistema/branding/icono/192/' in s for s in icon_srcs))
         self.assertTrue(any('/sistema/branding/icono/512/' in s for s in icon_srcs))
@@ -2132,13 +2134,23 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         sw_text = resp_sw.content.decode('utf-8')
         self.assertNotIn('/static/img/icono.png', sw_text)
         self.assertNotIn('/static/img/logo.png', sw_text)
-        self.assertIn('/sistema/branding/icono/192/', sw_text)
+        self.assertIn("url.includes('/manifest.json')", sw_text)
+        self.assertIn("url.includes('/sistema/branding/')", sw_text)
 
     def test_admin_actualiza_identidad_y_sube_logo_e_icono_en_bd(self):
         import io
         import json
         from PIL import Image
         from apps.clinica.models import IdentidadSistema
+
+        # Incluso si existe una sede previa con otro nombre, el nombre personalizado
+        # en Identidad del Sistema debe reflejarse en manifest, preloader, acerca y login.
+        CentroMedico.objects.create(
+            nombre='Sede Legacy Prueba',
+            direccion='Av. Prueba 100',
+            es_principal=True,
+            activo=True,
+        )
 
         self.client.force_login(self.admin)
         logo_file = self._crear_png_memoria(400, 120, (29, 78, 216, 255), 'logo_horizonte.png')
@@ -2157,27 +2169,37 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         identidad = IdentidadSistema.get_solo()
         self.assertEqual(identidad.nombre_sistema, 'Clínica Horizonte')
         self.assertEqual(identidad.nombre_corto_pwa, 'Horizonte')
+        self.assertTrue(identidad.es_nombre_personalizado)
         self.assertTrue(identidad.tiene_logo)
         self.assertTrue(identidad.tiene_icono)
 
         res_logo = self.client.get(reverse('branding_logo'))
         self.assertEqual(res_logo.status_code, 200)
         self.assertEqual(res_logo['Content-Type'], 'image/webp')
+        self.assertIn('no-cache', res_logo['Cache-Control'])
+
+        res_logo_ver = self.client.get(f"{reverse('branding_logo')}?v={identidad.version_token}")
+        self.assertIn('max-age=3600', res_logo_ver['Cache-Control'])
 
         res_icon = self.client.get(reverse('branding_icono', kwargs={'size': 192}))
         self.assertEqual(res_icon.status_code, 200)
         self.assertEqual(res_icon['Content-Type'], 'image/png')
+        self.assertIn('no-cache', res_icon['Cache-Control'])
         icon_img = Image.open(io.BytesIO(res_icon.content))
         self.assertEqual(icon_img.size, (192, 192))
 
         res_manifest = self.client.get(reverse('pwa_manifest'))
         manifest = json.loads(res_manifest.content.decode('utf-8'))
+        self.assertEqual(manifest['id'], '/')
         self.assertEqual(manifest['name'], 'Clínica Horizonte')
         self.assertEqual(manifest['short_name'], 'Horizonte')
 
         res_acerca = self.client.get(reverse('ajustes_acerca'))
         self.assertEqual(res_acerca.status_code, 200)
         acerca_html = res_acerca.content.decode('utf-8')
+        self.assertIn('<link rel="manifest" href="/manifest.json">', acerca_html)
+        self.assertNotIn('/manifest.json?v=', acerca_html)
+        self.assertIn('<h3 class="preloader-clinic-name">Clínica Horizonte</h3>', acerca_html)
         self.assertIn('Clínica Horizonte', acerca_html)
         self.assertNotIn('Escóbar', acerca_html)
 
@@ -2185,6 +2207,8 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         res_login = self.client.get(reverse('login_usuario'))
         self.assertEqual(res_login.status_code, 200)
         login_html = res_login.content.decode('utf-8')
+        self.assertIn('<link rel="manifest" href="/manifest.json">', login_html)
+        self.assertNotIn('/manifest.json?v=', login_html)
         self.assertIn('Clínica Horizonte', login_html)
         self.assertIn('Salud Cercana', login_html)
         self.assertNotIn('Escóbar', login_html)

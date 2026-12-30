@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="{{ identidad_sistema.favicon_url }}">
     <link rel="apple-touch-icon" href="{{ identidad_sistema.apple_touch_icon_url }}">
-    <link rel="manifest" href="/manifest.json?v={{ identidad_sistema.version_token }}">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0f766e">
     <meta name="color-scheme" content="light">
     <meta name="referrer" content="origin-when-cross-origin">
@@ -229,7 +229,7 @@
 
             <!-- Identidad de la Clínica y Estado -->
             <div class="preloader-text-group">
-                <h3 class="preloader-clinic-name">{{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</h3>
+                <h3 class="preloader-clinic-name">{{ nombre_marca_sistema|default:identidad_sistema.nombre_sistema }}</h3>
                 <div class="preloader-status-container">
                     <span class="preloader-status-msg">Iniciando sistema de salud...</span>
                 </div>
@@ -387,7 +387,7 @@
             navigator.serviceWorker.register('/sw.js', { scope: '/' });
         }
     </script>
-    <script src="{% static 'js/pwa-install.js' %}?v=2.0.0"></script>
+    <script src="{% static 'js/pwa-install.js' %}?v=2.1.0"></script>
     {% if user.is_authenticated %}
     <script id="cm-tour-config" type="application/json">{{ tour_prefs_json|safe }}</script>
     <script src="{% static 'js/product-tour.js' %}?v=1.1.0"></script>

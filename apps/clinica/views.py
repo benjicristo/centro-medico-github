@@ -2364,7 +2364,7 @@ def branding_logo(request):
         svg_path = os.path.join(settings.BASE_DIR, 'static', 'img', 'sistema-logo-neutral.svg')
         with open(svg_path, 'rb') as fh:
             resp = HttpResponse(fh.read(), content_type='image/svg+xml')
-    resp['Cache-Control'] = 'public, max-age=3600'
+    resp['Cache-Control'] = 'public, max-age=3600' if request.GET.get('v') else 'no-cache, max-age=0, must-revalidate'
     return resp
 
 
@@ -2401,7 +2401,7 @@ def branding_icono(request, size=192):
             png_bytes = _renderizar_icono_cuadrado_png(fh.read(), size_final, padding_ratio=0.0)
 
     resp = HttpResponse(png_bytes, content_type='image/png')
-    resp['Cache-Control'] = 'public, max-age=3600'
+    resp['Cache-Control'] = 'public, max-age=3600' if request.GET.get('v') else 'no-cache, max-age=0, must-revalidate'
     return resp
 
 

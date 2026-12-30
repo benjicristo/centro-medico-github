@@ -70,8 +70,16 @@ def clinica_info(request):
             mostrar_guias_auto = False
             tour_prefs_json = '{}'
 
+    if identidad_sistema.es_nombre_personalizado:
+        nombre_marca_sistema = identidad_sistema.nombre_sistema.strip()
+    elif clinica and clinica.nombre:
+        nombre_marca_sistema = clinica.nombre
+    else:
+        nombre_marca_sistema = identidad_sistema.nombre_sistema
+
     return {
         'identidad_sistema': identidad_sistema,
+        'nombre_marca_sistema': nombre_marca_sistema,
         'clinica_actual': clinica,
         'todas_las_sedes': todas_las_sedes,
         'report_config': report_config,

@@ -795,6 +795,10 @@ class IdentidadSistema(models.Model):
         return '1'
 
     @property
+    def es_nombre_personalizado(self):
+        return bool((self.nombre_sistema or '').strip() and self.nombre_sistema.strip() != self.DEFAULT_NOMBRE)
+
+    @property
     def tiene_logo(self):
         return bool(self.logo_datos)
 

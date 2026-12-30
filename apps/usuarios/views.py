@@ -1713,6 +1713,7 @@ def pwa_manifest(request):
 
     v = identidad.version_token
     manifest_data = {
+        "id": "/",
         "name": nombre,
         "short_name": short_name,
         "description": f"{identidad.eslogan} - {nombre}",
@@ -1729,14 +1730,16 @@ def pwa_manifest(request):
             {"src": f"/sistema/branding/icono/512/?v={v}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]
     }
-    return HttpResponse(json.dumps(manifest_data, ensure_ascii=False), content_type='application/json')
+    resp = HttpResponse(json.dumps(manifest_data, ensure_ascii=False), content_type='application/manifest+json; charset=utf-8')
+    resp['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    return resp
 
 
 @never_cache
 def pwa_sw(request):
     """
     Servicio de worker (sw.js) para habilitar soporte offline y caché progresivo en PWA.
-    Versiona el caché con el token de `IdentidadSistema` para actualizar íconos sin fricción.
+    Versiona el caché con el token de `IdentidadSistema` y excluye manifest y branding del caché.
     """
     from apps.clinica.models import IdentidadSistema
     try:
@@ -1744,7 +1747,7 @@ def pwa_sw(request):
     except Exception:
         v = '1'
 
-    sw_content = """const CACHE_NAME = 'cm-cache-v11-__CACHE_VER__';
+    sw_content = """const CACHE_NAME = 'cm-cache-v12-__CACHE_VER__';
 const OFFLINE_URL = '/offline/';
 const urlsToCache = [
   OFFLINE_URL,
@@ -1758,8 +1761,7 @@ const urlsToCache = [
   '/static/vendor/sweetalert2/sweetalert2.min.css',
   '/static/vendor/sweetalert2/sweetalert2.all.min.js',
   '/static/vendor/fontawesome/css/all.min.css',
-  '/static/img/sistema-logo-neutral.svg',
-  '/sistema/branding/icono/192/?v=__CACHE_VER__'
+  '/static/img/sistema-logo-neutral.svg'
 ];""".replace('__CACHE_VER__', v) + """
 
 self.addEventListener('message', event => {
@@ -1791,7 +1793,19 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || event.request.url.includes('/admin/') || event.request.url.includes('/usuarios/login/')) {
+  if (event.request.method !== 'GET') {
+    return;
+  }
+  const url = event.request.url;
+  if (
+    url.includes('/admin/') ||
+    url.includes('/usuarios/login/') ||
+    url.includes('/manifest.json') ||
+    url.includes('/sw.js') ||
+    url.includes('/favicon.ico') ||
+    url.includes('/sistema/branding/') ||
+    url.includes('/api/')
+  ) {
     return;
   }
   const acceptHeader = event.request.headers.get('accept') || '';
@@ -1808,7 +1822,9 @@ self.addEventListener('fetch', event => {
   );
 });
 """
-    return HttpResponse(sw_content, content_type='application/javascript')
+    resp = HttpResponse(sw_content, content_type='application/javascript; charset=utf-8')
+    resp['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    return resp
 
 
 @never_cache

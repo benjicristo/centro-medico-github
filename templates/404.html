@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página No Encontrada (404) | {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}</title>
+    <title>Página No Encontrada (404) | {{ nombre_marca_sistema|default:identidad_sistema.nombre_sistema }}</title>
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Icono y color del navegador -->
@@ -61,7 +61,7 @@
                     {% endif %}
                     <div class="hidden sm:flex flex-col">
                         <span class="text-xs font-black tracking-tight text-[#0a192f] uppercase">
-                            {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema }}
+                            {{ nombre_marca_sistema|default:identidad_sistema.nombre_sistema }}
                         </span>
                         <span class="text-[10px] font-mono text-[#0f766e] font-bold">{{ identidad_sistema.eslogan }}</span>
                     </div>
@@ -91,7 +91,7 @@
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#ff1493] animate-pulse"></span>
                         <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#0a192f]">
-                            {{ clinica_actual.nombre|default:identidad_sistema.nombre_sistema|upper }} · ERROR 404
+                            {{ nombre_marca_sistema|default:identidad_sistema.nombre_sistema|upper }} · ERROR 404
                         </span>
                     </div>
                     <span class="px-2.5 py-0.5 rounded-md bg-pink-100 border border-[#ff1493] text-[10px] font-extrabold text-[#be185d] font-mono">
