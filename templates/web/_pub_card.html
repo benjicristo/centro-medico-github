@@ -1,6 +1,6 @@
 {% load static %}
 <article
-    class="pub-card ai-card {% if p.tipo == 'PROMOCION' %}ai-card-pink{% endif %} flex flex-col justify-between h-full p-5 sm:p-6 cursor-pointer js-open-pub-modal"
+    class="pub-card rounded-2xl border border-slate-200 bg-white/95 p-5 hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between h-full cursor-pointer js-open-pub-modal"
     data-pub-category="{{ p.categoria_filtro|default:p.tipo }}"
     data-pub-title="{{ p.titulo }}"
     data-pub-content="{{ p.contenido|default:p.resumen }}"
@@ -12,27 +12,25 @@
     tabindex="0"
     aria-label="Leer {{ p.titulo }}"
 >
-    <div class="{% if p.tipo == 'PROMOCION' %}card-accent-bar-pink{% else %}card-accent-bar-teal{% endif %}"></div>
-
-    <div class="space-y-3 mt-1">
+    <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2">
             <span class="ai-badge {% if p.tipo == 'PROMOCION' %}ai-badge-pink{% else %}ai-badge-teal{% endif %}">
                 {{ p.etiqueta|default:'Comunicado' }}
             </span>
-            <time class="text-[11px] font-mono font-bold text-slate-500 whitespace-nowrap">{{ p.fecha }}</time>
+            <time class="text-[11px] font-medium text-slate-400 whitespace-nowrap">{{ p.fecha }}</time>
         </div>
 
-        <h3 class="text-[17px] font-black text-[#0a192f] leading-snug">
+        <h3 class="text-[15.5px] font-bold text-[#0f172a] leading-snug">
             {{ p.titulo }}
         </h3>
 
-        <p class="text-[13.5px] text-slate-600 leading-relaxed line-clamp-3">
+        <p class="text-[13.5px] text-slate-600 leading-relaxed line-clamp-2">
             {{ p.resumen }}
         </p>
     </div>
 
-    <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-black {% if p.tipo == 'PROMOCION' %}text-[#be185d]{% else %}text-[#0f766e]{% endif %}">
+    <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold {% if p.tipo == 'PROMOCION' %}text-[#be185d]{% else %}text-[#0f766e]{% endif %}">
         <span>{% if p.tipo == 'PROMOCION' %}Ver campaña{% else %}Leer comunicado{% endif %}</span>
-        <i class="fa-solid fa-arrow-right ai-arrow-icon" aria-hidden="true"></i>
+        <i class="fa-solid fa-arrow-right text-[10px] ai-arrow-icon" aria-hidden="true"></i>
     </div>
 </article>
