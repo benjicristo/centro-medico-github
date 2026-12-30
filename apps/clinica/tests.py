@@ -2227,6 +2227,7 @@ class IdentidadSistemaWhiteLabelTest(TestCase):
         html = resp.content.decode('utf-8')
         self.assertNotIn('name="logo"', html)
         self.assertIn(reverse('editar_identidad_sistema'), html)
+        self.assertIn('target="_blank"', html)
         self.assertIn('Identidad del Sistema', html)
 
 

@@ -487,12 +487,15 @@ Sedes y Clínicas
                                     Logotipo e Identidad Visual
                                 </span>
                                 <p class="text-[11px] text-subtitle-custom m-0 leading-relaxed">
-                                    El logotipo del establecimiento, la pantalla de carga y el ícono de la app (PWA) se configuran en <strong class="text-title-custom">Configuración del Sistema → Identidad del Sistema</strong>, donde podrás ver en vivo cómo se verá en todo el sistema.
+                                    El logotipo, la pantalla de carga y el ícono de la app (PWA) se configuran en <strong class="text-title-custom">Configuración del Sistema → Identidad del Sistema</strong>. Puedes guardar primero esta sede o abrirlo en otra pestaña sin perder lo que estás llenando.
                                 </p>
-                                <div class="pt-1">
-                                    <a href="{% url 'editar_identidad_sistema' %}" class="btn btn-sm btn-outline-primary rounded-xl px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap no-underline">
-                                        <i class="fa-solid fa-swatchbook"></i> Configurar logo y vista previa
+                                <div class="pt-1 flex flex-wrap items-center gap-2">
+                                    <a href="{% url 'editar_identidad_sistema' %}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary rounded-xl px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap no-underline" title="Se abre en una pestaña nueva para no perder tus datos">
+                                        <i class="fa-solid fa-swatchbook"></i>
+                                        <span>Abrir en pestaña nueva</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
                                     </a>
+                                    <span class="text-[10px] text-muted-custom font-medium">No cierra este formulario</span>
                                 </div>
                             </div>
                         </div>
